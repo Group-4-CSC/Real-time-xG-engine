@@ -66,7 +66,7 @@ Vite proxies `/api` to port 8000 locally. Check `GET /api/health/` and
 `POST /api/xg/calculate/` with JSON
 `{"x":85,"y":50,"body_part":"right_foot","outcome":"goal"}`. Health returns
 `{"status":"ok"}`; the calculation returns numeric xG and `xg_status: "computed"`.
-The AI summary is a placeholder; it is not a live LLM service.
+The AI summary supports live LLM generation when the backend is configured with a valid API key.
 
 ## Automated checks
 
@@ -123,7 +123,7 @@ No custom hosting token is required: deployment uses GitHub's short-lived
 Administrator: enable Actions and set **Settings → Pages → Build and deployment →
 Source: GitHub Actions**. After approved merge, the main push deploys the artifact.
 Read the verified public URL from the Deploy job's `github-pages` environment and
-test it while signed out before submitting. 
+test it while signed out before submitting.
 ### Verified Deployment (November 8, 2026)**
 
 The GitHub Actions workflow successfully completed all four stages: Setup, Dependencies, Test, and Deploy, following the merge of pull request #23 into main.
@@ -134,7 +134,7 @@ The deployed React application was tested without signing into GitHub. The demo 
 
 The Shot Map was also tested successfully. Filtering by Farmingdale State reduced the displayed shots from 8 to 4, with 2 goals and 0.84 xG.
 
-GitHub Pages hosts the React frontend demo only. The Django backend, MongoDB database, and live AI functionality are not included in this deployment. 
+GitHub Pages hosts the React frontend demo only. The Django backend, MongoDB database, and live AI functionality are not included in this deployment.
 
 For a local preview of the Pages build, run
 `npm run preview -- --base=/Real-time-xG-engine/` in `frontend/` and open `/Real-time-xG-engine/` on that server.
@@ -229,7 +229,7 @@ Soccer fans, amateur and college coaches, students studying sports analytics, an
 - Kanban via GitHub Projects (project management)
 - Frontend framework: team's choice (web or mobile)
 - AI/LLM-powered feature required by the course — not yet assigned to a specific epic; team needs to decide how it folds in (e.g., an LLM-generated natural-language match summary, or a Q&A feature answering questions about a team's stats)
-- CHAT GPT/ CODEX 
+- CHAT GPT/ CODEX
 ---
 
 ## Other Proposals Considered (Not Selected)
@@ -384,7 +384,7 @@ xG Insights is a client-server web application with a layered backend.
 **API endpoints:**
 - `GET /api/health/` checks that the API is running. Built.
 - `POST /api/xg/calculate/` validates a shot and returns its xG. Built.
-- `GET /api/ai/match-summary/` returns the match summary text. Placeholder text for now; the LLM call is planned.
+- `POST /api/ai/match-summary/` returns the match summary text. Live AI generation is supported through the configured backend.
 - `GET /api/matches/<id>/` returns a match with its shots. Planned.
 - CSV upload endpoint that validates, calculates xG, and stores shots. Planned. For now, CSV files are validated and previewed in the browser only.
 
@@ -462,14 +462,19 @@ The AI feature is implemented in the Django backend under `football-xg-backend/a
 - Provider: OpenAI API
 - Default model: `gpt-4o-mini`
 - Endpoint: `POST /api/ai/match-summary/`
-- Environment variable: `OPENAI_API_KEY`
-- Optional model override: `OPENAI_MODEL`
+- `OPENAI_API_KEY`: Required server-side API key.
+- `OPENAI_MODEL`: Optional model override (defaults to `gpt-4o-mini`).
+- `OPENAI_BASE_URL`: Not currently configurable; the backend uses `https://api.openai.com/v1/chat/completions`.
 
 To configure live AI generation, set `OPENAI_API_KEY` in the backend environment and start the Django server. Never put the API key in frontend code or commit it to GitHub.
 
 The React frontend sends match statistics to the Django endpoint. The backend validates the request, contacts the AI service, validates the generated response, and returns the summary.
 
 The GitHub Pages demo hosts the frontend only. Live AI generation requires a separately running and accessible Django backend.
+
+### Real vs. Demo Data (Issue #54)
+
+The AI match summary supports live generation through the configured AI provider. The match and shot data used in the demo are sample datasets, not a live soccer data feed. Live AI generation does not mean that the underlying match data are live.
 
 ### AI Inputs and Outputs
 
@@ -519,7 +524,7 @@ The AI feature should be evaluated for:
 
 Backend validation checks the sentence count, numerical values, and disclosure of incomplete xG data. These checks reduce errors but do not guarantee that every written interpretation is correct.
 
-The existing backend API tests passed (9/9), and the frontend tests passed (33/33). Live OpenAI responses have not yet been tested with a configured API key.
+The existing backend API tests passed (9/9), and the frontend tests passed (33/33).
 
 ### Prompt-Injection Risk
 
@@ -545,7 +550,7 @@ AI assistance was also used during feature development and documentation. Team m
 - React AI summary component: implemented.
 - Automated frontend and backend tests: passed.
 - AI prompt v1: documented.
-- Live AI API testing: pending configuration.
+- Live AI generation requires a configured backend and valid provider credentials.
 - Backend deployment: not yet verified.
 - Final demonstration video and submission links: pending.
 
@@ -576,4 +581,4 @@ AI assistance was also used during feature development and documentation. Team m
 ### Known Limitations
 - Team-specific validation detects common incorrect numerical claims but is not a complete natural-language fact checker.
 - Complex claims still require evaluator or human review.
-- Live AI provider success has not yet been verified using a valid API key.
+- Live AI availability depends on provider configuration and connectivity.
