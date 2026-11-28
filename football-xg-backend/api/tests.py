@@ -489,6 +489,7 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         self.assert_fallback(response)
         mock_urlopen.assert_called_once()
 
+
     @patch.dict(
         os.environ,
         {"OPENAI_API_KEY": "mock-test-key"},
@@ -786,3 +787,120 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
 
         self.assert_fallback(response)
         mock_urlopen.assert_called_once()
+
+
+class AIProviderSettingsTests(SimpleTestCase):
+    """Provider settings: Gemini is the default, others are opt-in."""
+
+    GEMINI_URL = (
+        "https://generativelanguage.googleapis.com/v1beta/openai"
+        "/chat/completions"
+    )
+
+    def settings_for(self, env):
+        from api.ai_summary import _provider_settings
+
+        with patch.dict(os.environ, env, clear=True):
+            return _provider_settings()
+
+    def test_defaults_to_gemini(self):
+        key, model, url = self.settings_for({"GEMINI_API_KEY": "k"})
+
+        self.assertEqual(key, "k")
+        self.assertEqual(model, "gemini-3.5-flash-lite")
+        self.assertEqual(url, self.GEMINI_URL)
+
+    def test_gemini_key_is_preferred_over_openai_key(self):
+        key, _, _ = self.settings_for(
+            {"GEMINI_API_KEY": "gem", "OPENAI_API_KEY": "oai"}
+        )
+
+        self.assertEqual(key, "gem")
+
+    def test_openai_key_still_works(self):
+        key, _, _ = self.settings_for({"OPENAI_API_KEY": "oai"})
+
+        self.assertEqual(key, "oai")
+
+    def test_openai_can_be_selected_with_base_url_and_model(self):
+        _, model, url = self.settings_for(
+            {
+                "OPENAI_API_KEY": "oai",
+                "OPENAI_BASE_URL": "https://api.openai.com/v1/",
+                "OPENAI_MODEL": "gpt-4o-mini",
+            }
+        )
+
+        self.assertEqual(model, "gpt-4o-mini")
+        self.assertEqual(
+            url, "https://api.openai.com/v1/chat/completions"
+        )
+
+    def test_local_http_provider_is_allowed(self):
+        _, _, url = self.settings_for(
+            {"OPENAI_BASE_URL": "http://127.0.0.1:9000/v1"}
+        )
+
+        self.assertEqual(
+            url,
+            "http://127.0.0.1:9000/v1/chat/completions",
+        )
+
+    def test_unsafe_provider_urls_are_rejected(self):
+        unsafe = [
+            "http://example.com/v1",
+            "ftp://example.com/v1",
+            "https://user:pass@example.com/v1",
+            "https://example.com/v1?key=1",
+            "https://example.com/v1#frag",
+            "not a url",
+        ]
+
+        for base in unsafe:
+            with self.subTest(base=base):
+                with self.assertRaises(RuntimeError):
+                    self.settings_for(
+                        {
+                            "GEMINI_API_KEY": "k",
+                            "OPENAI_BASE_URL": base,
+                        }
+                    )
+
+    @patch("api.ai_summary.urlopen")
+    def test_unsafe_url_never_calls_the_provider(self, mock_urlopen):
+        from api.ai_summary import generate_summary
+
+        stats = {
+            "half": "all",
+            "teams": [
+                {
+                    "name": "A",
+                    "shots": 1,
+                    "goals": 0,
+                    "xg": 0.1,
+                    "xg_calculated_shots": 1,
+                    "xg_missing_shots": 0,
+                },
+                {
+                    "name": "B",
+                    "shots": 1,
+                    "goals": 0,
+                    "xg": 0.1,
+                    "xg_calculated_shots": 1,
+                    "xg_missing_shots": 0,
+                },
+            ],
+        }
+
+        with patch.dict(
+            os.environ,
+            {
+                "GEMINI_API_KEY": "k",
+                "OPENAI_BASE_URL": "http://example.com/v1",
+            },
+            clear=True,
+        ):
+            with self.assertRaises(RuntimeError):
+                generate_summary(stats)
+
+        mock_urlopen.assert_not_called()

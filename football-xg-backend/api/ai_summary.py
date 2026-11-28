@@ -4,6 +4,7 @@
 import json
 import os
 import re
+from urllib.parse import urlsplit
 
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -216,15 +217,52 @@ def validate_summary(summary, stats):
     return summary.strip()
 
 
+DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+
+def _provider_settings():
+    """Read provider settings from the environment.
+
+    Gemini (through its OpenAI-compatible endpoint) is the default.
+    ``GEMINI_API_KEY`` is preferred; ``OPENAI_API_KEY`` still works so
+    existing setups keep running. Set ``OPENAI_BASE_URL`` and
+    ``OPENAI_MODEL`` to use another OpenAI-compatible provider.
+    """
+    key = os.getenv("GEMINI_API_KEY") or os.getenv("OPENAI_API_KEY")
+    model = os.getenv("OPENAI_MODEL") or DEFAULT_MODEL
+    base = os.getenv("OPENAI_BASE_URL") or DEFAULT_BASE_URL
+    return key, model, _chat_url(base)
+
+
+def _chat_url(base):
+    parts = urlsplit(base.strip())
+    host = (parts.hostname or "").lower()
+
+    secure = parts.scheme == "https"
+    local = parts.scheme == "http" and host in _LOOPBACK_HOSTS
+
+    if (
+        not (secure or local)
+        or not host
+        or parts.username
+        or parts.password
+        or parts.query
+        or parts.fragment
+    ):
+        raise RuntimeError("AI provider URL is not allowed.")
+
+    return f"{base.strip().rstrip('/')}/chat/completions"
+
+
 def generate_summary(stats):
-    key = os.getenv("OPENAI_API_KEY")
+    key, model, url = _provider_settings()
 
     if not key:
         raise RuntimeError(
             "AI summary is not configured on the server."
         )
-
-    model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
     payload = {
         "model": model,
@@ -245,7 +283,7 @@ def generate_summary(stats):
     }
 
     request = Request(
-        "https://api.openai.com/v1/chat/completions",
+        url,
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {key}",
