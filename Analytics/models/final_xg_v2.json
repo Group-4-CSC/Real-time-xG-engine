@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "logistic_xg",
+  "model_version": "final-xg-v2",
+  "shot_scope": "penalty_area_only",
+  "features": [
+    "distance_m",
+    "angle_deg",
+    "left_foot",
+    "right_foot",
+    "head",
+    "other",
+    "is_penalty"
+  ],
+  "intercept": -1.7073656350739481,
+  "coefficients": [
+    -0.10627595513292426,
+    0.029437603549801534,
+    0.3676291474814186,
+    0.41509846268788747,
+    -0.954109540963616,
+    -0.5655784961714067,
+    2.155538394916886
+  ],
+  "training_events_sha256": "3e9796bc6e766ce884a54483934165dd6671544dc5146c7304370212a95db62a",
+  "statsbomb_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb"
+}

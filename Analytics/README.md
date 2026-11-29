@@ -214,3 +214,162 @@ that the work and AI disclosure meet the course requirements. Team decisions
 and final acceptance remain with the students. Use a feature branch and teammate
 review before merging; do not treat this experiment as approval to replace the
 application's heuristic.
+
+## Final xG candidate: penalty-area coverage and opt-in inference
+
+This candidate is separate from the original 14-final experiment described above.
+On main at `1c02d7a`, Django `/api/xg/calculate/` still calls the penalty-area
+heuristic in `Analytics.xg_model`. The shot endpoint requires an outcome and
+returns `computed` or `unsupported`. The frontend already handles numeric xG,
+`null`, and coverage, and normalizes the API status names for CSV imports. Its
+current inputs do not enforce an explicit boolean penalty indicator. The merged
+LLM summary API has separate coverage counts and independent mock evals.
+
+### Training data and split
+
+Data source: [StatsBomb Open Data](https://github.com/statsbomb/open-data), revision
+`4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`. See the [source terms and media pack](https://github.com/statsbomb/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md)
+for attribution, logo and public distribution requirements. Raw expanded events
+are downloaded into a caller-selected cache and are kept out of this branch.
+
+| Cohort | Matches | In-box shots scored | Out-of-box shots excluded | Penalties scored |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| La Liga 2015–16 plus available 2017–18 matches, development | 416 | 6,489 | 3,650 | 103 |
+| Available La Liga 2020–21 matches, final temporal holdout | 35 | 571 | 268 | 12 |
+| Original Champions League finals, secondary historical check | 14 | 247 | 182 | 6 |
+
+The source provides 380 matches for 2015–16, 36 for 2017–18 and 35 for 2020–21.
+The latter two are incomplete seasons. The three cohorts had no invalid or
+undefined geometry among eligible shots. Period 5 shootouts are excluded
+(27 shots in the historical finals). All 429 cleaned historical shots matched
+raw events by event ID. `is_penalty` is true only for raw StatsBomb
+`shot.type.id == 88` and `shot.type.name == "Penalty"`. Conflicting metadata
+fails ingestion. Penalty spot coordinates and shot outcomes are never used to
+infer the flag. The existing CSV retains a derived `ShotTypeName` column, but
+this training program reads the raw typed events directly.
+
+The holdout season was fixed before any scores were inspected. Five folds using
+`GroupKFold` keep each development match together. Logistic regression selects
+regularization by mean validation log loss from C = 0.01, 0.1, 1 and 10, fitting
+scaling within each fold. C = **0.1** won (mean log loss **0.37131**) and was refit on
+all 416 development matches. Neither the holdout nor the older finals are used
+for selection or fitting. The latter were already explored in an earlier
+experiment, so they are supporting evidence only. Logistic regression was
+chosen for a compact, inspectable baseline. Gradient boosting was left out of
+this round to avoid introducing an additional model family and tuning protocol.
+
+Features are distance, visible goal angle, normalized body-part indicators and
+the penalty flag. Outcomes supply labels only. StatsBomb probabilities are a
+benchmark only. Match IDs group data and never reach the feature vector. The
+training pipeline and inference share the existing inclusive penalty-area
+boundaries. Valid shots outside the area or exactly at a goalpost return `None`.
+Invalid coordinates raise `ValueError`. Geometry uses the existing fixed
+105 × 68 m reference pitch.
+
+### Held-out results
+
+Lower is better for Brier and log loss. Comparator rows are paired on exactly the
+same shots. Both trained and heuristic models covered 571 of 839 non-shootout
+holdout shots (68.1%). All 571 had StatsBomb reference xG. The 268 outside-area
+shots received no prediction and are excluded from all metrics. For context,
+97 of 571 in-box attempts scored (17.0%) versus 14 of 268 outside (5.2%). Those
+are observed frequencies for this cohort, not outside-area model estimates.
+
+| In-box cohort and comparator | Shots | Trained Brier | Trained log loss | Comparator Brier | Comparator log loss |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All / StatsBomb | 571 | 0.11708 | 0.38450 | 0.10726 | 0.35097 |
+| All / heuristic | 571 | 0.11708 | 0.38450 | 0.12791 | 0.41656 |
+| In-match penalties / StatsBomb | 12 | 0.19278 | 0.57499 | 0.18862 | 0.56553 |
+| Non-penalty headers / StatsBomb | 105 | 0.08167 | 0.28316 | 0.07413 | 0.25538 |
+| Other non-penalty shots / StatsBomb | 454 | 0.12327 | 0.40290 | 0.11277 | 0.36740 |
+
+On the 247 matched historical-final shots, trained, heuristic, and StatsBomb
+Brier scores were 0.12537, 0.12891, and 0.11107. Log losses were 0.40876, 0.42146,
+and 0.36580, respectively.
+
+The [reproducible report](experiments/final_xg_v2.json) includes match IDs, input
+hashes, fold scores, coverage/exclusion counts, subgroup pairings, and calibration
+bin counts. [Calibration curves](experiments/final_xg_calibration.png) show observed
+rates versus mean predictions in occupied equal-width bins. Small high-confidence
+bins and 12 held-out penalties make those estimates noisy. The 35-match holdout
+represents one partial men's league season, without independent new-league,
+women's, youth, or tracking-data validation. Team overlap across seasons is
+possible, and game state, defensive pressure, and goalkeeper location are absent.
+StatsBomb's reference may use richer inputs and is not ground truth. Consider
+additional complete seasons, match-level uncertainty intervals, and more diverse
+independent holdouts before switching production scoring. No post-hoc calibration
+was fit on test data.
+
+### Reproduce training and inference
+
+From the repository root, with Python 3.12 and a virtual environment active:
+
+```bash
+python -m pip install -r Analytics/requirements-final-xg.txt
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/statsbomb/open-data.git ../statsbomb-open-data
+# If the upstream HEAD has advanced, fetch the pinned commit into that clone:
+git -C ../statsbomb-open-data fetch --depth 1 origin 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb
+OPENBLAS_NUM_THREADS=1 python -m Analytics.train_final_xg ../statsbomb-open-data --data-directory ../statsbomb-final-xg-cache --output Analytics
+python -m unittest discover -s Analytics -p 'test_*.py'
+```
+
+The loader verifies downloaded event and match index bytes against the pinned Git
+blob IDs. The versioned JSON model stores the raw-feature coefficients and
+intercept after folding training-only standardization into the weights. Training
+checks that JSON inference reproduces scikit-learn probabilities. The artifact
+ships as Python package data; inference uses only the standard library, validates
+the feature order, coefficients, and penalty-area scope, and loads the default model once per process.
+
+```python
+from Analytics.trained_xg import compute_xg
+
+probability = compute_xg({"x": 89.52, "y": 50, "body_part": "right_foot", "is_penalty": True})
+```
+
+The direct Python function preserves the shot-dict shape. Omission of `is_penalty`
+means `False` for legacy callers. For production, require the explicit boolean
+from verified source metadata, including explicit `False` for known non-penalties.
+Do not rely on that legacy default when shot type is unknown. Custom model
+versions can be loaded with `load_model(path).predict(shot)`.
+
+### Verification on the feature branch
+
+- The penalty-area regression tests cover the inclusive box lines, coordinates
+  just beyond each line, undefined geometry, and a penalty flag on an
+  outside-area shot. Outside-area events count toward coverage diagnostics only.
+- The original dev and holdout match IDs remain fixed. The refit replaces the
+  earlier full-pitch coefficients with the scope-tagged `final-xg-v2` artifact.
+
+### Django integration and review
+
+1. Deploy the packaged artifact and load it during worker startup when a future
+   opt-in setting selects this candidate. Fail startup with an actionable error
+   for a missing or invalid artifact. Roll back by explicitly selecting the
+   existing heuristic.
+2. Add a confirmed boolean `is_penalty` to the trained API serializer and data
+   producers, or route only verified shot types to the trained engine. Make
+   outcome optional on a future prediction-only endpoint if the contract permits.
+   Preserve normalized coordinates and `computed` / `unsupported` response status.
+3. Persist the model version with each scored shot. Keep match/team sums and xGD
+   internally consistent: sum full-precision numeric xG, exclude `None`, subtract
+   away from home only when both totals exist, and avoid mixing model versions
+   within comparative aggregates. Round at the display boundary.
+4. Shadow score before rollout, check missing coverage and subgroup calibration,
+   and obtain independent review. Django still imports `Analytics.xg_model`.
+
+Inspection also found that the current optional *live* LLM evaluator accepts
+`is_placeholder: false` without checking `is_fallback`/`source`. The merged
+backend uses `is_placeholder: false` for deterministic fallback too. Review that
+contract before interpreting live LLM evidence. The offline LLM mock suite is
+independent of this xG model. Existing frontend lint warnings also remain.
+
+### AI assistance and corrections
+
+Codex assisted with implementation, tests, training, and reporting. An initial
+sparse Git checkout of the selected event blobs stalled. The final reproducible
+path fetches only selected files and verifies each against the pinned Git tree.
+The first inference path inherited an `OverflowError` for enormous integer
+coordinates from float conversion. It now reports `ValueError`, with a regression
+case. The revised scope tests now use the same normalized edge coordinates
+as the existing geometry tests. Reviewers should independently reproduce the holdout, verify StatsBomb
+terms, and approve the integration contract and calibration before enabling use.
