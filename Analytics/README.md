@@ -373,3 +373,78 @@ coordinates from float conversion. It now reports `ValueError`, with a regressio
 case. The revised scope tests now use the same normalized edge coordinates
 as the existing geometry tests. Reviewers should independently reproduce the holdout, verify StatsBomb
 terms, and approve the integration contract and calibration before enabling use.
+
+### Full StatsBomb Open Data expansion experiment
+
+The separately packaged `open-data-penalty-area-v1` candidate audits every match
+with an event file at the same pinned revision. This uses external StatsBomb Open
+Data beyond the project's checked-in Champions League finals. The research source,
+attribution and distribution terms above apply. The raw downloads live in an
+external cache, alongside the earlier training cache if desired.
+
+```bash
+python -m pip install -r Analytics/requirements-final-xg.txt
+# Reuse the pinned Git checkout from the preceding training instructions.
+OPENBLAS_NUM_THREADS=1 python -m Analytics.train_open_data_xg ../statsbomb-open-data --cache ../statsbomb-final-xg-cache --output Analytics
+python -m unittest discover -s Analytics -p 'test_*.py'
+```
+
+The cache route checks each downloaded file against the pinned Git blob before
+saving it, and verifies the bytes again when reading. A full shallow clone can
+also be used directly by omitting `--cache`. Both routes only read the pinned
+Open Data revision. The final model artifact is a separate JSON file. After
+review it can be loaded explicitly with `load_model(path).predict(shot)`.
+
+Each indexed competition contributes roughly its latest 20% of fresh matches to
+final testing, where available. Matches used in the old La Liga training or
+holdout and the original Champions League finals cannot enter this new test set.
+The 274 event files absent from the match indexes remain part of the audit and
+use a fixed hash split as a separate unindexed group. No competition or date is
+inferred for them. Five match-grouped development folds tune logistic regression
+using the same feature set as the previous model. This split measures generalization
+to fresh matches within the available source. It is temporal within indexed
+competitions where possible. The pooled split is not globally chronological and
+does not evaluate on completely unseen competitions.
+
+Only in-box shots with valid, defined geometry enter model fitting and scoring.
+Shootouts and invalid records are audited separately. IDs with no usable shots
+remain in coverage statistics. The report compares the previous and expanded
+models on exactly the same holdout shots and includes the heuristic and StatsBomb
+comparisons, calibration, and competition breakdowns. The existing default model
+still serves Django.
+
+The run audited all 4,235 matches, trained on 53,748 in-box shots from 3,378
+matches, and evaluated 14,659 in-box shots from 857 held-out matches. The test
+set included 264 penalties and 3,526 non-penalty headers. The audit excludes
+39,504 outside-area, 363 shootout, and seven invalid-geometry shots across both
+partitions. Every match supplied at least one usable shot. The model selected
+C = 0.1 by grouped development log loss.
+
+| Model on the same 14,659 held-out shots | Brier ↓ | Log loss ↓ |
+| --- | ---: | ---: |
+| Expanded candidate | 0.11373 | 0.37646 |
+| Previous La Liga candidate | 0.11402 | 0.37688 |
+| Existing heuristic | 0.12304 | 0.40404 |
+| StatsBomb reference | 0.10471 | 0.34861 |
+
+Relative to the prior candidate, the expanded model's score differences were
+−0.000296 Brier and −0.000424 log loss. Approximate 95% intervals from 2,000
+paired whole-match bootstrap replicates were [−0.000591, −0.000002] and
+[−0.001183, +0.000306], respectively. These intervals reflect the sampled
+holdout matches and do not establish generalization to other competitions.
+The expanded candidate scored slightly worse on both metrics for the 949
+unindexed shots. The point estimates favor expansion overall, but the gain is
+small and the log-loss interval includes zero.
+
+Review the [evaluation report](experiments/open_data_xg_v1.json),
+[calibration chart](experiments/open_data_xg_calibration.png), and
+[coefficients](models/open_data_xg_v1.json) together. Next, confirm whether the
+course allows the external dataset, get an independent review of the split and
+coverage, and compare team-level totals in shadow mode before selecting an
+artifact for Django integration. The current production heuristic is unchanged.
+
+During development, an initial metadata check assumed all event files would
+appear in the competition indexes. It correctly halted when 274 did not. The
+revised audit retains the 274 with an explicit unindexed category, fixed split,
+and separate performance measures instead of inferring their competition or
+silently discarding them.

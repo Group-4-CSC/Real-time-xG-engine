@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "logistic_xg",
+  "model_version": "open-data-penalty-area-v1",
+  "shot_scope": "penalty_area_only",
+  "features": [
+    "distance_m",
+    "angle_deg",
+    "left_foot",
+    "right_foot",
+    "head",
+    "other",
+    "is_penalty"
+  ],
+  "intercept": -1.7122259760317853,
+  "coefficients": [
+    -0.10239335203492417,
+    0.026027580860384907,
+    0.3511646152143182,
+    0.38330883468443744,
+    -0.87065472208133,
+    -0.05796518558706042,
+    2.5384145283254314
+  ],
+  "statsbomb_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb"
+}

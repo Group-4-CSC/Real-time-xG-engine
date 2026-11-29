@@ -143,7 +143,8 @@ def evaluate(rows, model):
             }}
 
 
-def plot_curves(evaluation, output):
+def plot_curves(evaluation, output, *,
+                title='La Liga 2020–21 holdout · penalty-area shots · ten equal-width bins'):
     import matplotlib
 
     matplotlib.use('Agg')
@@ -157,7 +158,7 @@ def plot_curves(evaluation, output):
             axis.plot([b['predicted'] for b in bins], [b['observed'] for b in bins], 'o-', label=name)
         axis.set(xlim=(0, 1), ylim=(0, 1), xlabel='Mean predicted probability', ylabel='Observed goal rate', title=title)
         axis.legend()
-    figure.suptitle('La Liga 2020–21 holdout · penalty-area shots · ten equal-width bins')
+    figure.suptitle(title)
     figure.savefig(output, dpi=150)
     plt.close(figure)
 
