@@ -1,0 +1,2435 @@
+{
+  "source": "checked_in_finals_csv",
+  "validation": "retrospective leave-one-final-out",
+  "matches": 14,
+  "shots": {
+    "non_shootout_shots": 429,
+    "shootout_excluded": 0,
+    "unsupported": 182
+  },
+  "features": [
+    "distance_m",
+    "angle_degrees",
+    "body_part"
+  ],
+  "regularization_C": 1.0,
+  "sklearn_version": "1.9.1",
+  "input_sha256": {
+    "shots": "d96b5b877e7ed5ace53686e705ecf4eeaa32587abe5a83dd59f535dafe363e5c",
+    "matches": "3cc69e08594e9d5d3457a0c0bf679ba337024427be61372df3f52369042e0cc7"
+  },
+  "pooled": {
+    "shots": 247,
+    "goals": 41,
+    "trained": {
+      "brier_score": 0.13128228412483298,
+      "log_loss": 0.42496328815054873
+    },
+    "heuristic": {
+      "brier_score": 0.12890983611017942,
+      "log_loss": 0.42145595911469197
+    }
+  },
+  "folds": [
+    {
+      "test_match_id": "18235",
+      "training_match_ids": [
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 16,
+      "goals": 2,
+      "trained": {
+        "brier_score": 0.10954696042902165,
+        "log_loss": 0.3640295553940758
+      },
+      "heuristic": {
+        "brier_score": 0.11198971320172962,
+        "log_loss": 0.3865009172461443
+      }
+    },
+    {
+      "test_match_id": "18236",
+      "training_match_ids": [
+        "18235",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 11,
+      "goals": 2,
+      "trained": {
+        "brier_score": 0.19480156097853338,
+        "log_loss": 0.5779211124682658
+      },
+      "heuristic": {
+        "brier_score": 0.19269317994860755,
+        "log_loss": 0.6144470040885321
+      }
+    },
+    {
+      "test_match_id": "18237",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 28,
+      "goals": 2,
+      "trained": {
+        "brier_score": 0.08591106551313112,
+        "log_loss": 0.33300680936691246
+      },
+      "heuristic": {
+        "brier_score": 0.07333541775442434,
+        "log_loss": 0.28477632906273354
+      }
+    },
+    {
+      "test_match_id": "18240",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 20,
+      "goals": 3,
+      "trained": {
+        "brier_score": 0.09801278857479676,
+        "log_loss": 0.33444449475609667
+      },
+      "heuristic": {
+        "brier_score": 0.08983163736622592,
+        "log_loss": 0.3009594867548777
+      }
+    },
+    {
+      "test_match_id": "18241",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 20,
+      "goals": 5,
+      "trained": {
+        "brier_score": 0.20775662526993277,
+        "log_loss": 0.6641400993045464
+      },
+      "heuristic": {
+        "brier_score": 0.20713238851245244,
+        "log_loss": 0.6567838188305359
+      }
+    },
+    {
+      "test_match_id": "18242",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 23,
+      "goals": 4,
+      "trained": {
+        "brier_score": 0.10305923733047528,
+        "log_loss": 0.3407401151715236
+      },
+      "heuristic": {
+        "brier_score": 0.10340955969177372,
+        "log_loss": 0.32212152102926633
+      }
+    },
+    {
+      "test_match_id": "18243",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 24,
+      "goals": 2,
+      "trained": {
+        "brier_score": 0.06849620685871324,
+        "log_loss": 0.2685802507225487
+      },
+      "heuristic": {
+        "brier_score": 0.051311254468909655,
+        "log_loss": 0.20556952297445444
+      }
+    },
+    {
+      "test_match_id": "18244",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 14,
+      "goals": 4,
+      "trained": {
+        "brier_score": 0.18484343340284617,
+        "log_loss": 0.5391306595240989
+      },
+      "heuristic": {
+        "brier_score": 0.20739492696418896,
+        "log_loss": 0.6302526678652839
+      }
+    },
+    {
+      "test_match_id": "18245",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 22,
+      "goals": 3,
+      "trained": {
+        "brier_score": 0.10006350245586014,
+        "log_loss": 0.35607777918478195
+      },
+      "heuristic": {
+        "brier_score": 0.09549523806757267,
+        "log_loss": 0.34640988965131797
+      }
+    },
+    {
+      "test_match_id": "22912",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "2302764",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 16,
+      "goals": 2,
+      "trained": {
+        "brier_score": 0.11897440956646406,
+        "log_loss": 0.3890753540644672
+      },
+      "heuristic": {
+        "brier_score": 0.10924985655291349,
+        "log_loss": 0.3611122903325754
+      }
+    },
+    {
+      "test_match_id": "2302764",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "3750200",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 19,
+      "goals": 4,
+      "trained": {
+        "brier_score": 0.15496955393798884,
+        "log_loss": 0.4738380079000044
+      },
+      "heuristic": {
+        "brier_score": 0.16492789403471764,
+        "log_loss": 0.5021602002946104
+      }
+    },
+    {
+      "test_match_id": "3750200",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750201",
+        "3752619"
+      ],
+      "shots": 9,
+      "goals": 3,
+      "trained": {
+        "brier_score": 0.23254335328000705,
+        "log_loss": 0.6519853491347692
+      },
+      "heuristic": {
+        "brier_score": 0.24079224604836347,
+        "log_loss": 0.707763894379085
+      }
+    },
+    {
+      "test_match_id": "3750201",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3752619"
+      ],
+      "shots": 14,
+      "goals": 2,
+      "trained": {
+        "brier_score": 0.14703024269084014,
+        "log_loss": 0.4545152252232257
+      },
+      "heuristic": {
+        "brier_score": 0.12537362401436825,
+        "log_loss": 0.42001238646647243
+      }
+    },
+    {
+      "test_match_id": "3752619",
+      "training_match_ids": [
+        "18235",
+        "18236",
+        "18237",
+        "18240",
+        "18241",
+        "18242",
+        "18243",
+        "18244",
+        "18245",
+        "22912",
+        "2302764",
+        "3750200",
+        "3750201"
+      ],
+      "shots": 11,
+      "goals": 3,
+      "trained": {
+        "brier_score": 0.20067775727158352,
+        "log_loss": 0.5786133049167776
+      },
+      "heuristic": {
+        "brier_score": 0.22893582514199692,
+        "log_loss": 0.6974708624170683
+      }
+    }
+  ],
+  "shot_type_subgroups": {
+    "penalties": {
+      "shots": 6,
+      "goals": 3,
+      "trained": {
+        "brier_score": 0.3319247943470469,
+        "log_loss": 0.8980255613210429
+      },
+      "heuristic": {
+        "brier_score": 0.3779808440708175,
+        "log_loss": 1.0515616913452668
+      }
+    },
+    "other": {
+      "shots": 241,
+      "goals": 38,
+      "trained": {
+        "brier_score": 0.12628703490768242,
+        "log_loss": 0.4131858041712004
+      },
+      "heuristic": {
+        "brier_score": 0.12270889815265316,
+        "log_loss": 0.4057686794740967
+      }
+    },
+    "unknown": {
+      "shots": 0,
+      "goals": 0
+    }
+  },
+  "predictions": [
+    {
+      "shot_id": "00852696-33bd-4784-83c2-d1e60a0eb7b9",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09051054169630891,
+      "heuristic": 0.047341048706866416
+    },
+    {
+      "shot_id": "015f7fe7-76fe-4ed4-b5b0-5ab9cac27478",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.18044461821779648,
+      "heuristic": 0.10284230137732847
+    },
+    {
+      "shot_id": "13810a7a-3159-4157-980d-a9874abe61fe",
+      "match_id": "18235",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.1762829676659301,
+      "heuristic": 0.09653915515055106
+    },
+    {
+      "shot_id": "1a4e6346-f2d2-4c77-8bee-089731d17a8c",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2101479314691199,
+      "heuristic": 0.1220456291011141
+    },
+    {
+      "shot_id": "1cd7cf67-b9d6-49ac-b784-db976284bc9f",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.17742687959862588,
+      "heuristic": 0.08371988842035266
+    },
+    {
+      "shot_id": "40bb4712-0865-4590-a59f-69e9707958d1",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.03958961024740286,
+      "heuristic": 0.024356001603458403
+    },
+    {
+      "shot_id": "50e30164-0502-43a7-ac09-063262e3af00",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.11060580428290315,
+      "heuristic": 0.07922219483019198
+    },
+    {
+      "shot_id": "80f874c2-9cfe-4486-8eaa-0ed8d3fd7fb7",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.18881896945684154,
+      "heuristic": 0.12516844703626823
+    },
+    {
+      "shot_id": "966edbca-dc57-40ea-9bbf-af3f1d97f321",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1260126125111455,
+      "heuristic": 0.10764195839064579
+    },
+    {
+      "shot_id": "98f04be6-52e9-4a31-a014-1db56e6ea007",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09643021407790846,
+      "heuristic": 0.06621345929754081
+    },
+    {
+      "shot_id": "9cf3f422-d174-4d8a-b62f-3946e87109b7",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.026450070065296094,
+      "heuristic": 0.020346129202447587
+    },
+    {
+      "shot_id": "ab2792f1-6fab-4126-8836-f45840b70f81",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.3000940660433747,
+      "heuristic": 0.15196105413807276
+    },
+    {
+      "shot_id": "be4fb0d9-130d-4412-bcdd-88313049cbc2",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.18576196092756958,
+      "heuristic": 0.10330421140608721
+    },
+    {
+      "shot_id": "e36e2002-90fc-4b23-be49-1ff9b042258b",
+      "match_id": "18235",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.14377864342624075,
+      "heuristic": 0.07534705121487086
+    },
+    {
+      "shot_id": "f602d17b-045c-46b4-b8e4-aa8a3865f503",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.13089350019230608,
+      "heuristic": 0.09082367083499834
+    },
+    {
+      "shot_id": "f64416c9-23df-438e-8e77-898c44179b69",
+      "match_id": "18235",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08776969089502569,
+      "heuristic": 0.07038904377414285
+    },
+    {
+      "shot_id": "074af283-951f-4a5c-b628-99a0a5e7eabc",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.05698595835198832,
+      "heuristic": 0.0362718664748457
+    },
+    {
+      "shot_id": "185303a8-89fe-4706-b7f6-2f50cd475738",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.13543122862596704,
+      "heuristic": 0.06136387774288508
+    },
+    {
+      "shot_id": "3171a54b-2927-4a42-a117-1fba03f1b549",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.042666825978426,
+      "heuristic": 0.027680711167545984
+    },
+    {
+      "shot_id": "3d9b107f-ef40-4b7a-9eae-1eba10f6143c",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.3144890985602609,
+      "heuristic": 0.22277764870997221
+    },
+    {
+      "shot_id": "57d56fdb-7b2e-4cdc-8d0c-cb39a09049c8",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.475646033492716,
+      "heuristic": 0.34875347996117523
+    },
+    {
+      "shot_id": "72667f5e-630a-4456-81af-e1bee207bb29",
+      "match_id": "18236",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.14447741947731468,
+      "heuristic": 0.08701989143374726
+    },
+    {
+      "shot_id": "7baf4792-f0a2-427a-8be6-f1aab538d297",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.505250265026897,
+      "heuristic": 0.4824439426960137
+    },
+    {
+      "shot_id": "8fe2193d-0162-49ca-9cbe-e85c4c07dd4b",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0934856633725809,
+      "heuristic": 0.06698543383125774
+    },
+    {
+      "shot_id": "b7a7c148-be74-4992-9718-3f6bc8dd2b90",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.11831267330423813,
+      "heuristic": 0.07515653468405771
+    },
+    {
+      "shot_id": "c2d6b795-10a3-4698-8fe4-9f08ece0b4c2",
+      "match_id": "18236",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09203523404762382,
+      "heuristic": 0.055291125144088224
+    },
+    {
+      "shot_id": "cf91a97b-34fa-4b06-b6c0-4a35e0001f72",
+      "match_id": "18236",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.11917056419701294,
+      "heuristic": 0.07099988413765121
+    },
+    {
+      "shot_id": "0c34c7f4-4f70-4f05-a0dc-4e9845c02e6d",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": true,
+      "trained": 0.2316611922149263,
+      "heuristic": 0.16452231113031904
+    },
+    {
+      "shot_id": "22a18ac4-d5c5-4e5a-bf0d-ca779bc6a990",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08383375219104396,
+      "heuristic": 0.03398249509090841
+    },
+    {
+      "shot_id": "22c30d54-5293-47e8-ba25-27736a92d72c",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1872904455925406,
+      "heuristic": 0.08858546948439827
+    },
+    {
+      "shot_id": "27513203-1f93-4262-8d98-db2bb8ce1ed2",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10070473378947813,
+      "heuristic": 0.060632349976177356
+    },
+    {
+      "shot_id": "2c4fae73-a8be-4e14-83a4-53fed157de97",
+      "match_id": "18237",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.06914259861649677,
+      "heuristic": 0.06513296042474173
+    },
+    {
+      "shot_id": "2eec0df5-2696-4aa3-8acb-e21dbf7b574d",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20306570094709162,
+      "heuristic": 0.10027502280338844
+    },
+    {
+      "shot_id": "3063b4dd-e60e-483d-8890-f06484512fea",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06458206071683802,
+      "heuristic": 0.03533281937442629
+    },
+    {
+      "shot_id": "3b5abe0c-0bb1-4cfd-ab3f-5a17c212d392",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06276432945523412,
+      "heuristic": 0.024723999091277548
+    },
+    {
+      "shot_id": "3f05aefb-ca4c-472d-b13f-60a6e906c498",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2539375319107422,
+      "heuristic": 0.12822302868497848
+    },
+    {
+      "shot_id": "48479c5c-2ebf-4c49-a155-8a880bb51a1c",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09225932336023775,
+      "heuristic": 0.051338086333855566
+    },
+    {
+      "shot_id": "60eace19-683b-4cfd-b21b-164bf5075db3",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1133383330602082,
+      "heuristic": 0.06810018024562915
+    },
+    {
+      "shot_id": "62d5176a-a3fd-433c-90bb-d410467c58b3",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12858777407137975,
+      "heuristic": 0.07995485962661128
+    },
+    {
+      "shot_id": "63938240-cec1-4109-a1a3-f043c662298b",
+      "match_id": "18237",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.07299625204099791,
+      "heuristic": 0.06515014184901106
+    },
+    {
+      "shot_id": "7249bb24-f8dd-4f7e-8b57-f586f6f75fd0",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1274613025198125,
+      "heuristic": 0.07962470487527476
+    },
+    {
+      "shot_id": "7698da10-4f71-43fd-8c30-47e3613f8249",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0647038885782488,
+      "heuristic": 0.036201382109967845
+    },
+    {
+      "shot_id": "77d6f86a-2f39-4edc-94c9-edfe465f442e",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07062369762881392,
+      "heuristic": 0.03980068491233634
+    },
+    {
+      "shot_id": "7a04811f-92a8-4970-bc4e-d7aa59fa107a",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09409393283345815,
+      "heuristic": 0.055262701836598566
+    },
+    {
+      "shot_id": "94b83ce9-5ac2-4d3a-860f-f4ad92cd7e1b",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1083523449673187,
+      "heuristic": 0.11544683523638817
+    },
+    {
+      "shot_id": "97735b78-9a0b-473a-a0f0-7ad6362109a3",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0583313814229692,
+      "heuristic": 0.02255858851315768
+    },
+    {
+      "shot_id": "9c605adc-ca4c-4ccb-8381-154dd54fa370",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1083523449673187,
+      "heuristic": 0.11544683523638827
+    },
+    {
+      "shot_id": "ada1b4f6-322c-487b-a20b-08af0be16c68",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.05427309039859351,
+      "heuristic": 0.021119136896866595
+    },
+    {
+      "shot_id": "ba8bbc75-000a-4237-8a3f-8de86d7eb987",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15834305795551692,
+      "heuristic": 0.10284230137732847
+    },
+    {
+      "shot_id": "bf1ee838-b9ec-4af6-ba12-fd722ca0d42c",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.11344076298358685,
+      "heuristic": 0.06953547967541096
+    },
+    {
+      "shot_id": "c4a2e7ea-f127-4707-b523-421eaae6ac0a",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20592546430283168,
+      "heuristic": 0.1419551459873803
+    },
+    {
+      "shot_id": "ca99beb1-ca11-40ab-9017-567f31f19792",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2316611922149263,
+      "heuristic": 0.16452231113031904
+    },
+    {
+      "shot_id": "cd2cd1f5-e595-4d9f-b501-d661fa07bc15",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.43107405792638537,
+      "heuristic": 0.2881295834197585
+    },
+    {
+      "shot_id": "e62f96c8-620a-4c26-8f54-92b7f25d7055",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.11188343383740365,
+      "heuristic": 0.06554394119494639
+    },
+    {
+      "shot_id": "f20111d1-5222-46e0-adc3-437fd9733987",
+      "match_id": "18237",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15994587091724852,
+      "heuristic": 0.18400619602216053
+    },
+    {
+      "shot_id": "07cbde86-3135-4e29-8979-2567f935c7b1",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.24659575484051366,
+      "heuristic": 0.11606313006199678
+    },
+    {
+      "shot_id": "0e4aa482-5c72-4020-805e-f9a96402df4f",
+      "match_id": "18240",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.27621977287875515,
+      "heuristic": 0.2729822393628281
+    },
+    {
+      "shot_id": "0ea6bc24-e73f-4797-9af1-6ae3ec7a1fe2",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06517118487461265,
+      "heuristic": 0.05009498233057582
+    },
+    {
+      "shot_id": "0f180445-ae47-4978-bc52-fe43f2e08dfd",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.21908901572787307,
+      "heuristic": 0.20469293188007745
+    },
+    {
+      "shot_id": "18045edf-bd7f-4e38-a8e8-ae25c839065d",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.14288328427650168,
+      "heuristic": 0.05781722030658168
+    },
+    {
+      "shot_id": "1cea8bfe-7d7c-4e55-a72f-f1e991f1c188",
+      "match_id": "18240",
+      "goal": 1,
+      "penalty": true,
+      "trained": 0.24890766400891515,
+      "heuristic": 0.1419551459873803
+    },
+    {
+      "shot_id": "2b202229-20d8-43c6-8851-4e1d3abdb134",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.11392370120886065,
+      "heuristic": 0.052050976311117554
+    },
+    {
+      "shot_id": "4b31ef19-0fd1-456e-bb13-cd7f32cc8736",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.19672921689139003,
+      "heuristic": 0.10543365918052149
+    },
+    {
+      "shot_id": "4bdcc9f9-ef90-4857-a9bf-4845cb3b8f84",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08189126153078996,
+      "heuristic": 0.05490863104605302
+    },
+    {
+      "shot_id": "53a7815a-55f9-4810-aaa5-6c47f7f09128",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.24597598575761698,
+      "heuristic": 0.25333851721271894
+    },
+    {
+      "shot_id": "59f1d6ca-aec3-44de-8001-32e224b0bc0d",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.27460625100926284,
+      "heuristic": 0.3253581186579119
+    },
+    {
+      "shot_id": "6793c0f9-13e4-495a-b405-429fe4b97768",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20917112718315067,
+      "heuristic": 0.19516352723811242
+    },
+    {
+      "shot_id": "75f27532-b995-4f6f-a3fa-48823b6861c2",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.165025427473836,
+      "heuristic": 0.05281967226278101
+    },
+    {
+      "shot_id": "7f7dfb81-0fab-44d8-addc-77230576eed5",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20458053340566149,
+      "heuristic": 0.17572522260007495
+    },
+    {
+      "shot_id": "a3b50196-ad01-4b21-8f9b-a021cda593a7",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.21797422669779543,
+      "heuristic": 0.08126490544968627
+    },
+    {
+      "shot_id": "a83a0d0b-1291-414c-88e3-0b67d2914ba6",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09290900793145195,
+      "heuristic": 0.04365588199780389
+    },
+    {
+      "shot_id": "a8c889ab-58ab-44d4-a330-5b569583dd7a",
+      "match_id": "18240",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.42782133419649865,
+      "heuristic": 0.5771354508412134
+    },
+    {
+      "shot_id": "aba8a755-80f4-42c9-bb0e-0e970f832f62",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10199706617440564,
+      "heuristic": 0.03800128761912734
+    },
+    {
+      "shot_id": "c534d17d-5610-4ea4-a828-de6ad4f3cb27",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09860488791402713,
+      "heuristic": 0.06554394119494636
+    },
+    {
+      "shot_id": "fffdec88-1900-4f3b-9027-b4c97140309c",
+      "match_id": "18240",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.16729369625652607,
+      "heuristic": 0.13752640046336764
+    },
+    {
+      "shot_id": "00c46063-3591-4aad-a950-76bea28b84d9",
+      "match_id": "18241",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.0832286719133289,
+      "heuristic": 0.08907698005388365
+    },
+    {
+      "shot_id": "095d38e2-2cf8-4567-8f59-9d0010eed198",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07842930058872445,
+      "heuristic": 0.08244082115107843
+    },
+    {
+      "shot_id": "0d64fc55-2ac0-4c75-9e64-d1d97dd3d1bd",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.17021937094739234,
+      "heuristic": 0.20469293188007745
+    },
+    {
+      "shot_id": "149fc400-919b-4eef-aa7d-982d76b64f4c",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08167665316702923,
+      "heuristic": 0.05861573577301211
+    },
+    {
+      "shot_id": "3f5d727a-36c1-4ad1-9d53-42c3bac46e49",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.22876158778072217,
+      "heuristic": 0.1232303303999277
+    },
+    {
+      "shot_id": "421efef6-f7c1-4616-b1f1-82ea9c3367fa",
+      "match_id": "18241",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.07054713424397896,
+      "heuristic": 0.07526818579040716
+    },
+    {
+      "shot_id": "4be95fb7-0e95-4bea-881d-7b53f6266258",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.14546076860793977,
+      "heuristic": 0.06136387774288508
+    },
+    {
+      "shot_id": "4bf421f0-15c3-4434-87fc-9cd8843bf2ae",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2496753710232048,
+      "heuristic": 0.36687529711641914
+    },
+    {
+      "shot_id": "58115687-62b1-4e96-9b28-ce01df82cfdc",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.056317356805095406,
+      "heuristic": 0.042044406532984004
+    },
+    {
+      "shot_id": "6c131097-ab39-4e14-9d28-d9bb9f2c9413",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20457578973248783,
+      "heuristic": 0.11468519433302785
+    },
+    {
+      "shot_id": "8b0373f0-1ad3-4721-8669-f680d29a1287",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1322095465819267,
+      "heuristic": 0.14965423830329347
+    },
+    {
+      "shot_id": "8b6b58dc-d2bd-48bf-851e-51227e31e6bd",
+      "match_id": "18241",
+      "goal": 1,
+      "penalty": true,
+      "trained": 0.24599603467002346,
+      "heuristic": 0.1419551459873803
+    },
+    {
+      "shot_id": "92a52dca-8623-4215-9e02-f8eb87575d48",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.030079055842406353,
+      "heuristic": 0.027988824803568027
+    },
+    {
+      "shot_id": "b8fcb901-9619-48a8-8328-d69b9cabe33e",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.26142360260891373,
+      "heuristic": 0.09768641275185996
+    },
+    {
+      "shot_id": "c2b55c9b-ef26-4e80-9726-4f085bd43390",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06017858430496759,
+      "heuristic": 0.06209953428574338
+    },
+    {
+      "shot_id": "c9e94df6-7244-4f4a-814a-0195a03d115c",
+      "match_id": "18241",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.2259219655315105,
+      "heuristic": 0.3028145188352437
+    },
+    {
+      "shot_id": "cf0d3a2f-e6e6-4c23-9802-077ffd26c591",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15116396596091963,
+      "heuristic": 0.11764681798959492
+    },
+    {
+      "shot_id": "d0959a47-bc79-48f6-8e6d-9c32531fcc19",
+      "match_id": "18241",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.05962461341747865,
+      "heuristic": 0.052642386318975026
+    },
+    {
+      "shot_id": "d2a794a3-36fe-4096-b4a1-738668ca7a84",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.18939014026785625,
+      "heuristic": 0.24644459198243415
+    },
+    {
+      "shot_id": "ee01e3d7-51f7-4866-a935-04b024f9d7e4",
+      "match_id": "18241",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1644392214050812,
+      "heuristic": 0.078663690890392
+    },
+    {
+      "shot_id": "07630473-e001-407c-b626-013beac8331c",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12603181846542943,
+      "heuristic": 0.05987366984442528
+    },
+    {
+      "shot_id": "15d1aa41-9064-4c15-ab88-157fc9140369",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1099465498603928,
+      "heuristic": 0.05009498233057582
+    },
+    {
+      "shot_id": "230b02e5-9f93-4bd6-9110-6a633e3b013b",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08136927845889408,
+      "heuristic": 0.03360538479555106
+    },
+    {
+      "shot_id": "344acb91-8f9e-499d-ae65-39d7305e39ad",
+      "match_id": "18242",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.42195522797779583,
+      "heuristic": 0.34136497731760124
+    },
+    {
+      "shot_id": "3be90160-9abe-4039-9a90-77b25496dfe8",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0681291972045859,
+      "heuristic": 0.047396393307447854
+    },
+    {
+      "shot_id": "466ddafe-c119-4f94-950e-c7fa0d155a13",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12249616693062439,
+      "heuristic": 0.04704218889098978
+    },
+    {
+      "shot_id": "5694fb32-bc7d-4cf3-a4da-7e02ba721764",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08168420726188641,
+      "heuristic": 0.059267466735469836
+    },
+    {
+      "shot_id": "5fc64041-7054-4c1a-8302-291444f68662",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08799176409765887,
+      "heuristic": 0.0362718664748457
+    },
+    {
+      "shot_id": "6fe934d6-0306-4158-9518-54c63135f4d3",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15178821237290196,
+      "heuristic": 0.1082667604027535
+    },
+    {
+      "shot_id": "6ff7a431-2cf4-4f5a-8348-256c6dc44dad",
+      "match_id": "18242",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.254916476273599,
+      "heuristic": 0.2616683039766321
+    },
+    {
+      "shot_id": "7047fb08-8a84-4196-af84-196ccee7c64d",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.05961521769699486,
+      "heuristic": 0.04176759397213623
+    },
+    {
+      "shot_id": "7652b938-e1ce-47ad-835c-c24d4abc2381",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.33389571110856,
+      "heuristic": 0.22277764870997244
+    },
+    {
+      "shot_id": "7a60ac0c-9f72-437f-aede-36f6db6ba9a2",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12275279185207265,
+      "heuristic": 0.09719043684832956
+    },
+    {
+      "shot_id": "80e60ccc-bf8d-4c78-af73-07d1a7d2827c",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.23358701347735922,
+      "heuristic": 0.11606313006199678
+    },
+    {
+      "shot_id": "968cbe39-7bff-43cd-89b8-852c89e7a084",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12890240578016088,
+      "heuristic": 0.05490863104605302
+    },
+    {
+      "shot_id": "969f2ed8-b6cd-4214-bf3d-fddcf301f5b2",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.11390192592484887,
+      "heuristic": 0.08185695297700948
+    },
+    {
+      "shot_id": "96c49ca0-fe8a-4960-84fe-5166436bda01",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08799176409765887,
+      "heuristic": 0.0362718664748457
+    },
+    {
+      "shot_id": "a345546f-3a5b-474d-b1ad-84a450e9b034",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15099261286610846,
+      "heuristic": 0.12553300124594144
+    },
+    {
+      "shot_id": "b028efbb-c5d9-4f82-9b3f-6afb32ebda0b",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09622147970448479,
+      "heuristic": 0.07038904377414285
+    },
+    {
+      "shot_id": "b09ba265-78b8-4bc6-af24-eb3c4047c8e3",
+      "match_id": "18242",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.12331270737114913,
+      "heuristic": 0.09126839388788287
+    },
+    {
+      "shot_id": "b9e652ca-be91-40c1-80fb-9e02ae64f8dd",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.17212214670575263,
+      "heuristic": 0.08543426643835941
+    },
+    {
+      "shot_id": "ba1c4125-87d8-4b31-aacb-d15fdce97e8d",
+      "match_id": "18242",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1171917846254197,
+      "heuristic": 0.08946230929538586
+    },
+    {
+      "shot_id": "d8de9c17-e485-4624-938f-a340318ba58d",
+      "match_id": "18242",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.4313338319647782,
+      "heuristic": 0.34875347996117584
+    },
+    {
+      "shot_id": "0ed811d4-7d33-4edf-8574-9aa92614cb41",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08618000123653147,
+      "heuristic": 0.056269385045627444
+    },
+    {
+      "shot_id": "11d04bdc-9f8b-401b-b41e-37cb918d8bfa",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06456238684823323,
+      "heuristic": 0.029141453078288693
+    },
+    {
+      "shot_id": "11d68bb2-389d-4722-b2db-c1a4dd63e53e",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2975606079337231,
+      "heuristic": 0.37418613997465777
+    },
+    {
+      "shot_id": "129d6ccd-ef7d-44e2-87e1-b55d018f5e24",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.13282991486411902,
+      "heuristic": 0.06104076771650145
+    },
+    {
+      "shot_id": "2bf5883e-1d85-4412-b1e9-9f03ff8dafa0",
+      "match_id": "18243",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.5715464654886224,
+      "heuristic": 0.7114774851660244
+    },
+    {
+      "shot_id": "3628805f-8ba4-4fc2-b9c8-97e9f22051cb",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2550745446647166,
+      "heuristic": 0.1341293219383033
+    },
+    {
+      "shot_id": "3aeeaebf-bbe7-4bc3-b2fb-672bbcd92ff0",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.17096202055827453,
+      "heuristic": 0.12719842083199093
+    },
+    {
+      "shot_id": "446da448-8a3d-4a1e-a532-f47e5e3734c8",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.16170461679933615,
+      "heuristic": 0.06987134676057913
+    },
+    {
+      "shot_id": "44d0c095-b3a4-4383-9029-ccf6df635ba8",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.4462679971990703,
+      "heuristic": 0.40591338969045637
+    },
+    {
+      "shot_id": "501c97b6-3eac-4f65-a67a-1c7ec0d0d1bf",
+      "match_id": "18243",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.52069748398841,
+      "heuristic": 0.45252047601634315
+    },
+    {
+      "shot_id": "56844d38-55b8-41fe-9743-da228290fc51",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.27282632284664643,
+      "heuristic": 0.10914533060593704
+    },
+    {
+      "shot_id": "622f5af7-f231-4a79-a6d9-c50230fc7d35",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2120795576714906,
+      "heuristic": 0.16831532451099745
+    },
+    {
+      "shot_id": "6d8bd3d9-3b13-4598-ba20-230b39076d44",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.14219504549571,
+      "heuristic": 0.10572912975775645
+    },
+    {
+      "shot_id": "722da811-983e-4980-99d5-cf12a4f92d77",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.14203734708635984,
+      "heuristic": 0.0914610469663791
+    },
+    {
+      "shot_id": "725e7759-3d45-485e-a8e3-58084cd687d7",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.02428608067434099,
+      "heuristic": 0.01585324658141319
+    },
+    {
+      "shot_id": "73062342-06c0-452b-b0a9-6a8559e5d27d",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.14066477412443634,
+      "heuristic": 0.08171259283834043
+    },
+    {
+      "shot_id": "73a92d08-3803-4e21-b3ca-1ebbc693160f",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.05702963445987421,
+      "heuristic": 0.0362718664748457
+    },
+    {
+      "shot_id": "80f48391-c0c4-41df-803a-01fed4413e50",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.39503473354731644,
+      "heuristic": 0.33359355063221147
+    },
+    {
+      "shot_id": "855d5fee-a32c-4818-b5c8-9c98bb17bac5",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.47735595018712224,
+      "heuristic": 0.4824439426960137
+    },
+    {
+      "shot_id": "a97cb7f6-041a-45c0-8956-0a33429584af",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08906171964737865,
+      "heuristic": 0.05987366984442528
+    },
+    {
+      "shot_id": "ab8d3eb1-7ac8-462f-bea9-5bcefe22bc25",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15930885042186277,
+      "heuristic": 0.07721735694413184
+    },
+    {
+      "shot_id": "bdef2255-fc4c-44f3-a592-ab82658e7181",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.36568622109501026,
+      "heuristic": 0.23171733102542916
+    },
+    {
+      "shot_id": "d5c2ea12-053f-40a0-bf5e-941ab5d368eb",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10985328357754935,
+      "heuristic": 0.03817991572271984
+    },
+    {
+      "shot_id": "e64ae9d5-81cf-47ae-be17-f722322c3bdd",
+      "match_id": "18243",
+      "goal": 0,
+      "penalty": true,
+      "trained": 0.21625988908153157,
+      "heuristic": 0.1419551459873803
+    },
+    {
+      "shot_id": "2fed9dfd-c530-4567-b3e3-915490a97b84",
+      "match_id": "18244",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.11503069613275752,
+      "heuristic": 0.062475063151128905
+    },
+    {
+      "shot_id": "37989eeb-cd58-49ab-8512-791caa8a98b1",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09082948463251234,
+      "heuristic": 0.06498590777833373
+    },
+    {
+      "shot_id": "40d1bad9-beae-405c-b42e-c9cd0c306529",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.3133160496834144,
+      "heuristic": 0.2207422215320709
+    },
+    {
+      "shot_id": "7c5b5cfa-918e-426f-8edb-e7be2e64ff7c",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15162851244180583,
+      "heuristic": 0.08944200893714695
+    },
+    {
+      "shot_id": "7d9938d4-a094-4d47-b6dd-14326ac1cd48",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.13453235344115708,
+      "heuristic": 0.10999117487598357
+    },
+    {
+      "shot_id": "82cbcfa2-5cb2-4460-9fc9-f87df15f3a14",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.05771281491509654,
+      "heuristic": 0.043011494387451915
+    },
+    {
+      "shot_id": "944e9b65-7263-45e7-9cea-00379048a157",
+      "match_id": "18244",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.33846151124399176,
+      "heuristic": 0.19156640233953962
+    },
+    {
+      "shot_id": "af7c575a-50d8-419a-89a5-b4abbc11e3c9",
+      "match_id": "18244",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.14403746403074735,
+      "heuristic": 0.08380658738415052
+    },
+    {
+      "shot_id": "b5dd76c7-aa5d-4e7c-9686-e701b8310790",
+      "match_id": "18244",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.33223403038505805,
+      "heuristic": 0.33359355063221147
+    },
+    {
+      "shot_id": "c0774cb2-bcad-448a-843b-4c727f637282",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.04550757399021235,
+      "heuristic": 0.03378766002109894
+    },
+    {
+      "shot_id": "ce7a8043-3c29-47c7-a4dd-38bd8faa9742",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1412372757260447,
+      "heuristic": 0.06788184745272804
+    },
+    {
+      "shot_id": "e41ba6de-15b2-4695-aa3a-1713bf34291b",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07163399886775039,
+      "heuristic": 0.052102628332351554
+    },
+    {
+      "shot_id": "e4b1cf0c-c80a-4618-94f8-04a6696aa113",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07626802538437227,
+      "heuristic": 0.03769355467635992
+    },
+    {
+      "shot_id": "edbeec9b-c1a4-46dd-9b99-1df1d9a8e6fa",
+      "match_id": "18244",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06794080933065963,
+      "heuristic": 0.05215273255787399
+    },
+    {
+      "shot_id": "02f0755f-76cf-4d30-8062-369dc9509bdd",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20536051122074617,
+      "heuristic": 0.1034801810171421
+    },
+    {
+      "shot_id": "142e18c8-316a-4f9f-a0f8-3c41549ad1c3",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1735816492071041,
+      "heuristic": 0.09258796845011945
+    },
+    {
+      "shot_id": "18f64bd1-c8a9-4f31-9e58-3ec7a1de0a80",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0953960626636666,
+      "heuristic": 0.07388407558172982
+    },
+    {
+      "shot_id": "20b934f1-9afa-401d-9a16-f97fea2b80d9",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.18288137829086618,
+      "heuristic": 0.0998014729630629
+    },
+    {
+      "shot_id": "222c90b6-8293-409a-ac6d-e2c3c2e69948",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15833775370536587,
+      "heuristic": 0.12397776035275856
+    },
+    {
+      "shot_id": "30a872eb-fe88-4c46-858b-a4f487cb69e4",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12818398057900157,
+      "heuristic": 0.10075202463296169
+    },
+    {
+      "shot_id": "312f9c86-6a3c-42b1-bdeb-f92cb1b16a48",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06522224881265054,
+      "heuristic": 0.030189933845835164
+    },
+    {
+      "shot_id": "36687201-f131-4418-9dd0-f632bc9c4257",
+      "match_id": "18245",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.11016771463745505,
+      "heuristic": 0.08600811786467705
+    },
+    {
+      "shot_id": "399ac143-5f7b-4080-8c0b-3c18435d7fc1",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09538451840360858,
+      "heuristic": 0.05806002630575133
+    },
+    {
+      "shot_id": "3e93f456-9971-4a33-9b10-ee9961410a32",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07958313019252625,
+      "heuristic": 0.03425360807698443
+    },
+    {
+      "shot_id": "53b73ee0-8c9c-4b64-83c5-69fc453376a1",
+      "match_id": "18245",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.6187828924973462,
+      "heuristic": 0.6950700765420698
+    },
+    {
+      "shot_id": "6711367a-6855-4914-903e-a5e19771429c",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07881395231889607,
+      "heuristic": 0.03889808312817639
+    },
+    {
+      "shot_id": "6cb4171b-90e6-4473-831e-df7a2da29f28",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1975993538111426,
+      "heuristic": 0.18601572739936026
+    },
+    {
+      "shot_id": "7654fe57-734f-45d8-bc83-ab940cd37c45",
+      "match_id": "18245",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.11869829535018774,
+      "heuristic": 0.06320194944320764
+    },
+    {
+      "shot_id": "804f8c8e-d714-4e6a-9cd1-599665efb8c8",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.322904514919011,
+      "heuristic": 0.18954246466574157
+    },
+    {
+      "shot_id": "93c40040-ab9a-4549-8f0e-46c5c1c8e9cd",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12316060211657684,
+      "heuristic": 0.05353097049641007
+    },
+    {
+      "shot_id": "9def9ed2-52f0-496b-8ae8-f4c5a97c2d8a",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.29210078548561746,
+      "heuristic": 0.3651723408520792
+    },
+    {
+      "shot_id": "c36dfe04-2f8e-48f0-8df6-1c4d0b93a16e",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.13079526338476485,
+      "heuristic": 0.07049914226812305
+    },
+    {
+      "shot_id": "c7f3935c-23fa-4ddc-a6ee-eb9d0972d034",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.13905143124094527,
+      "heuristic": 0.06865982667299242
+    },
+    {
+      "shot_id": "e8c20962-0eef-4066-97ce-dcaad4f70b52",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10519137075113168,
+      "heuristic": 0.050463400448395715
+    },
+    {
+      "shot_id": "eda7e108-2479-46f2-9cd0-a0bc2939e352",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10819651855330449,
+      "heuristic": 0.08475449244942349
+    },
+    {
+      "shot_id": "fe6c7f60-2ff0-4077-882e-b045c8abc7c3",
+      "match_id": "18245",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.04805163712056351,
+      "heuristic": 0.03990433806117177
+    },
+    {
+      "shot_id": "2d031ac5-91ad-4e51-92c5-3a36b4ed1143",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20517934632891,
+      "heuristic": 0.10717534386105948
+    },
+    {
+      "shot_id": "39be210f-9f22-4c0e-bdc1-aedba8e16911",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.03853397613827907,
+      "heuristic": 0.03295954669113753
+    },
+    {
+      "shot_id": "4004264d-14a1-4e0d-b01d-a5d025e26c17",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.04453697712846453,
+      "heuristic": 0.03207259777866382
+    },
+    {
+      "shot_id": "40332dc4-d7f9-4716-8e44-1d3f75ff685b",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06958938116987005,
+      "heuristic": 0.06038596042899141
+    },
+    {
+      "shot_id": "56488ac2-014c-46f8-a2f6-3e20f2e74d48",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.04046914244076241,
+      "heuristic": 0.034291800041615264
+    },
+    {
+      "shot_id": "697d9519-480f-4b5c-8e6f-26519eea34e7",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.41072374765610287,
+      "heuristic": 0.270942971173042
+    },
+    {
+      "shot_id": "7af96bd6-9fe3-4de3-9b91-c000e7a36eca",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.030334230113279754,
+      "heuristic": 0.015701467050928206
+    },
+    {
+      "shot_id": "834c48aa-ba51-481c-a5b4-3f91f87b1db4",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.19597142115888389,
+      "heuristic": 0.1895463071236754
+    },
+    {
+      "shot_id": "88e73cb6-8cde-4fab-95f6-9a7d7d9b1234",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08698217182135923,
+      "heuristic": 0.06504852084892115
+    },
+    {
+      "shot_id": "89bcf4f1-7cdd-4cc0-95e7-60ed13ccec3a",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10395426689099295,
+      "heuristic": 0.04825461694515055
+    },
+    {
+      "shot_id": "a8b0c66e-51f0-4b76-a991-2fe3f4a8c48e",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.21687154890650562,
+      "heuristic": 0.10119378764708864
+    },
+    {
+      "shot_id": "b59370eb-a6e7-47e6-abc1-0f8f15d33b47",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2007781761932685,
+      "heuristic": 0.10463843087392842
+    },
+    {
+      "shot_id": "cca34ecd-9dbc-44a1-94db-f244aba90b2f",
+      "match_id": "22912",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.08720131322169553,
+      "heuristic": 0.07232708133835995
+    },
+    {
+      "shot_id": "dfffee9b-6c44-40b2-aa8b-408ffb592951",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.03223831832471507,
+      "heuristic": 0.0289661235908257
+    },
+    {
+      "shot_id": "e3ae0a6b-4b2d-4738-8c67-61fe693430a4",
+      "match_id": "22912",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.06690386853413746,
+      "heuristic": 0.046677424620703394
+    },
+    {
+      "shot_id": "ea96e2b2-af1e-4157-a700-5919a9c075dc",
+      "match_id": "22912",
+      "goal": 1,
+      "penalty": true,
+      "trained": 0.16388411477876527,
+      "heuristic": 0.14639278414304482
+    },
+    {
+      "shot_id": "08eb8fb6-02d1-4124-92e7-2fed285e9b81",
+      "match_id": "2302764",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.22923958519938034,
+      "heuristic": 0.12918857625688063
+    },
+    {
+      "shot_id": "3e9e78a0-0e9b-4b46-b37a-77b25bd40d87",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.03965571857787654,
+      "heuristic": 0.030964212705292607
+    },
+    {
+      "shot_id": "5901bdb4-f341-4756-953d-3ee7198ea99d",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.3224199512122038,
+      "heuristic": 0.3788623857882307
+    },
+    {
+      "shot_id": "64cc7e5d-31f8-4ec0-9df6-ebe9b1d2880b",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.08240251392353286,
+      "heuristic": 0.0559758419176597
+    },
+    {
+      "shot_id": "6978b7c3-426d-42ae-9069-5f32d0a8c30f",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1527127721463925,
+      "heuristic": 0.140580611855396
+    },
+    {
+      "shot_id": "6a9bc88d-a268-45c2-bb2d-ee79febebcb8",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.20299817513530946,
+      "heuristic": 0.20267618564246442
+    },
+    {
+      "shot_id": "76002b10-608c-41ea-8b4c-7ed986c190a6",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": true,
+      "trained": 0.24364332135546443,
+      "heuristic": 0.13978193064486738
+    },
+    {
+      "shot_id": "8dac8ce8-2193-4d63-892e-5b3a2597c07d",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.19349216549479742,
+      "heuristic": 0.15991961620440695
+    },
+    {
+      "shot_id": "98fe7fab-3ba8-4724-84a5-35c23e41b772",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.11132540484644353,
+      "heuristic": 0.07304763092049141
+    },
+    {
+      "shot_id": "aa388041-7e29-4b65-b17d-9a4fb1c5c47d",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.13206981259052009,
+      "heuristic": 0.11547915309839606
+    },
+    {
+      "shot_id": "aa6cc484-518a-4e39-8592-8d4ad159f43e",
+      "match_id": "2302764",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.38125574170334514,
+      "heuristic": 0.3720321206656264
+    },
+    {
+      "shot_id": "c0fd8378-1825-4265-b83b-29e809425859",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.3385735826463561,
+      "heuristic": 0.2070470725881559
+    },
+    {
+      "shot_id": "c401dbb3-5731-4cce-9c22-66d91143987b",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.04637391723991083,
+      "heuristic": 0.021999017744171328
+    },
+    {
+      "shot_id": "c6808176-723b-41b0-a7ff-70c951acae9d",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10637235128512508,
+      "heuristic": 0.05504724320868189
+    },
+    {
+      "shot_id": "ec78705a-7839-407d-b759-8a061dc2023b",
+      "match_id": "2302764",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.4521961604300807,
+      "heuristic": 0.3275948987082307
+    },
+    {
+      "shot_id": "ee135123-b822-4de1-acbe-f75eaf3be9ae",
+      "match_id": "2302764",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.0898919416418055,
+      "heuristic": 0.07235775128334662
+    },
+    {
+      "shot_id": "ef98b6a0-a47e-4e1f-9c1c-846940810986",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.6323854902371735,
+      "heuristic": 0.5871274472602872
+    },
+    {
+      "shot_id": "f1f292c0-5590-4108-b3bf-36d4f4aaf756",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0687560330090756,
+      "heuristic": 0.05542404022657025
+    },
+    {
+      "shot_id": "fa8f69a4-d9b1-4184-9a7b-f9e0945c08d8",
+      "match_id": "2302764",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.05384556725431248,
+      "heuristic": 0.04356523483683003
+    },
+    {
+      "shot_id": "04948584-8217-48d0-9853-dcf4d7143860",
+      "match_id": "3750200",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10968598466063785,
+      "heuristic": 0.04901542888271536
+    },
+    {
+      "shot_id": "4969dea5-a145-44f6-ae0d-74df36be7458",
+      "match_id": "3750200",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.22739210264333937,
+      "heuristic": 0.26851243436305916
+    },
+    {
+      "shot_id": "7d50c4a9-be2e-4cf1-9b59-aa47d3cf4a3e",
+      "match_id": "3750200",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0934035230588529,
+      "heuristic": 0.07973312844398084
+    },
+    {
+      "shot_id": "82017a86-dd1d-4792-83f9-9ed4ccd42445",
+      "match_id": "3750200",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.1587590697492919,
+      "heuristic": 0.06724020492614673
+    },
+    {
+      "shot_id": "9738a2a4-39b1-40de-84e2-582d8c94d594",
+      "match_id": "3750200",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1872725047009517,
+      "heuristic": 0.10537416509382151
+    },
+    {
+      "shot_id": "986f47db-df93-488c-a8e9-6cca0379fd51",
+      "match_id": "3750200",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.15499914548748947,
+      "heuristic": 0.07292419264780908
+    },
+    {
+      "shot_id": "afb3e917-b271-41a8-add7-88edca0f96c9",
+      "match_id": "3750200",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.16488403889487335,
+      "heuristic": 0.1447795528843027
+    },
+    {
+      "shot_id": "b6849131-b60e-454e-850b-3f1aea317bd5",
+      "match_id": "3750200",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.0693039059068957,
+      "heuristic": 0.03475217730904949
+    },
+    {
+      "shot_id": "e0493116-eea1-4386-98f0-2b8d75d44b3c",
+      "match_id": "3750200",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07879247677929631,
+      "heuristic": 0.06499274476838307
+    },
+    {
+      "shot_id": "1e573054-3265-4627-beab-08f452936a16",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.05295741302575668,
+      "heuristic": 0.038511159582340734
+    },
+    {
+      "shot_id": "370d6a4c-c5f9-46df-b9b9-5184fffdfe60",
+      "match_id": "3750201",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.19310117478894048,
+      "heuristic": 0.07516904895678168
+    },
+    {
+      "shot_id": "3ecbc280-9317-49be-b091-e946a5c7e3da",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.42543746202580107,
+      "heuristic": 0.23321397975959615
+    },
+    {
+      "shot_id": "573c9610-33f6-4dfa-8f7d-5f719d562c97",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.10458054991170262,
+      "heuristic": 0.09459207324721072
+    },
+    {
+      "shot_id": "58372877-a11f-4602-9a60-bfd55757e1f9",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.31764003972178884,
+      "heuristic": 0.18205629750709326
+    },
+    {
+      "shot_id": "6dca9d76-f30d-473c-be83-0d6edc753198",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.03379958221922322,
+      "heuristic": 0.02629092341655364
+    },
+    {
+      "shot_id": "8fc1aeff-79bd-4456-81fe-de5068c6c30b",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.41598769338633235,
+      "heuristic": 0.2646662782246754
+    },
+    {
+      "shot_id": "966e642a-6bf6-4cde-8a6a-63807d1a8b5e",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.3020822007544089,
+      "heuristic": 0.12394125757697882
+    },
+    {
+      "shot_id": "a3f6a771-4899-4d85-83b2-81a214923891",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.12755283074298718,
+      "heuristic": 0.11896487395451431
+    },
+    {
+      "shot_id": "bc51838b-e9eb-422f-8e73-c8409f40b5b4",
+      "match_id": "3750201",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.18900231008855198,
+      "heuristic": 0.1938616999321667
+    },
+    {
+      "shot_id": "bdc9b5af-6b7f-4d09-9005-9c4d34c5bef0",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2773533003459294,
+      "heuristic": 0.11185875089180329
+    },
+    {
+      "shot_id": "d8f21b1d-d753-4baa-a48b-13f4b4b4fcdd",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.09559022505866697,
+      "heuristic": 0.04644180176008293
+    },
+    {
+      "shot_id": "ea14f2b6-43cd-4d42-8126-bca240263cac",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1626438797505028,
+      "heuristic": 0.16198522699038886
+    },
+    {
+      "shot_id": "f281ea0a-5a29-4d47-b2db-4cad38dd958a",
+      "match_id": "3750201",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.24445795783599703,
+      "heuristic": 0.10456338218236351
+    },
+    {
+      "shot_id": "015f91d8-4a0f-4544-8588-9deb8e92ed0b",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.051074288030855876,
+      "heuristic": 0.03271477269970332
+    },
+    {
+      "shot_id": "14be20f9-2a56-4138-8a64-7f1a9f6d5f9e",
+      "match_id": "3752619",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.154220413375442,
+      "heuristic": 0.09633233859382194
+    },
+    {
+      "shot_id": "19de3897-d14a-487e-9f71-055f23879e40",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.17873456592077921,
+      "heuristic": 0.14471061901006677
+    },
+    {
+      "shot_id": "2def7400-094f-4aa7-8e46-7a27151fcfaa",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.146081622402253,
+      "heuristic": 0.11711700921754514
+    },
+    {
+      "shot_id": "4855e5fb-2f78-4f0e-b87a-bc51af23021b",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.03346320802048638,
+      "heuristic": 0.02609310567437789
+    },
+    {
+      "shot_id": "4c5e50db-e527-4951-bcff-4907e445d454",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.2376415001859197,
+      "heuristic": 0.2398600166217669
+    },
+    {
+      "shot_id": "5f5dcf87-cb30-4edc-8640-1d94123695dd",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1186381030212446,
+      "heuristic": 0.0724670496796351
+    },
+    {
+      "shot_id": "845576f6-7333-4f4f-9510-e87ce2db90d1",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.07575784700857288,
+      "heuristic": 0.05754853595293564
+    },
+    {
+      "shot_id": "dba87c72-d73a-484b-955b-c147e553c335",
+      "match_id": "3752619",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.20731650051280381,
+      "heuristic": 0.13409898978643991
+    },
+    {
+      "shot_id": "deeb0d54-a210-4016-bc26-23eed01d7338",
+      "match_id": "3752619",
+      "goal": 0,
+      "penalty": false,
+      "trained": 0.1571739737149076,
+      "heuristic": 0.13127041573465245
+    },
+    {
+      "shot_id": "ef776d09-eb2c-4dea-905c-69c4211a54cb",
+      "match_id": "3752619",
+      "goal": 1,
+      "penalty": false,
+      "trained": 0.15990509801922081,
+      "heuristic": 0.0877732988547281
+    }
+  ]
+}

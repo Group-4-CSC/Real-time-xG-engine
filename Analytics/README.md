@@ -214,3 +214,45 @@ that the work and AI disclosure meet the course requirements. Team decisions
 and final acceptance remain with the students. Use a feature branch and teammate
 review before merging; do not treat this experiment as approval to replace the
 application's heuristic.
+
+## Finals-only retrospective evaluation
+
+This experiment uses the project's checked-in Champions League finals, without
+fetching any additional datasets. The input match IDs are restricted to the 14
+IDs in `matchCollection.csv`. All 429 shot types in the committed shot CSV agree
+with the corresponding raw event types. MongoDB was not queried for this run.
+
+```bash
+python -m pip install -r Analytics/requirements-ml.txt
+python -m Analytics.train_finals_only_xg --output-directory /tmp/finals-only-run
+python -m unittest discover -s Analytics -p 'test_*.py'
+```
+
+A teammate can supply a read-only MongoDB export later to verify the stored data.
+Normalize it to the existing CSV contract and pass `--shot-csv SHOTS.csv` and
+`--match-csv MATCHES.csv`. Required shot columns are `id`, `match_id`, `period`,
+`x`, `y`, `body_part`, and `outcome`. Match CSV requires `MatchID`. Coordinates
+are normalized 0–100 and shootout shots (period 5) are skipped. Optional
+`ShotTypeName` identifies in-match penalties for reporting. Missing or
+unrecognized shot types remain unknown. Use a new output directory for each run.
+
+Fixed-C logistic regression uses distance, angle, and body part; outcomes only
+supply labels. Shot type, StatsBomb xG, and actual outcomes do not reach the feature
+vector. Each final is held out in turn; the same preprocessor and classifier are
+refit on the other 13 finals. The pooled scores use one held-out prediction per
+eligible shot and compare with the heuristic on those exact shots. Out-of-area
+shots have no prediction. No tuning was performed. As these finals were previously
+analyzed, the results are retrospective rather than a new independent benchmark.
+
+| Model on 247 in-box shots (41 goals) | Brier ↓ | Log loss ↓ |
+| --- | ---: | ---: |
+| Finals-only logistic model | 0.13128 | 0.42496 |
+| Existing heuristic | 0.12891 | 0.42146 |
+
+The heuristic scored slightly better on both metrics. The 429 non-shootout shots
+included 182 unsupported shots. Only six supported attempts were penalties,
+and three scored; we therefore report them separately without fitting a penalty
+indicator. The [paired results](experiments/finals_only_report.json) include
+all 14 folds and the penalty slice. The [experimental coefficients](experiments/finals_only_coefficients.json)
+come from a separate refit on all 14 finals and are not the predictions used for
+the table. Django continues to serve the heuristic.

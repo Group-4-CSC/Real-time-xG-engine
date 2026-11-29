@@ -1,0 +1,18 @@
+{
+  "model_version": "finals-only-experimental-v1",
+  "scope": "penalty_area_only",
+  "intercept": 0.0006980701139998047,
+  "distance_weight": -0.16589813956759847,
+  "angle_weight": 0.006729471167905512,
+  "body_part_offsets": {
+    "head": -0.8211094460691941,
+    "left_foot": -0.010074518621535671,
+    "other": 0.4700742775705347,
+    "right_foot": 0.3591311148031332
+  },
+  "source": "checked_in_finals_csv",
+  "input_sha256": {
+    "shots": "d96b5b877e7ed5ace53686e705ecf4eeaa32587abe5a83dd59f535dafe363e5c",
+    "matches": "3cc69e08594e9d5d3457a0c0bf679ba337024427be61372df3f52369042e0cc7"
+  }
+}
