@@ -77,6 +77,7 @@ class MatchesEndpointTests(SimpleTestCase):
         ):
             with self.assertRaises(MatchDatabaseError):
                 get_match_database()
+
     def test_projects_and_groups_shots_for_multiple_matches(self):
         client, database, matches, shots = self.collections(
             [
@@ -97,6 +98,7 @@ class MatchesEndpointTests(SimpleTestCase):
                     "match_id": "101",
                     "player": "Sam",
                     "team": "North",
+                    "period": 1,
                     "minute": 12,
                     "x": 90,
                     "y": 45,
@@ -134,6 +136,7 @@ class MatchesEndpointTests(SimpleTestCase):
                             "id": "7",
                             "player": "Sam",
                             "team": "North",
+                            "period": 1,
                             "minute": 12,
                             "x": 90,
                             "y": 45,
@@ -151,6 +154,7 @@ class MatchesEndpointTests(SimpleTestCase):
                             "id": "shot-2",
                             "player": "Alex",
                             "team": "West",
+                            "period": None,
                             "minute": 80,
                             "x": 84,
                             "y": 52,
@@ -185,6 +189,7 @@ class MatchesEndpointTests(SimpleTestCase):
                     "id": 1,
                     "player": 1,
                     "team": 1,
+                    "period": 1,
                     "minute": 1,
                     "x": 1,
                     "y": 1,
