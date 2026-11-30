@@ -71,7 +71,7 @@ DATABASES = {
     "default": {
         "ENGINE": "django_mongodb_backend",
         "HOST": os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017"),
-        "NAME": os.getenv("MONGODB_DATABASE", "football_xg"),
+        "NAME": os.getenv("MONGODB_DATABASE", "xg_database"),
     }
 }
 

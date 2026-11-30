@@ -4,7 +4,7 @@ from django.test import SimpleTestCase
 from pymongo.errors import ServerSelectionTimeoutError
 from rest_framework.test import APIClient
 
-from api.matches import MatchDatabaseError, fetch_matches
+from api.matches import MatchDatabaseError, fetch_matches, get_match_database
 
 
 class MatchesEndpointTests(SimpleTestCase):
@@ -21,6 +21,62 @@ class MatchesEndpointTests(SimpleTestCase):
         client = MagicMock()
         return client, database, match_collection, shot_collection
 
+    @patch("api.matches.MongoClient")
+    def test_builds_atlas_uri_from_separate_environment_values(
+        self, mock_mongo_client
+    ):
+        client = MagicMock()
+        database = MagicMock()
+        client.__getitem__.return_value = database
+        mock_mongo_client.return_value = client
+
+        with patch.dict(
+            "os.environ",
+            {
+                "MONGODB_URI": "mongodb+srv://cluster_host/",
+                "MONGO_HOST": "cluster0.example.mongodb.net",
+                "MONGO_USERNAME": "database user",
+                "MONGO_PASSWORD": "p@ss/word",
+            },
+            clear=True,
+        ):
+            returned_client, returned_database = get_match_database()
+
+        self.assertIs(returned_client, client)
+        self.assertIs(returned_database, database)
+        mock_mongo_client.assert_called_once_with(
+            "mongodb+srv://database+user:p%40ss%2Fword@"
+            "cluster0.example.mongodb.net/?retryWrites=true&w=majority"
+        )
+
+    @patch("api.matches.MongoClient")
+    def test_full_mongodb_uri_takes_precedence(self, mock_mongo_client):
+        client = MagicMock()
+        mock_mongo_client.return_value = client
+
+        with patch.dict(
+            "os.environ",
+            {
+                "MONGODB_URI": "mongodb://localhost:27018/xg_database",
+                "MONGO_USERNAME": "ignored",
+                "MONGO_PASSWORD": "ignored",
+            },
+            clear=True,
+        ):
+            get_match_database()
+
+        mock_mongo_client.assert_called_once_with(
+            "mongodb://localhost:27018/xg_database"
+        )
+
+    def test_missing_atlas_credentials_raise_domain_error(self):
+        with patch.dict(
+            "os.environ",
+            {"MONGODB_URI": "mongodb+srv://cluster_host/"},
+            clear=True,
+        ):
+            with self.assertRaises(MatchDatabaseError):
+                get_match_database()
     def test_projects_and_groups_shots_for_multiple_matches(self):
         client, database, matches, shots = self.collections(
             [

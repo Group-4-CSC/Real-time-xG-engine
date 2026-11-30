@@ -1,3 +1,6 @@
+import os
+from urllib.parse import quote_plus
+
 from django.conf import settings
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
@@ -28,9 +31,28 @@ class MatchDatabaseError(Exception):
     pass
 
 
+def _mongo_uri():
+    configured_uri = os.getenv("MONGODB_URI", "").strip()
+    if configured_uri and "cluster_host" not in configured_uri:
+        return configured_uri
+
+    username = os.getenv("MONGO_USERNAME", "").strip()
+    password = os.getenv("MONGO_PASSWORD", "")
+    host = os.getenv("MONGO_HOST", "cluster0.lcou5nn.mongodb.net").strip()
+    if not username or not password:
+        raise MatchDatabaseError("MongoDB credentials are not configured")
+    if not host:
+        raise MatchDatabaseError("MongoDB host is not configured")
+
+    return (
+        f"mongodb+srv://{quote_plus(username)}:{quote_plus(password)}@{host}/"
+        "?retryWrites=true&w=majority"
+    )
+
+
 def get_match_database():
     database_settings = settings.DATABASES["default"]
-    client = MongoClient(database_settings["HOST"])
+    client = MongoClient(_mongo_uri())
     return client, client[database_settings["NAME"]]
 
 
