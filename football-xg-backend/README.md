@@ -24,7 +24,15 @@ Set `MONGODB_URI` and `MONGODB_DATABASE` in `.env` to the values shared by the d
 ## API
 
 - `GET /api/health/` returns `{"status": "ok"}`. This checks that the API process is responding; it does not check MongoDB connectivity.
-- `POST /api/xg/calculate/` accepts a shot in the shared format and returns an xG estimate:
+- `GET /api/matches/` returns the matches from MongoDB as
+  `[{match_id, teams, shots: [{id, player, team, minute, x, y, outcome, xg, match_id}]}]`.
+  `teams` is ordered as home team then away team. Identifiers are strings for
+  frontend compatibility, missing shot xG values are returned as `null`, and
+  shots that do not reference a returned match are omitted. This endpoint only
+  reads `matchCollection` and `shotCollection`; `MONGODB_URI` and
+  `MONGODB_DATABASE` configure its database. A database failure returns HTTP
+  503 with a generic error and no provider or connection details. Live
+  connectivity is not exercised by the unit tests.- `POST /api/xg/calculate/` accepts a shot in the shared format and returns an xG estimate:
 
 	```json
 	{
