@@ -25,6 +25,10 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'), object_pairs_hook=unique, parse_constant=reject)
 
 
+class LiveProvenanceError(ValueError):
+    """The live endpoint response is unsuitable as provider evidence."""
+
+
 def live_summary(url, example):
     """Use PR #58's HTTP contract; credentials, if any, stay in environment."""
     parsed = urlsplit(url)
@@ -39,11 +43,16 @@ def live_summary(url, example):
         payload = json.load(response)
     if payload.get('is_placeholder') is not False:
         raise ValueError('Backend returned a placeholder or missing contract flag')
-    return payload.get('summary')
+    if payload.get('source') != 'ai' or payload.get('is_fallback') is not False:
+        raise LiveProvenanceError('Backend did not return a provider-generated summary')
+    summary = payload.get('summary')
+    if not isinstance(summary, str) or not summary.strip():
+        raise LiveProvenanceError('Backend did not return summary text')
+    return summary
 
 
 def run(dataset_path=ROOT / 'golden/examples.json', responses_path=ROOT / 'responses/mock.json',
-        mode='mock', backend_url=None):
+        mode='mock', backend_url=None, *, capture_live_text=False):
     config = read_json(ROOT / 'config.json')
     result = {
         'dataset_version': '1.0', 'dataset_sha256': None, 'mode': mode,
@@ -54,11 +63,13 @@ def run(dataset_path=ROOT / 'golden/examples.json', responses_path=ROOT / 'respo
         'hallucination_pass_rate': 0.0, 'counterfactual_bias_pass_rate': 0.0,
         'required_thresholds': config['checks'], 'case_results': [],
         'overall_pass': False, 'release_ready': False,
-        'human_review_status': 'pending; Jason fixture review and independent tone review required',
+        'human_review_status': 'pending; independent review of provider outputs required',
         'scope': 'Restricted-language factual checks and name-swap invariance only; not proof of arbitrary-language factuality or absence of social bias',
         'failure_reasons': [],
     }
     try:
+        if capture_live_text and mode != 'live':
+            raise ValueError('--capture-live-text is only available in live mode')
         dataset = load_dataset(dataset_path, require_complete=True)
         result['dataset_version'] = dataset['schema_version']
         result['dataset_sha256'] = hashlib.sha256(Path(dataset_path).read_bytes()).hexdigest()
@@ -105,9 +116,13 @@ def run(dataset_path=ROOT / 'golden/examples.json', responses_path=ROOT / 'respo
                                 raise ValueError(f'Exactly {repeats} responses required per variant')
                             text = values[repeat]
                         check = evaluate_summary(text, facts, config)
+                        if capture_live_text:
+                            check['summary_for_human_review'] = text
                     except Exception as error:
                         # Never include transport exception text: URLs can contain secrets.
-                        reason = str(error) if mode != 'live' and isinstance(error, ValueError) else type(error).__name__
+                        reason = (str(error) if isinstance(error, LiveProvenanceError)
+                                  or (mode != 'live' and isinstance(error, ValueError))
+                                  else type(error).__name__)
                         check = {'pass': False, 'claims': {}, 'reasons': [f'Response unavailable/invalid: {reason}']}
                     checked.append(check)
                     case['outputs'].append({'variant': variant, 'repeat': repeat + 1, **check})
@@ -133,12 +148,17 @@ def main(argv=None):
     parser.add_argument('--responses', type=Path, default=ROOT / 'responses/mock.json')
     parser.add_argument('--mode', choices=['mock', 'prerecorded', 'live'], default='mock')
     parser.add_argument('--backend-url')
+    parser.add_argument('--capture-live-text', action='store_true',
+                        help='Include provider text in a local artifact for human review')
     parser.add_argument('--output', type=Path, default=ROOT / 'results/latest.json')
     args = parser.parse_args(argv)
     protected = [args.dataset, args.responses, ROOT / 'config.json', ROOT / 'golden/schema.json', ROOT / 'golden/coverage-plan.json']
+    if args.mode == 'live':
+        protected.append(ROOT / 'results/latest.json')
     if any(args.output.resolve() == p.resolve() or (args.output.exists() and p.exists() and args.output.samefile(p)) for p in protected):
-        parser.error('Output must not overwrite dataset, responses, schema, plan, or configuration')
-    result = run(args.dataset, args.responses, args.mode, args.backend_url)
+        parser.error('Output cannot overwrite evaluation inputs or, in live mode, the default mock report.')
+    result = run(args.dataset, args.responses, args.mode, args.backend_url,
+                 capture_live_text=args.capture_live_text)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     print(json.dumps({key: value for key, value in result.items() if key not in ('case_results', 'required_thresholds')}, indent=2))

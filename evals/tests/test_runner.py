@@ -194,12 +194,28 @@ class RunnerTests(unittest.TestCase):
             self.assertFalse(run(mode='live')['overall_pass'])
 
     def test_live_http_adapter_uses_backend_payload_and_rejects_placeholder(self):
-        with patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps({'summary': 'text', 'is_placeholder': False}).encode())) as request:
+        with patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps({'summary': 'text', 'is_placeholder': False, 'source': 'ai', 'is_fallback': False}).encode())) as request:
             self.assertEqual(live_summary('http://127.0.0.1:8000/api/ai/match-summary/', self.examples[0]), 'text')
             self.assertEqual(json.loads(request.call_args.args[0].data), to_backend(self.examples[0]))
             self.assertEqual(request.call_args.args[0].method, 'POST')
         with patch('evals.run_evals.urlopen', return_value=io.BytesIO(b'{"summary":"placeholder","is_placeholder":true}')):
             with self.assertRaises(ValueError):
                 live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
+        for payload in (
+            {'summary': 'fallback', 'is_placeholder': False, 'source': 'fallback', 'is_fallback': True},
+            {'summary': 'unknown origin', 'is_placeholder': False},
+        ):
+            with patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps(payload).encode())):
+                with self.assertRaisesRegex(ValueError, 'provider-generated'):
+                    live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
         for url in ['http://public.example.com/api', 'https://user:password@example.com/api']:
             with self.assertRaises(ValueError):live_summary(url, self.examples[0])
+
+    def test_live_text_capture_retains_provider_output_for_human_review(self):
+        with patch.dict(os.environ, {}, clear=True), \
+             patch('evals.run_evals.live_summary', return_value='valid provider provenance, unknown prose'):
+            result = run(mode='live', backend_url='https://example.com/summary', capture_live_text=True)
+        self.assertEqual(result['evaluated_outputs'], 90)
+        self.assertFalse(result['overall_pass'])
+        self.assertEqual(result['case_results'][0]['outputs'][0]['summary_for_human_review'],
+                         'valid provider provenance, unknown prose')

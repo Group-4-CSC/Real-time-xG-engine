@@ -2667,7 +2667,7 @@
   ],
   "overall_pass": true,
   "release_ready": false,
-  "human_review_status": "pending; Jason fixture review and independent tone review required",
+  "human_review_status": "pending; independent review of provider outputs required",
   "scope": "Restricted-language factual checks and name-swap invariance only; not proof of arbitrary-language factuality or absence of social bias",
   "failure_reasons": [],
   "provenance": "Synthetic controlled-language mock snapshots, not real-provider output; generated once for evaluator regression controls.",
