@@ -53,7 +53,7 @@ def _mongo_uri():
 
 def get_match_database():
     database_settings = settings.DATABASES["default"]
-    client = MongoClient(_mongo_uri())
+    client = MongoClient(_mongo_uri(), serverSelectionTimeoutMS=5000)
     return client, client[database_settings["NAME"]]
 
 

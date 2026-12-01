@@ -46,7 +46,8 @@ class MatchesEndpointTests(SimpleTestCase):
         self.assertIs(returned_database, database)
         mock_mongo_client.assert_called_once_with(
             "mongodb+srv://database+user:p%40ss%2Fword@"
-            "cluster0.example.mongodb.net/?retryWrites=true&w=majority"
+            "cluster0.example.mongodb.net/?retryWrites=true&w=majority",
+            serverSelectionTimeoutMS=5000,
         )
 
     @patch("api.matches.MongoClient")
@@ -66,7 +67,8 @@ class MatchesEndpointTests(SimpleTestCase):
             get_match_database()
 
         mock_mongo_client.assert_called_once_with(
-            "mongodb://localhost:27018/xg_database"
+            "mongodb://localhost:27018/xg_database",
+            serverSelectionTimeoutMS=5000,
         )
 
     def test_missing_atlas_credentials_raise_domain_error(self):
