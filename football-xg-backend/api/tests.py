@@ -8,6 +8,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 from Analytics.xg_model import compute_xg as analytics_compute_xg
+from django.core.cache import cache
 from django.test import SimpleTestCase
 from rest_framework.test import APIClient
 
@@ -227,6 +228,7 @@ class XGEndpointTests(SimpleTestCase):
 class AIMatchSummaryEndpointTests(SimpleTestCase):
 
     def setUp(self):
+        cache.clear()
         self.client = APIClient()
 
         self.url = "/api/ai/match-summary/"
