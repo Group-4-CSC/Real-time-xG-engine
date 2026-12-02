@@ -142,7 +142,7 @@ def _expected_assessment(stats):
         first["xg"],
         second["xg"],
         rel_tol=0,
-        abs_tol=0.01,
+        abs_tol=0.01 + 1e-12,
     ):
         xg_leader = "even"
     else:

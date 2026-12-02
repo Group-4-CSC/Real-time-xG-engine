@@ -8,6 +8,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 from Analytics.xg_model import compute_xg as analytics_compute_xg
+from api.ai_summary import _expected_assessment
 from django.test import SimpleTestCase
 from rest_framework.test import APIClient
 
@@ -713,6 +714,101 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         )
 
         self.assert_fallback(response)
+
+    @patch.dict(
+        os.environ,
+        {"OPENAI_API_KEY": "mock-test-key"},
+    )
+    @patch("api.ai_summary.urlopen")
+    def test_partial_coverage_with_numeric_xg_still_names_the_xg_leader(
+        self, mock_urlopen
+    ):
+        # Golden MS-07: both teams have partial coverage, team_a leads supported xG.
+        self.payload["teams"] = [
+            {
+                "name": "Falcons",
+                "shots": 12,
+                "goals": 1,
+                "xg": 1.4,
+                "xg_calculated_shots": 7,
+                "xg_missing_shots": 5,
+            },
+            {
+                "name": "Harbor",
+                "shots": 9,
+                "goals": 2,
+                "xg": 0.9,
+                "xg_calculated_shots": 6,
+                "xg_missing_shots": 3,
+            },
+        ]
+        mock_urlopen.return_value = self.provider_response(
+            json.dumps(
+                {
+                    "score_winner": "team_b",
+                    "xg_leader": "team_a",
+                    "coverage": "partial",
+                }
+            )
+        )
+
+        response = self.client.post(self.url, self.payload, format="json")
+
+        self.assertEqual(response.json()["source"], "ai")
+        self.assertIn(
+            "Falcons had higher supported-shot xG",
+            response.json()["summary"],
+        )
+
+        mock_urlopen.return_value = self.provider_response(
+            json.dumps(
+                {
+                    "score_winner": "team_b",
+                    "xg_leader": "insufficient",
+                    "coverage": "partial",
+                }
+            )
+        )
+
+        response = self.client.post(self.url, self.payload, format="json")
+
+        self.assertTrue(response.json()["is_fallback"])
+
+    def test_xg_leader_tolerance_and_coverage_are_independent(self):
+        def assess(first_xg, second_xg, missing=0):
+            team = {
+                "shots": 5,
+                "goals": 0,
+                "xg_calculated_shots": 5 - missing,
+                "xg_missing_shots": missing,
+            }
+            return _expected_assessment(
+                {
+                    "teams": [
+                        {**team, "name": "A", "xg": first_xg},
+                        {**team, "name": "B", "xg": second_xg},
+                    ]
+                }
+            )
+
+        self.assertEqual(assess(0.50, 0.51)["xg_leader"], "even")
+        self.assertEqual(assess(0.50, 0.52)["xg_leader"], "team_b")
+        self.assertEqual(assess(0.9, 0.5, missing=2)["xg_leader"], "team_a")
+        self.assertEqual(assess(0.9, 0.5, missing=2)["coverage"], "partial")
+        self.assertEqual(assess(0.9, None)["xg_leader"], "insufficient")
+        self.assertEqual(assess(0.9, 0.5)["coverage"], "complete")
+
+    def test_prompt_states_the_same_rules_as_the_validator(self):
+        prompt = (
+            Path(__file__).resolve().parents[2]
+            / "prompts"
+            / "match_summary_v2.txt"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn("only if either team's `xg` is `null`", prompt)
+        self.assertIn("even if coverage is\n   partial", prompt.replace("\r\n", "\n"))
+        self.assertIn("differ by 0.01 or less", prompt)
+        self.assertIn("independent of `xg_leader`", prompt)
 
     @patch("api.views.generate_summary")
     def test_invalid_match_statistics_are_rejected(
