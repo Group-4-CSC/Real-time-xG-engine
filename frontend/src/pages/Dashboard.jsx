@@ -1,6 +1,6 @@
 
 import { useMemo } from 'react'
-import { xgText } from '../components/vizShared.js'
+import { coverageText, xgText } from '../components/vizShared.js'
 import { dashboardMetrics } from '../utils/dashboardMetrics.js'
 
 export default function Dashboard({ shots, team, teams, onTeamChange, notice, onUpload, dataSource = 'demo' }) {
@@ -53,6 +53,7 @@ export default function Dashboard({ shots, team, teams, onTeamChange, notice, on
         <article>
           <span>xG (box shots)</span>
           <strong>{xgText(homeStats)}</strong>
+          {coverageText(homeStats) && <small>{coverageText(homeStats)}</small>}
         </article>
       </div>
 
@@ -64,12 +65,12 @@ export default function Dashboard({ shots, team, teams, onTeamChange, notice, on
           <div className="comparison">
             <div>
               <span>{team}</span>
-              <strong>{homeStats.goals} goals</strong>
+              <strong>{homeStats.goals} {homeStats.goals === 1 ? 'goal' : 'goals'}</strong>
               <b>{xgText(homeStats)}{homeStats.xg !== null ? ' xG (box shots)' : ''}</b>
             </div>
             <div>
               <span>Opponent teams</span>
-              <strong>{awayStats.goals} goals</strong>
+              <strong>{awayStats.goals} {awayStats.goals === 1 ? 'goal' : 'goals'}</strong>
               <b>{xgText(awayStats)}{awayStats.xg !== null ? ' xG (box shots)' : ''}</b>
             </div>
           </div>
@@ -112,7 +113,7 @@ export default function Dashboard({ shots, team, teams, onTeamChange, notice, on
                   <td>{p.name}</td>
                   <td>{p.shots}</td>
                   <td>{p.goals}</td>
-                  <td>{xgText(p)}</td>
+                  <td>{xgText(p)}{coverageText(p) && <div className="hint">{coverageText(p)}</div>}</td>
                 </tr>
               ))}
             </tbody>
