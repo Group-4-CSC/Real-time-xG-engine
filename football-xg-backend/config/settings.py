@@ -3,6 +3,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from . import mongo
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
@@ -70,8 +72,8 @@ ASGI_APPLICATION = "config.asgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django_mongodb_backend",
-        "HOST": os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017"),
-        "NAME": os.getenv("MONGODB_DATABASE", "xg_database"),
+        "HOST": mongo.django_host(),
+        "NAME": mongo.database_name(),
     }
 }
 

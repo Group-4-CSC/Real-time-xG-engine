@@ -1,10 +1,12 @@
-import os
-from urllib.parse import quote_plus
+import math
+import threading
 
 from django.conf import settings
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
+from Analytics.xg_model import compute_xg
+from config import mongo
 
 MATCH_PROJECTION = {
     "_id": 0,
@@ -23,9 +25,18 @@ SHOT_PROJECTION = {
     "x": 1,
     "y": 1,
     "outcome": 1,
+    "body_part": 1,
     "xg": 1,
+    "xg_status": 1,
+    "statsbomb_xg": 1,
     "match_id": 1,
 }
+
+SERVER_SELECTION_TIMEOUT_MS = 5000
+
+_client = None
+_client_uri = None
+_client_lock = threading.Lock()
 
 
 class MatchDatabaseError(Exception):
@@ -33,28 +44,39 @@ class MatchDatabaseError(Exception):
 
 
 def _mongo_uri():
-    configured_uri = os.getenv("MONGODB_URI", "").strip()
-    if configured_uri and "cluster_host" not in configured_uri:
-        return configured_uri
-
-    username = os.getenv("MONGO_USERNAME", "").strip()
-    password = os.getenv("MONGO_PASSWORD", "")
-    host = os.getenv("MONGO_HOST", "cluster0.lcou5nn.mongodb.net").strip()
-    if not username or not password:
-        raise MatchDatabaseError("MongoDB credentials are not configured")
-    if not host:
-        raise MatchDatabaseError("MongoDB host is not configured")
-
-    return (
-        f"mongodb+srv://{quote_plus(username)}:{quote_plus(password)}@{host}/"
-        "?retryWrites=true&w=majority"
-    )
+    try:
+        return mongo.configured_uri() or mongo.DEFAULT_LOCAL_URI
+    except mongo.MongoConfigError as exc:
+        raise MatchDatabaseError(str(exc)) from exc
 
 
 def get_match_database():
-    database_settings = settings.DATABASES["default"]
-    client = MongoClient(_mongo_uri(), serverSelectionTimeoutMS=5000)
-    return client, client[database_settings["NAME"]]
+    """Return the shared MongoClient and the configured database.
+
+    MongoClient is thread-safe and pools connections, so one instance is
+    reused for the life of the process and rebuilt only if the URI changes.
+    """
+    global _client, _client_uri
+    uri = _mongo_uri()
+    with _client_lock:
+        if _client is None or uri != _client_uri:
+            if _client is not None:
+                _client.close()
+            _client = MongoClient(
+                uri, serverSelectionTimeoutMS=SERVER_SELECTION_TIMEOUT_MS
+            )
+            _client_uri = uri
+        client = _client
+    return client, client[settings.DATABASES["default"]["NAME"]]
+
+
+def close_match_client():
+    global _client, _client_uri
+    with _client_lock:
+        if _client is not None:
+            _client.close()
+        _client = None
+        _client_uri = None
 
 
 def _identifier(value):
@@ -75,7 +97,45 @@ def _identifier_variants(value):
     return list(dict.fromkeys(variants))
 
 
+def _probability(value):
+    """Return value as a float in [0, 1], or None. Zero is a valid value."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if not math.isfinite(value) or not 0 <= value <= 1:
+        return None
+    return float(value)
+
+
+def _xg_fields(shot):
+    """Return (xg, xg_status) for a stored shot.
+
+    Stored values win: a numeric ``xg`` is ``calculated`` and a stored
+    ``unsupported`` status keeps ``xg`` null. Shots that were never scored
+    are run through the same heuristic as the scoring script: ``calculated``
+    with a number, ``unsupported`` when the model has no estimate, and
+    ``pending`` only when the shot lacks valid coordinates or body part.
+    ``statsbomb_xg`` is a separate reference and is never used here.
+    """
+    stored = _probability(shot.get("xg"))
+    if stored is not None:
+        return stored, "calculated"
+    if shot.get("xg_status") == "unsupported":
+        return None, "unsupported"
+
+    try:
+        estimate = compute_xg(
+            {key: shot.get(key) for key in ("x", "y", "body_part")}
+        )
+    except (ValueError, TypeError):
+        return None, "pending"
+    estimate = _probability(estimate)
+    if estimate is None:
+        return None, "unsupported"
+    return estimate, "calculated"
+
+
 def _project_shot(shot, match_id):
+    xg, xg_status = _xg_fields(shot)
     return {
         "id": _identifier(shot.get("id")),
         "player": shot.get("player"),
@@ -85,19 +145,19 @@ def _project_shot(shot, match_id):
         "x": shot.get("x"),
         "y": shot.get("y"),
         "outcome": shot.get("outcome"),
-        "xg": shot.get("xg"),
+        "xg": xg,
+        "xg_status": xg_status,
+        "statsbomb_xg": _probability(shot.get("statsbomb_xg")),
         "match_id": match_id,
     }
 
 
 def fetch_matches():
-    client = None
     try:
-        client, database = get_match_database()
-        match_documents = database["matchCollection"].find(
-            {}, MATCH_PROJECTION
+        _, database = get_match_database()
+        match_documents = list(
+            database["matchCollection"].find({}, MATCH_PROJECTION)
         )
-        match_documents = list(match_documents)
 
         matches_by_id = {}
         query_ids = []
@@ -131,6 +191,3 @@ def fetch_matches():
         return list(matches_by_id.values())
     except PyMongoError as exc:
         raise MatchDatabaseError("Match data unavailable") from exc
-    finally:
-        if client is not None:
-            client.close()

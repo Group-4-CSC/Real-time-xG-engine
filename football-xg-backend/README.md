@@ -19,20 +19,27 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Set `MONGODB_URI` and `MONGODB_DATABASE` in `.env` to the values shared by the database owner. The defaults target a local MongoDB server at `mongodb://127.0.0.1:27017` and use the `football_xg` database.
+Configure MongoDB in `.env` with either a full `MONGODB_URI`, or `MONGO_HOST`, `MONGO_USERNAME` and `MONGO_PASSWORD` (credentials are URL-encoded for you), plus `MONGODB_DATABASE` (default `xg_database`). Django settings and the PyMongo reader both resolve the connection through `config/mongo.py`, so there is one source of truth. With nothing set, both use a local MongoDB at `mongodb://127.0.0.1:27017`. Ask the database owner for the shared Atlas host and credentials; never commit them. Your public IP must also be on the Atlas project's IP Access List.
 
 ## API
 
 - `GET /api/health/` returns `{"status": "ok"}`. This checks that the API process is responding; it does not check MongoDB connectivity.
 - `GET /api/matches/` returns the matches from MongoDB as
-  `[{match_id, teams, shots: [{id, player, team, minute, x, y, outcome, xg, match_id}]}]`.
-  `teams` is ordered as home team then away team. Identifiers are strings for
-  frontend compatibility, missing shot xG values are returned as `null`, and
-  shots that do not reference a returned match are omitted. This endpoint only
-  reads `matchCollection` and `shotCollection`; `MONGODB_URI` and
-  `MONGODB_DATABASE` configure its database. A database failure returns HTTP
-  503 with a generic error and no provider or connection details. Live
-  connectivity is not exercised by the unit tests.- `POST /api/xg/calculate/` accepts a shot in the shared format and returns an xG estimate:
+  `[{match_id, teams, shots: [{id, player, team, period, minute, x, y, outcome, xg, xg_status, statsbomb_xg, match_id}]}]`.
+  `teams` is ordered home team then away team. Identifiers are strings for frontend compatibility, and shots that do not
+  reference a returned match are omitted.
+
+  | `xg_status` | `xg` | Meaning |
+  | --- | --- | --- |
+  | `calculated` | number in 0-1 (`0` is a real value) | Project heuristic xG, stored in MongoDB or computed with `Analytics.xg_model.compute_xg` for unscored shots |
+  | `unsupported` | `null` | The model evaluated the shot and has no estimate (for example outside the penalty area) |
+  | `pending` | `null` | The shot has no usable `x`, `y` or `body_part`, so it could not be scored |
+
+  `statsbomb_xg` is the original StatsBomb reference value. It is returned separately and never replaces `xg`. The endpoint
+  only reads `matchCollection` and `shotCollection`, reuses one pooled `MongoClient` per process, and waits at most 5 seconds
+  for the database. A database failure returns HTTP 503 with a generic error and no connection details. Live connectivity is
+  not exercised by the unit tests.
+- `POST /api/xg/calculate/` accepts a shot in the shared format and returns an xG estimate:
 
 	```json
 	{
