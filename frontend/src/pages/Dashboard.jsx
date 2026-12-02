@@ -4,7 +4,7 @@ import { xgText } from '../components/vizShared.js'
 import { dashboardMetrics } from '../utils/dashboardMetrics.js'
 
 export default function Dashboard({ shots, team, teams, onTeamChange, notice, onUpload, dataSource = 'demo' }) {
-  const { matches, homeStats, awayStats, playerStats } = useMemo(
+  const { matches, homeStats, awayStats, playerStats, recentMatch } = useMemo(
     () => dashboardMetrics(shots, team), [shots, team]
   )
 
@@ -80,12 +80,12 @@ export default function Dashboard({ shots, team, teams, onTeamChange, notice, on
         </section>
 
         <section className="card">
-          <h2>Recent match</h2>
-          <p>Match ID: {shots[0]?.match_id || '—'}</p>
-          <div className="score">
-            {homeStats.goals} – {awayStats.goals}
-          </div>
-          <p>{team} vs. opponent</p>
+          <h2>Match snapshot</h2>
+          {recentMatch ? <>
+            <p>Match ID: {recentMatch.id}</p>
+            <div className="score">{recentMatch.ownGoals} – {recentMatch.opponentGoals}</div>
+            <p>{team} vs. {recentMatch.opponents.join(', ') || 'opponent not in shot data'}</p>
+          </> : <p>No match data for this team.</p>}
           <button className="secondary" onClick={onUpload}>
             Upload another CSV
           </button>
@@ -94,7 +94,7 @@ export default function Dashboard({ shots, team, teams, onTeamChange, notice, on
 
       <section className="card">
         <h2>Player performance</h2>
-        <p>Totals calculated from available shot records</p>
+        <p>Ranked by calculated xG from available shot records</p>
 
         <div className="table-scroll">
           <table>
