@@ -25,6 +25,19 @@ test('match API: preserves missing xG as pending rather than zero', () => {
   assert.equal(result[0].xg_status, 'pending')
 })
 
+test('match API: keeps backend xG status and the separate StatsBomb reference', () => {
+  const shots = [
+    { ...sampleShots[0], id: 'c', xg: 0, xg_status: 'calculated', statsbomb_xg: 0.4 },
+    { ...sampleShots[1], id: 'u', xg: null, xg_status: 'unsupported', statsbomb_xg: 0.1 },
+  ]
+  const [calculated, unsupported] = shotsFromMatches([{ match_id: 'M1', shots }])
+  assert.equal(calculated.xg, 0)
+  assert.equal(calculated.xg_status, 'calculated')
+  assert.equal(unsupported.xg, null)
+  assert.equal(unsupported.xg_status, 'unsupported')
+  assert.equal(unsupported.statsbomb_xg, 0.1)
+})
+
 test('match API: rejects invalid response and incomplete shot records', () => {
   assert.throws(() => shotsFromMatches({ wrong: [] }), /array of matches/)
   assert.throws(() => shotsFromMatches([{ match_id: 'M1' }]), /shots array/)

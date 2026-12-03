@@ -11,6 +11,7 @@ from .ai_summary import (
     generate_summary,
     generate_fallback_summary,
 )
+from .matches import MatchDatabaseError, fetch_matches
 
 
 class ShotXGInputSerializer(serializers.Serializer):
@@ -31,6 +32,18 @@ class ShotXGInputSerializer(serializers.Serializer):
 @permission_classes([AllowAny])
 def health(request):
     return Response({"status": "ok"})
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def matches(request):
+    try:
+        return Response(fetch_matches())
+    except MatchDatabaseError:
+        return Response(
+            {"detail": "Match data is temporarily unavailable."},
+            status=status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
 
 
 @api_view(["POST"])
