@@ -2,9 +2,12 @@
 """AI match summary: only computed statistics enter the prompt."""
 
 import json
+import logging
 import math
 import os
 import re
+import socket
+import uuid
 from urllib.parse import urlsplit
 
 from pathlib import Path
@@ -12,6 +15,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from rest_framework import serializers
+
+logger = logging.getLogger(__name__)
 
 
 class TeamStatsSerializer(serializers.Serializer):
@@ -296,10 +301,34 @@ def _chat_url(base):
     return f"{base.strip().rstrip('/')}/chat/completions"
 
 
+def _log_provider_failure(category, request_id, provider, model, status=None):
+    """Log a non-sensitive failure category for production correlation."""
+    del provider, model
+    fields = f"category={category} request_id={request_id}"
+    if status is not None:
+        fields += f" status={status}"
+    logger.warning("AI provider request failed: %s", fields)
+
+
 def generate_summary(stats):
-    key, model, url = _provider_settings()
+    request_id = uuid.uuid4().hex[:12]
+    provider = (os.getenv("AI_PROVIDER") or "gemini").strip().lower()
+    try:
+        key, model, url = _provider_settings()
+    except (RuntimeError, ValueError):
+        _log_provider_failure(
+            "invalid_config", request_id, provider, os.getenv(
+                "GEMINI_MODEL" if provider == "gemini" else "OPENAI_MODEL"
+            )
+        )
+        raise RuntimeError(
+            "AI provider configuration is invalid."
+        ) from None
 
     if not key:
+        _log_provider_failure(
+            "missing_config", request_id, provider, model
+        )
         raise RuntimeError(
             "AI summary is not configured on the server."
         )
@@ -337,17 +366,40 @@ def generate_summary(stats):
         with urlopen(request, timeout=15) as response:
             data = json.load(response)
 
-    except (
-        HTTPError,
-        URLError,
-        TimeoutError,
-        OSError,
-        json.JSONDecodeError,
-        UnicodeError,
-    ) as exc:
+    except HTTPError as exc:
+        category = "rate_limit" if exc.code == 429 else "http_status"
+        _log_provider_failure(
+            category, request_id, provider, model, status=exc.code
+        )
         raise RuntimeError(
             "AI service is unavailable or returned invalid data."
-        ) from exc
+        ) from None
+    except URLError as exc:
+        timed_out = isinstance(exc.reason, (TimeoutError, socket.timeout))
+        _log_provider_failure(
+            "timeout" if timed_out else "transport",
+            request_id,
+            provider,
+            model,
+        )
+        raise RuntimeError(
+            "AI service is unavailable or returned invalid data."
+        ) from None
+    except (TimeoutError, socket.timeout):
+        _log_provider_failure("timeout", request_id, provider, model)
+        raise RuntimeError(
+            "AI service is unavailable or returned invalid data."
+        ) from None
+    except (OSError, UnicodeError):
+        _log_provider_failure("transport", request_id, provider, model)
+        raise RuntimeError(
+            "AI service is unavailable or returned invalid data."
+        ) from None
+    except json.JSONDecodeError:
+        _log_provider_failure("malformed_json", request_id, provider, model)
+        raise RuntimeError(
+            "AI service is unavailable or returned invalid data."
+        ) from None
 
     try:
         content = data["choices"][0]["message"]["content"]
@@ -360,10 +412,13 @@ def generate_summary(stats):
         TypeError,
         ValueError,
         AttributeError,
-    ) as exc:
+    ):
+        _log_provider_failure(
+            "assessment_validation", request_id, provider, model
+        )
         raise RuntimeError(
             "AI response did not pass accuracy checks."
-        ) from exc
+        ) from None
 
 
 def generate_fallback_summary(stats):

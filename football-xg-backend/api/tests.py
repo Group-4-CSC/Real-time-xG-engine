@@ -8,6 +8,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 from Analytics.xg_model import compute_xg as analytics_compute_xg
+from django.core.cache import cache
 from api.ai_summary import _expected_assessment
 from django.test import SimpleTestCase
 from rest_framework.test import APIClient
@@ -228,6 +229,20 @@ class XGEndpointTests(SimpleTestCase):
 class AIMatchSummaryEndpointTests(SimpleTestCase):
 
     def setUp(self):
+        cache.clear()
+        provider_env = patch.dict(
+            os.environ,
+            {
+                "AI_PROVIDER": "gemini",
+                "GEMINI_API_KEY": "",
+                "GEMINI_MODEL": "",
+                "OPENAI_API_KEY": "",
+                "OPENAI_MODEL": "",
+                "OPENAI_BASE_URL": "",
+            },
+        )
+        provider_env.start()
+        self.addCleanup(provider_env.stop)
         self.client = APIClient()
 
         self.url = "/api/ai/match-summary/"
@@ -414,7 +429,11 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
     ):
         with patch.dict(
             os.environ,
-            {"OPENAI_API_KEY": ""},
+            {
+                "AI_PROVIDER": "gemini",
+                "GEMINI_API_KEY": "",
+                "OPENAI_API_KEY": "openai-key-must-not-be-used",
+            },
         ):
             response = self.client.post(
                 self.url,
@@ -424,6 +443,83 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
 
         self.assert_fallback(response)
         mock_urlopen.assert_not_called()
+
+    @patch("api.ai_summary.urlopen")
+    def test_missing_api_key_logging_is_sanitized(self, mock_urlopen):
+        with self.assertLogs("api.ai_summary", level="WARNING") as logged:
+            response = self.client.post(
+                self.url,
+                self.payload,
+                format="json",
+            )
+
+        self.assert_fallback(response)
+        mock_urlopen.assert_not_called()
+        message = " ".join(logged.output)
+        self.assertIn("category=missing_config", message)
+        self.assertRegex(message, r"request_id=[0-9a-f]{12}")
+        self.assertNotIn("mock-test-key", message)
+
+    @patch.dict(
+        os.environ,
+        {"GEMINI_API_KEY": "private-test-key-must-not-appear"},
+    )
+    @patch("api.ai_summary.urlopen")
+    def test_provider_failure_logging_is_sanitized(self, mock_urlopen):
+        mock_urlopen.side_effect = HTTPError(
+            "https://provider.example/chat",
+            429,
+            "raw provider body with secret",
+            None,
+            None,
+        )
+
+        with self.assertLogs("api.ai_summary", level="WARNING") as logged:
+            response = self.client.post(
+                self.url,
+                self.payload,
+                format="json",
+            )
+
+        self.assert_fallback(response)
+        message = " ".join(logged.output)
+        self.assertIn("category=rate_limit", message)
+        self.assertIn("status=429", message)
+        self.assertRegex(message, r"request_id=[0-9a-f]{12}")
+        self.assertNotIn("private-test-key-must-not-appear", message)
+        self.assertNotIn("raw provider body", message)
+        self.assertNotIn("authorization", message.lower())
+
+    @patch.dict(
+        os.environ,
+        {"GEMINI_API_KEY": "mock-test-key"},
+    )
+    @patch("api.ai_summary.urlopen")
+    def test_assessment_validation_failure_has_its_own_log_category(
+        self, mock_urlopen
+    ):
+        mock_urlopen.return_value = self.provider_response(
+            json.dumps(
+                {
+                    "score_winner": "team_b",
+                    "xg_leader": "team_b",
+                    "coverage": "complete",
+                }
+            )
+        )
+
+        with self.assertLogs("api.ai_summary", level="WARNING") as logged:
+            response = self.client.post(
+                self.url,
+                self.payload,
+                format="json",
+            )
+
+        self.assert_fallback(response)
+        self.assertIn(
+            "category=assessment_validation",
+            " ".join(logged.output),
+        )
 
     @patch.dict(
         os.environ,
@@ -493,14 +589,19 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
             None,
         )
 
-        response = self.client.post(
-            self.url,
-            self.payload,
-            format="json",
-        )
+        with self.assertLogs("api.ai_summary", level="WARNING") as logged:
+            response = self.client.post(
+                self.url,
+                self.payload,
+                format="json",
+            )
 
         self.assert_fallback(response)
         mock_urlopen.assert_called_once()
+        message = " ".join(logged.output)
+        self.assertIn("category=http_status", message)
+        self.assertIn("status=503", message)
+        self.assertNotIn("Service unavailable", message)
 
 
     @patch.dict(
@@ -515,14 +616,17 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
             "Connection failed"
         )
 
-        response = self.client.post(
-            self.url,
-            self.payload,
-            format="json",
-        )
+        with self.assertLogs("api.ai_summary", level="WARNING") as logged:
+            response = self.client.post(
+                self.url,
+                self.payload,
+                format="json",
+            )
 
         self.assert_fallback(response)
         mock_urlopen.assert_called_once()
+        self.assertIn("category=transport", " ".join(logged.output))
+        self.assertNotIn("Connection failed", " ".join(logged.output))
 
     @patch.dict(
         os.environ,
@@ -536,14 +640,17 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
             "Request timed out"
         )
 
-        response = self.client.post(
-            self.url,
-            self.payload,
-            format="json",
-        )
+        with self.assertLogs("api.ai_summary", level="WARNING") as logged:
+            response = self.client.post(
+                self.url,
+                self.payload,
+                format="json",
+            )
 
         self.assert_fallback(response)
         mock_urlopen.assert_called_once()
+        self.assertIn("category=timeout", " ".join(logged.output))
+        self.assertNotIn("Request timed out", " ".join(logged.output))
 
     @patch.dict(
         os.environ,
@@ -557,14 +664,17 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
             b"invalid json"
         )
 
-        response = self.client.post(
-            self.url,
-            self.payload,
-            format="json",
-        )
+        with self.assertLogs("api.ai_summary", level="WARNING") as logged:
+            response = self.client.post(
+                self.url,
+                self.payload,
+                format="json",
+            )
 
         self.assert_fallback(response)
         mock_urlopen.assert_called_once()
+        self.assertIn("category=malformed_json", " ".join(logged.output))
+        self.assertNotIn("invalid json", " ".join(logged.output))
 
     @patch.dict(
         os.environ,

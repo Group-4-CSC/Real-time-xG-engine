@@ -5,6 +5,45 @@ untrained xG heuristic, and a separate experimental logistic-regression pipeline
 The experiment does **not** change `compute_xg()`, the Django API, frontend, or database.
 It runs offline on the committed cleaned StatsBomb CSV and requires no credentials.
 
+## Historical Champions League scoring and acceptance
+
+The release baseline uses the existing penalty-area heuristic and the 14
+Champions League finals already checked into the project. From the repository
+root, write a fresh export directory:
+
+```bash
+python -m Analytics.score_historical_xg --output-directory Analytics/.venv/historical-scoring
+python -m Analytics.data_smoke_check
+python -m unittest discover -s Analytics -p 'test_*.py'
+```
+
+Use a fresh directory for each export. The command refuses to replace existing
+reports. The [shot export](experiments/historical_shots_scored.csv) contains all
+429 source shots. The [match report](experiments/historical_match_acceptance.json)
+records input checksums and team and player rollups across all 14 finals.
+
+| Status | Count | Stored project xG |
+| --- | ---: | --- |
+| `calculated` | 247 | Numeric heuristic probability |
+| `unsupported` | 182 | Null. The engine evaluated the shot and returned no value. |
+| `pending` | 0 | Null. Scoring has yet to run. |
+
+Before scoring, all 429 source xG cells were blank. The heuristic covers shots
+inside the attacking penalty area with defined geometry. The original
+`statsbomb_xg` remains a separate reference field, including on unsupported shots.
+Only coordinates and body part feed the heuristic.
+
+The recorded goal count is **47**, with all 28 team scorelines matching the
+official match metadata. Overall supported-shot xG is **30.24973682992874**.
+Team xG sums only calculated shots and team goals count all goal outcomes.
+The report's home xGD is home xG minus away xG. The browser presents the
+difference in display order and labels the teams used in the subtraction.
+Player goals, shot counts and xG reconcile with each team across all 14 matches.
+
+See the [release checklist and MongoDB handoff](../docs/final-acceptance.md)
+for database and live API verification. The export and browser acceptance run
+use the repository snapshot. Atlas verification is tracked separately.
+
 ## Run the Friday milestone experiment
 
 From the repository root, using Python 3.12 or newer.

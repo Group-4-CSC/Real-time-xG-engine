@@ -1,16 +1,24 @@
 
 from Analytics.xg_model import compute_xg
 from rest_framework import serializers
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import (
+    api_view,
+    permission_classes,
+    throttle_classes,
+)
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.throttling import AnonRateThrottle
+
+from .throttles import AIBurstThrottle, AIDailyThrottle
 
 from .ai_summary import (
     SummaryInputSerializer,
     generate_summary,
     generate_fallback_summary,
 )
+from .matches import MatchDatabaseError, fetch_matches
 
 
 class ShotXGInputSerializer(serializers.Serializer):
@@ -31,6 +39,18 @@ class ShotXGInputSerializer(serializers.Serializer):
 @permission_classes([AllowAny])
 def health(request):
     return Response({"status": "ok"})
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def matches(request):
+    try:
+        return Response(fetch_matches())
+    except MatchDatabaseError:
+        return Response(
+            {"detail": "Match data is temporarily unavailable."},
+            status=status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
 
 
 @api_view(["POST"])
@@ -60,6 +80,7 @@ def calculate_xg(request):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([AnonRateThrottle, AIBurstThrottle, AIDailyThrottle])
 def ai_match_summary(request):
     serializer = SummaryInputSerializer(data=request.data)
 

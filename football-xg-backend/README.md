@@ -19,11 +19,45 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Set `MONGODB_URI` and `MONGODB_DATABASE` in `.env` to the values shared by the database owner. The defaults target a local MongoDB server at `mongodb://127.0.0.1:27017` and use the `football_xg` database.
+Configure MongoDB in `.env` with either a full `MONGODB_URI`, or `MONGO_HOST`, `MONGO_USERNAME` and `MONGO_PASSWORD` (credentials are URL-encoded for you), plus `MONGODB_DATABASE` (default `xg_database`). Django settings and the PyMongo reader both resolve the connection through `config/mongo.py`, so there is one source of truth. With nothing set, both use a local MongoDB at `mongodb://127.0.0.1:27017`. Ask the database owner for the shared Atlas host and credentials; never commit them. Your public IP must also be on the Atlas project's IP Access List.
+
+## Production deployment (HTTPS)
+
+Run the app with a production WSGI server behind a platform that terminates HTTPS (for example `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`). With `DJANGO_DEBUG=False` Django **refuses to start** unless these are set correctly:
+
+| Variable | Production value |
+| --- | --- |
+| `DJANGO_DEBUG` | `False` |
+| `DJANGO_SECRET_KEY` | unique random value, 32+ characters (never the development default) |
+| `DJANGO_ALLOWED_HOSTS` | exact public host name(s), no `*` |
+| `CORS_ALLOWED_ORIGINS` | the deployed frontend origin(s), `https://` only |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | the same `https://` origin(s) if cookies/forms are used |
+| `MONGODB_URI` or `MONGO_HOST`/`MONGO_USERNAME`/`MONGO_PASSWORD`, `MONGODB_DATABASE` | the shared Atlas cluster; allow the host's outbound IP on the Atlas IP Access List |
+| `AI_PROVIDER` and the matching `GEMINI_API_KEY` / `OPENAI_API_KEY` | set as platform secrets, never in the repo |
+| `API_NUM_PROXIES` | `1` behind one reverse proxy, so each client gets its own rate-limit bucket |
+
+In production Django redirects HTTP to HTTPS (except `/api/health/` for platform health checks), trusts `X-Forwarded-Proto` from the proxy (`DJANGO_BEHIND_PROXY`, default on), sets secure session/CSRF cookies and HSTS (`DJANGO_HSTS_SECONDS`, default 3600; raise it once HTTPS is confirmed). Run `python manage.py check --deploy` against the production environment before release.
+
+**Rate limits** (HTTP 429 with `Retry-After`; per client IP, counted in Django's cache, so use a shared cache if you run several workers): `API_RATE_LIMIT` (default `120/min`) applies to every endpoint; the AI endpoint additionally has `AI_RATE_LIMIT_BURST` (`6/min`) and `AI_RATE_LIMIT_DAILY` (`200/day`) because each call can spend provider quota. The frontend treats a failed AI call as the safe stats-only fallback.
 
 ## API
 
 - `GET /api/health/` returns `{"status": "ok"}`. This checks that the API process is responding; it does not check MongoDB connectivity.
+- `GET /api/matches/` returns the matches from MongoDB as
+  `[{match_id, teams, shots: [{id, player, team, period, minute, x, y, outcome, xg, xg_status, statsbomb_xg, match_id}]}]`.
+  `teams` is ordered home team then away team. Identifiers are strings for frontend compatibility, and shots that do not
+  reference a returned match are omitted.
+
+  | `xg_status` | `xg` | Meaning |
+  | --- | --- | --- |
+  | `calculated` | number in 0-1 (`0` is a real value) | Project heuristic xG, stored in MongoDB or computed with `Analytics.xg_model.compute_xg` for unscored shots |
+  | `unsupported` | `null` | The model evaluated the shot and has no estimate (for example outside the penalty area) |
+  | `pending` | `null` | The shot has no usable `x`, `y` or `body_part`, so it could not be scored |
+
+  `statsbomb_xg` is the original StatsBomb reference value. It is returned separately and never replaces `xg`. The endpoint
+  only reads `matchCollection` and `shotCollection`, reuses one pooled `MongoClient` per process, and waits at most 5 seconds
+  for the database. A database failure returns HTTP 503 with a generic error and no connection details. Live connectivity is
+  not exercised by the unit tests.
 - `POST /api/xg/calculate/` accepts a shot in the shared format and returns an xG estimate:
 
 	```json
