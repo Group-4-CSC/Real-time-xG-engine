@@ -1,0 +1,430 @@
+id,match_id,player,team,minute,period,x,y,outcome,body_part,assist_type,xg,xg_status,statsbomb_xg
+edbeec9b-c1a4-46dd-9b99-1df1d9a8e6fa,18244,Gonzalo Gerardo Higuaín,Juventus,2,1,88.33333333333333,46.25,saved,head,none,0.05215273255787399,calculated,0.07028022
+31367083-181d-406d-84e0-693e1a1373a6,18244,Gonzalo Gerardo Higuaín,Juventus,3,1,76.66666666666667,61.25000000000001,saved,right_foot,none,,unsupported,0.023389878
+1a989d90-d770-4ac8-898d-5f420d5bc8f1,18244,Miralem Pjanić,Juventus,6,1,81.66666666666667,43.75,saved,right_foot,none,,unsupported,0.04491758
+af7c575a-50d8-419a-89a5-b4abbc11e3c9,18244,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,19,1,87.5,55.00000000000001,goal,right_foot,none,0.08380658738415052,calculated,0.08542749
+e41ba6de-15b2-4695-aa3a-1713bf34291b,18244,Miralem Pjanić,Juventus,22,1,87.5,63.74999999999999,blocked,left_foot,none,0.052102628332351554,calculated,0.05371165
+f52a193e-eacc-49cc-9082-599b236a3116,18244,Gonzalo Gerardo Higuaín,Juventus,25,1,83.33333333333334,48.75,blocked,left_foot,none,,unsupported,0.052339688
+2fed9dfd-c530-4567-b3e3-915490a97b84,18244,Mario Mandžukić,Juventus,26,1,88.33333333333333,37.5,goal,right_foot,none,0.062475063151128905,calculated,0.03708837
+7c5b5cfa-918e-426f-8edb-e7be2e64ff7c,18244,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,30,1,87.5,52.5,blocked,right_foot,none,0.08944200893714695,calculated,0.047854044
+7d9938d4-a094-4d47-b6dd-14326ac1cd48,18244,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,32,1,93.33333333333333,56.25,off_target,head,none,0.10999117487598357,calculated,0.17624187
+b326263c-945a-48f0-965c-676ceb7ea244,18244,Paulo Bruno Exequiel Dybala,Juventus,34,1,74.16666666666667,62.5,blocked,left_foot,none,,unsupported,0.02529055
+426c03aa-a07a-4e4f-be25-2d7bf0ca10ff,18244,Miralem Pjanić,Juventus,39,1,80.83333333333333,46.25,blocked,right_foot,none,,unsupported,0.04150408
+68781b1d-521d-45d1-91eb-ae20c90601cb,18244,Carlos Henrique Casimiro,Real Madrid,44,1,75.0,67.5,off_target,right_foot,none,,unsupported,0.01026013
+b79381ee-b30a-4e9a-a861-556061dab46c,18244,Francisco Román Alarcón Suárez,Real Madrid,45,1,78.33333333333333,60.0,blocked,right_foot,none,,unsupported,0.025536312
+4d6fa44c-3d1e-41fb-859e-3df1a49fc682,18244,Luka Modrić,Real Madrid,53,2,77.5,47.5,saved,left_foot,none,,unsupported,0.036176078
+c0774cb2-bcad-448a-843b-4c727f637282,18244,Marcelo Vieira da Silva Júnior,Real Madrid,55,2,85.83333333333333,32.5,off_target,left_foot,none,0.03378766002109894,calculated,0.041312158
+7f4ca05a-b65d-4426-8c7b-67d634d337de,18244,Francisco Román Alarcón Suárez,Real Madrid,58,2,82.5,40.0,off_target,left_foot,none,,unsupported,0.05314489
+82cbcfa2-5cb2-4460-9fc9-f87df15f3a14,18244,Toni Kroos,Real Madrid,60,2,85.83333333333333,36.25,blocked,left_foot,none,0.043011494387451915,calculated,0.059818856
+b1386445-4202-40c7-ab28-53507c68d2e9,18244,Carlos Henrique Casimiro,Real Madrid,60,2,75.0,42.5,goal,right_foot,none,,unsupported,0.017446898
+944e9b65-7263-45e7-9cea-00379048a157,18244,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,63,2,97.5,58.75,goal,right_foot,none,0.19156640233953962,calculated,0.13650973
+40d1bad9-beae-405c-b42e-c9cd0c306529,18244,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,72,2,92.5,52.5,off_target,right_foot,none,0.2207422215320709,calculated,0.28140664
+ce7a8043-3c29-47c7-a4dd-38bd8faa9742,18244,Karim Benzema,Real Madrid,74,2,93.33333333333333,33.75,blocked,right_foot,none,0.06788184745272804,calculated,0.0675641
+e5ec23b5-6171-4f08-b35e-38f582e9d177,18244,Marcelo Vieira da Silva Júnior,Real Madrid,74,2,80.83333333333333,41.25,off_target,left_foot,none,,unsupported,0.040467594
+37989eeb-cd58-49ab-8512-791caa8a98b1,18244,Alex Sandro Lobo Silva,Juventus,81,2,92.5,60.0,off_target,head,none,0.06498590777833373,calculated,0.07065242
+9bbcb11b-604d-43db-90a8-b19f29403e17,18244,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,89,2,75.83333333333333,37.5,blocked,right_foot,none,,unsupported,0.043744557
+b5dd76c7-aa5d-4e7c-9686-e701b8310790,18244,Marco Asensio Willemsen,Real Madrid,89,2,94.16666666666667,50.0,goal,left_foot,none,0.33359355063221147,calculated,0.40126145
+e4b1cf0c-c80a-4618-94f8-04a6696aa113,18244,Álvaro Borja Morata Martín,Real Madrid,92,2,90.83333333333333,28.749999999999996,blocked,right_foot,none,0.03769355467635992,calculated,0.024945462
+0bd1fb08-0f93-4241-87af-7bee510c5206,18244,Gareth Frank Bale,Real Madrid,93,2,77.5,36.25,blocked,left_foot,none,,unsupported,0.02260328
+ae4039ee-9efd-4937-a0b9-b50cf44ab8f4,3750201,Cristiano Ronaldo dos Santos Aveiro,Manchester United,1,1,77.08333333333334,28.999999999999996,saved,right_foot,none,,unsupported,0.008750859
+8fc1aeff-79bd-4456-81fe-de5068c6c30b,3750201,Ji-Sung Park,Manchester United,1,1,93.83333333333333,46.0,blocked,right_foot,none,0.2646662782246754,calculated,0.24934603
+4a5d5e8b-3b65-4885-b36a-81bf7df348c6,3750201,Wayne Mark Rooney,Manchester United,1,1,79.91666666666667,35.625,off_target,right_foot,none,,unsupported,0.016718948
+552bd9b5-390a-4a05-9f9a-aa840a559b4a,3750201,Cristiano Ronaldo dos Santos Aveiro,Manchester United,6,1,73.25,65.875,off_target,right_foot,none,,unsupported,0.006325963
+1e573054-3265-4627-beab-08f452936a16,3750201,Cristiano Ronaldo dos Santos Aveiro,Manchester United,8,1,88.66666666666667,30.75,off_target,left_foot,none,0.038511159582340734,calculated,0.038694493
+370d6a4c-c5f9-46df-b9b9-5184fffdfe60,3750201,Samuel Eto''o Fils,Barcelona,9,1,94.5,65.625,goal,right_foot,none,0.07516904895678168,calculated,0.10226101
+1e2be835-77ad-4cc5-ab8d-dd5eadb92411,3750201,Ryan Giggs,Manchester United,16,1,82.16666666666667,61.74999999999999,off_target,left_foot,none,,unsupported,0.07197664
+6032fd2c-cce3-4e31-9a44-492289b2c9ce,3750201,Lionel Andrés Messi Cuccittini,Barcelona,18,1,79.41666666666667,72.125,off_target,left_foot,none,,unsupported,0.010184707
+0a5c465c-f774-410c-98f3-f1c1b00a1315,3750201,Cristiano Ronaldo dos Santos Aveiro,Manchester United,19,1,76.5,37.625,off_target,left_foot,none,,unsupported,0.029285535
+573c9610-33f6-4dfa-8f7d-5f719d562c97,3750201,Cristiano Ronaldo dos Santos Aveiro,Manchester United,22,1,91.08333333333333,50.625,off_target,head,none,0.09459207324721072,calculated,0.056575514
+d9afa6ac-e189-4d2d-81f2-800702b29fdb,3750201,Xavier Hernández Creus,Barcelona,26,1,80.91666666666666,25.874999999999996,off_target,right_foot,none,,unsupported,0.0104756085
+d3525660-6bc5-4125-95f4-a8912c6d9f4a,3750201,Andrés Iniesta Luján,Barcelona,36,1,74.83333333333333,55.49999999999999,blocked,left_foot,none,,unsupported,0.02669069
+bdc9b5af-6b7f-4d09-9005-9c4d34c5bef0,3750201,Thierry Henry,Barcelona,47,2,95.5,37.625,saved,right_foot,none,0.11185875089180329,calculated,0.15181008
+18e4fe79-2a86-4977-8c84-ed3eea990605,3750201,Xavier Hernández Creus,Barcelona,52,2,83.83333333333333,48.25000000000001,post,right_foot,none,,unsupported,0.08969379
+6dca9d76-f30d-473c-be83-0d6edc753198,3750201,Thierry Henry,Barcelona,65,2,88.83333333333333,25.874999999999996,saved,left_foot,none,0.02629092341655364,calculated,0.008933546
+bc51838b-e9eb-422f-8e73-c8409f40b5b4,3750201,Lionel Andrés Messi Cuccittini,Barcelona,69,2,94.83333333333334,46.125,goal,head,none,0.1938616999321667,calculated,0.23288652
+58372877-a11f-4602-9a60-bfd55757e1f9,3750201,Ryan Giggs,Manchester United,71,2,91.33333333333333,50.875,blocked,right_foot,none,0.18205629750709326,calculated,0.15359743
+3ecbc280-9317-49be-b091-e946a5c7e3da,3750201,Cristiano Ronaldo dos Santos Aveiro,Manchester United,71,2,96.25,42.25,saved,right_foot,none,0.23321397975959615,calculated,0.3718132
+966e642a-6bf6-4cde-8a6a-63807d1a8b5e,3750201,Dimitar Ivanov Berbatov,Manchester United,72,2,95.83333333333334,61.625,off_target,right_foot,none,0.12394125757697882,calculated,0.03865783
+ea14f2b6-43cd-4d42-8126-bca240263cac,3750201,Carles Puyol i Saforcada,Barcelona,74,2,93.5,51.625,saved,head,none,0.16198522699038886,calculated,0.16466513
+d8f21b1d-d753-4baa-a48b-13f4b4b4fcdd,3750201,Andrés Iniesta Luján,Barcelona,79,2,88.33333333333333,33.5,saved,right_foot,none,0.04644180176008293,calculated,0.052761834
+f281ea0a-5a29-4d47-b2db-4cad38dd958a,3750201,Carles Puyol i Saforcada,Barcelona,84,2,93.91666666666667,62.5,saved,right_foot,none,0.10456338218236351,calculated,0.34838152
+a3f6a771-4899-4d85-83b2-81a214923891,3750201,Dimitar Ivanov Berbatov,Manchester United,86,2,92.16666666666666,51.24999999999999,off_target,head,none,0.11896487395451431,calculated,0.10748712
+64999eef-a759-4227-ab59-85f3134f06c6,18241,Raúl García Escudero,Atlético Madrid,12,1,70.83333333333334,75.0,off_target,right_foot,none,,unsupported,0.004642269
+6752a685-ea76-4b9c-b304-8ce69167d9f3,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,27,1,78.33333333333333,27.500000000000004,saved,right_foot,none,,unsupported,0.010557759
+b1561913-553b-4681-a8ab-4bd960b191f5,18241,Adrián López Álvarez,Atlético Madrid,31,1,80.83333333333333,62.5,off_target,right_foot,none,,unsupported,0.035535295
+b8fcb901-9619-48a8-8328-d69b9cabe33e,18241,Jorge Resurrección Merodio,Atlético Madrid,31,1,89.16666666666667,50.0,blocked,other,none,0.09768641275185996,calculated,0.13996542
+cf0d3a2f-e6e6-4c23-9802-077ffd26c591,18241,Gareth Frank Bale,Real Madrid,31,1,90.0,56.25,off_target,left_foot,none,0.11764681798959492,calculated,0.08173393
+00c46063-3591-4aad-a950-76bea28b84d9,18241,Diego Roberto Godín Leal,Atlético Madrid,35,1,90.83333333333333,48.75,goal,head,none,0.08907698005388365,calculated,0.11193582
+8b0373f0-1ad3-4721-8669-f680d29a1287,18241,Adrián López Álvarez,Atlético Madrid,40,1,93.33333333333333,52.5,off_target,head,none,0.14965423830329347,calculated,0.07553255
+0c27e236-e547-4ab4-8c3c-cc09c817a976,18241,Raúl García Escudero,Atlético Madrid,50,2,83.33333333333334,63.74999999999999,off_target,left_foot,none,,unsupported,0.03376404
+612b0406-b960-4a0f-9004-41615a3876fb,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,53,2,77.5,36.25,saved,right_foot,none,,unsupported,0.038885143
+6c131097-ab39-4e14-9d28-d9bb9f2c9413,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,54,2,89.16666666666667,46.25,blocked,right_foot,none,0.11468519433302785,calculated,0.074958615
+c2b55c9b-ef26-4e80-9726-4f085bd43390,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,54,2,90.0,56.25,off_target,head,none,0.06209953428574338,calculated,0.062217012
+ee01e3d7-51f7-4866-a935-04b024f9d7e4,18241,Adrián López Álvarez,Atlético Madrid,56,2,91.66666666666666,36.25,blocked,right_foot,none,0.078663690890392,calculated,0.12841898
+d2a794a3-36fe-4096-b4a1-738668ca7a84,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,61,2,95.0,48.75,off_target,head,none,0.24644459198243415,calculated,0.19441953
+4bf421f0-15c3-4434-87fc-9cd8843bf2ae,18241,João Miranda de Souza Filho,Atlético Madrid,63,2,98.33333333333333,45.0,blocked,head,none,0.36687529711641914,calculated,0.23426856
+1dee886e-6bd1-4781-ab8c-ddb1c11a9829,18241,Francisco Román Alarcón Suárez,Real Madrid,66,2,80.83333333333333,52.5,off_target,right_foot,none,,unsupported,0.043526623
+5bdc06a7-48bb-4f39-a0e7-966538aeada5,18241,Gareth Frank Bale,Real Madrid,72,2,82.5,58.75,off_target,left_foot,none,,unsupported,0.07344455
+3f5d727a-36c1-4ad1-9d53-42c3bac46e49,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,74,2,90.83333333333333,57.49999999999999,off_target,right_foot,none,0.1232303303999277,calculated,0.07576507
+58115687-62b1-4e96-9b28-ce01df82cfdc,18241,Gareth Frank Bale,Real Madrid,77,2,90.83333333333333,70.0,off_target,left_foot,none,0.042044406532984004,calculated,0.05481827
+bba623b0-f903-47c0-a321-a3c0f9f82a92,18241,José Ernesto Sosa,Atlético Madrid,90,2,83.33333333333334,30.0,saved,right_foot,none,,unsupported,0.05153192
+92a52dca-8623-4215-9e02-f8eb87575d48,18241,Ángel Fabián Di María Hernández,Real Madrid,92,2,86.66666666666667,28.749999999999996,blocked,left_foot,none,0.027988824803568027,calculated,0.026769364
+421efef6-f7c1-4616-b1f1-82ea9c3367fa,18241,Sergio Ramos García,Real Madrid,92,2,90.0,51.24999999999999,goal,head,none,0.07526818579040716,calculated,0.059337225
+af4fb09e-6209-459a-94b8-4b636bd8d964,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,96,3,73.33333333333333,67.5,off_target,right_foot,none,,unsupported,0.0059263874
+52780483-35f7-4e46-86fa-c27bde7ba36a,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,100,3,82.5,26.25,blocked,right_foot,none,,unsupported,0.013109211
+095d38e2-2cf8-4567-8f59-9d0010eed198,18241,Raphaël Varane,Real Madrid,106,3,90.83333333333333,53.75,saved,head,none,0.08244082115107843,calculated,0.065459944
+1870cd9e-18dc-46d6-9715-59eaba1ebbab,18241,Luka Modrić,Real Madrid,107,4,76.66666666666667,56.25,saved,right_foot,none,,unsupported,0.028465914
+0d64fc55-2ac0-4c75-9e64-d1d97dd3d1bd,18241,Diego Roberto Godín Leal,Atlético Madrid,108,4,95.0,46.25,saved,head,none,0.20469293188007745,calculated,0.1771205
+149fc400-919b-4eef-aa7d-982d76b64f4c,18241,Ángel Fabián Di María Hernández,Real Madrid,109,4,90.83333333333333,33.75,saved,left_foot,none,0.05861573577301211,calculated,0.19635598
+c9e94df6-7244-4f4a-814a-0195a03d115c,18241,Gareth Frank Bale,Real Madrid,109,4,97.5,55.00000000000001,goal,head,none,0.3028145188352437,calculated,0.62730366
+4be95fb7-0e95-4bea-881d-7b53f6266258,18241,Tiago Cardoso Mendes,Atlético Madrid,113,4,94.16666666666667,32.5,off_target,right_foot,none,0.06136387774288508,calculated,0.06635372
+d0959a47-bc79-48f6-8e6d-9c32531fcc19,18241,Marcelo Vieira da Silva Júnior,Real Madrid,117,4,85.0,42.5,goal,left_foot,none,0.052642386318975026,calculated,0.089923956
+8b6b58dc-d2bd-48bf-851e-51227e31e6bd,18241,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,119,4,90.0,50.0,goal,right_foot,none,0.1419551459873803,calculated,0.7835
+687a600e-e052-4247-9e2e-79cfacd14c99,18241,Diego Roberto Godín Leal,Atlético Madrid,123,4,46.666666666666664,51.24999999999999,saved,right_foot,none,,unsupported,0.0054786536
+00ae9b6a-5b1a-49d0-883a-89b573a604ee,18237,Bastian Schweinsteiger,Bayern Munich,4,1,81.66666666666667,46.25,blocked,left_foot,none,,unsupported,0.082112305
+c8c2f9aa-e1ce-4467-9348-e350ab2d85e4,18237,Toni Kroos,Bayern Munich,4,1,83.33333333333334,33.75,off_target,right_foot,none,,unsupported,0.033942744
+3063b4dd-e60e-483d-8890-f06484512fea,18237,Arjen Robben,Bayern Munich,7,1,88.33333333333333,70.0,off_target,left_foot,none,0.03533281937442629,calculated,0.036090244
+94b83ce9-5ac2-4d3a-860f-f4ad92cd7e1b,18237,Mario Gómez García,Bayern Munich,12,1,92.5,46.25,off_target,head,none,0.11544683523638817,calculated,0.11271639
+ca99beb1-ca11-40ab-9017-567f31f19792,18237,Arjen Robben,Bayern Munich,17,1,90.83333333333333,51.24999999999999,blocked,left_foot,none,0.16452231113031904,calculated,0.04427424
+e62f96c8-620a-4c26-8f54-92b7f25d7055,18237,Arjen Robben,Bayern Munich,20,1,90.83333333333333,35.0,saved,left_foot,none,0.06554394119494639,calculated,0.09132079
+8297d1d6-80d9-4f8b-bbc9-2c3fbea4088f,18237,Arjen Robben,Bayern Munich,28,1,82.5,71.25,blocked,left_foot,none,,unsupported,0.040236156
+77d6f86a-2f39-4edc-94c9-edfe465f442e,18237,Arjen Robben,Bayern Munich,31,1,85.83333333333333,65.0,saved,left_foot,none,0.03980068491233634,calculated,0.055031057
+0158e2bf-192f-4197-a2cf-8b7a3ae4a4f9,18237,Juan Manuel Mata García,Chelsea,33,1,81.66666666666667,71.25,off_target,left_foot,none,,unsupported,0.042730007
+3b5abe0c-0bb1-4cfd-ab3f-5a17c212d392,18237,Franck Bilal Ribéry,Bayern Munich,34,1,87.5,26.25,off_target,right_foot,none,0.024723999091277548,calculated,0.013519322
+c4a2e7ea-f127-4707-b523-421eaae6ac0a,18237,Thomas Müller,Bayern Munich,35,1,90.0,50.0,off_target,left_foot,none,0.1419551459873803,calculated,0.11301507
+ada1b4f6-322c-487b-a20b-08af0be16c68,18237,Salomon Armand Magloire Kalou,Chelsea,36,1,86.66666666666667,75.0,saved,right_foot,none,0.021119136896866595,calculated,0.013345487
+60eace19-683b-4cfd-b21b-164bf5075db3,18237,Mario Gómez García,Bayern Munich,38,1,88.33333333333333,61.25000000000001,blocked,left_foot,none,0.06810018024562915,calculated,0.055051412
+22a18ac4-d5c5-4e5a-bf0d-ca779bc6a990,18237,Franck Bilal Ribéry,Bayern Munich,38,1,89.16666666666667,28.749999999999996,off_target,right_foot,none,0.03398249509090841,calculated,0.043476354
+fb04154c-be29-4e3e-82e9-7b30c8bf3a30,18237,Anatoliy Tymoshchuk,Bayern Munich,39,1,70.83333333333334,62.5,blocked,right_foot,none,,unsupported,0.0060392558
+27513203-1f93-4262-8d98-db2bb8ce1ed2,18237,Mario Gómez García,Bayern Munich,39,1,85.0,51.24999999999999,off_target,left_foot,none,0.060632349976177356,calculated,0.11300236
+ba8bbc75-000a-4237-8a3f-8de86d7eb987,18237,Mario Gómez García,Bayern Munich,41,1,88.33333333333333,52.5,off_target,left_foot,none,0.10284230137732847,calculated,0.1432082
+31267b2d-b979-4d02-96fc-024ba2fd9357,18237,Toni Kroos,Bayern Munich,48,2,77.5,71.25,blocked,right_foot,none,,unsupported,0.008729083
+105b642e-5a6f-4275-a5cc-ab63595bcd5a,18237,Didier Yves Drogba Tébily,Chelsea,50,2,71.66666666666667,30.0,off_target,right_foot,none,,unsupported,0.006869722
+97735b78-9a0b-473a-a0f0-7ad6362109a3,18237,Didier Yves Drogba Tébily,Chelsea,52,2,89.16666666666667,76.25,blocked,right_foot,none,0.02255858851315768,calculated,0.0082937945
+bf1ee838-b9ec-4af6-ba12-fd722ca0d42c,18237,Arjen Robben,Bayern Munich,53,2,85.83333333333333,50.0,blocked,left_foot,none,0.06953547967541096,calculated,0.089607805
+13b5e509-de93-4f71-878a-9064609a66e6,18237,Toni Kroos,Bayern Munich,55,2,79.16666666666666,23.75,off_target,left_foot,none,,unsupported,0.007226251
+62d5176a-a3fd-433c-90bb-d410467c58b3,18237,Arjen Robben,Bayern Munich,58,2,87.5,43.75,blocked,left_foot,none,0.07995485962661128,calculated,0.07289705
+f20111d1-5222-46e0-adc3-437fd9733987,18237,Bastian Schweinsteiger,Bayern Munich,60,2,94.16666666666667,47.5,off_target,head,none,0.18400619602216053,calculated,0.1257747
+61947185-992f-449c-82d6-0bed076b73f1,18237,Franck Bilal Ribéry,Bayern Munich,63,2,81.66666666666667,57.49999999999999,off_target,right_foot,none,,unsupported,0.04734362
+22c30d54-5293-47e8-ba25-27736a92d72c,18237,Thomas Müller,Bayern Munich,65,2,91.66666666666666,37.5,blocked,right_foot,none,0.08858546948439827,calculated,0.09081695
+151b27e4-372f-4604-8cb1-10fbf809fa99,18237,Arjen Robben,Bayern Munich,67,2,82.5,72.5,blocked,left_foot,none,,unsupported,0.01556608
+2d97b8a7-bb2b-45a0-b304-83ac8bf8f1e0,18237,Toni Kroos,Bayern Munich,69,2,84.16666666666667,61.25000000000001,blocked,right_foot,none,,unsupported,0.06187052
+7698da10-4f71-43fd-8c30-47e3613f8249,18237,Arjen Robben,Bayern Munich,70,2,85.0,65.0,blocked,left_foot,none,0.036201382109967845,calculated,0.039064668
+bdfc5a64-6c84-4d8b-a9dd-09f64aa24dd8,18237,Arjen Robben,Bayern Munich,71,2,81.66666666666667,28.749999999999996,saved,right_foot,none,,unsupported,0.022072958
+48479c5c-2ebf-4c49-a155-8a880bb51a1c,18237,Didier Yves Drogba Tébily,Chelsea,73,2,92.5,68.75,saved,left_foot,none,0.051338086333855566,calculated,0.036187388
+f5ecb8ac-5aad-4292-93fa-55c0c82d0d10,18237,Toni Kroos,Bayern Munich,76,2,78.33333333333333,30.0,blocked,left_foot,none,,unsupported,0.014862448
+2eec0df5-2696-4aa3-8acb-e21dbf7b574d,18237,Thomas Müller,Bayern Munich,77,2,90.0,58.75,off_target,right_foot,none,0.10027502280338844,calculated,0.13611056
+9c605adc-ca4c-4ccb-8381-154dd54fa370,18237,Thomas Müller,Bayern Munich,81,2,92.5,53.75,saved,head,none,0.11544683523638827,calculated,0.0841147
+63938240-cec1-4109-a1a3-f043c662298b,18237,Thomas Müller,Bayern Munich,82,2,97.5,61.25000000000001,goal,head,none,0.06515014184901106,calculated,0.10841268
+7249bb24-f8dd-4f7e-8b57-f586f6f75fd0,18237,Arjen Robben,Bayern Munich,84,2,86.66666666666667,50.0,saved,left_foot,none,0.07962470487527476,calculated,0.042748276
+2c4fae73-a8be-4e14-83a4-53fed157de97,18237,Didier Yves Drogba Tébily,Chelsea,87,2,94.16666666666667,61.25000000000001,goal,head,none,0.06513296042474173,calculated,0.06846363
+7a04811f-92a8-4970-bc4e-d7aa59fa107a,18237,Arjen Robben,Bayern Munich,90,2,86.66666666666667,38.75,blocked,left_foot,none,0.055262701836598566,calculated,0.06493127
+8346a447-8195-400e-9591-9490dac62783,18237,Didier Yves Drogba Tébily,Chelsea,94,2,78.33333333333333,62.5,off_target,right_foot,none,,unsupported,0.05003179
+12fe12a7-b911-4395-9a60-491d8248ee86,18237,Frank Lampard,Chelsea,90,3,76.66666666666667,57.49999999999999,blocked,right_foot,none,,unsupported,0.028141033
+e3b00b9a-caca-4ca2-b3d7-15bf02f581b5,18237,Juan Manuel Mata García,Chelsea,91,3,81.66666666666667,58.75,blocked,left_foot,none,,unsupported,0.03778899
+cd891e20-523e-476f-9eb2-feeccdc814d3,18237,Toni Kroos,Bayern Munich,92,3,82.5,36.25,blocked,right_foot,none,,unsupported,0.039436992
+0c34c7f4-4f70-4f05-a0dc-4e9845c02e6d,18237,Arjen Robben,Bayern Munich,94,3,90.83333333333333,51.24999999999999,saved,left_foot,none,0.16452231113031904,calculated,0.7835
+6d1b3cdd-aaac-4352-9ab7-9d9cb7a23fd0,18237,Arjen Robben,Bayern Munich,95,3,84.16666666666667,70.0,off_target,left_foot,none,,unsupported,0.025652174
+3f05aefb-ca4c-472d-b13f-60a6e906c498,18237,Daniel Van Buyten,Bayern Munich,96,3,95.0,61.25000000000001,blocked,right_foot,none,0.12822302868497848,calculated,0.08173176
+81b06e10-2875-4bd0-a471-8a64a5c71f36,18237,Jérôme Boateng,Bayern Munich,107,4,80.0,66.25,blocked,right_foot,none,,unsupported,0.024759334
+cd2cd1f5-e595-4d9f-b501-d661fa07bc15,18237,Mario Gómez García,Bayern Munich,111,4,94.16666666666667,53.75,blocked,right_foot,none,0.2881295834197585,calculated,0.45943546
+7d2c3a2d-7135-4cfd-ae05-76cfc8efe641,18237,Arjen Robben,Bayern Munich,112,4,82.5,65.0,off_target,left_foot,none,,unsupported,0.04517782
+58ac6612-0ade-444c-ad21-15d08d2633de,18237,Anatoliy Tymoshchuk,Bayern Munich,118,4,70.0,48.75,blocked,right_foot,none,,unsupported,0.011481188
+04948584-8217-48d0-9853-dcf4d7143860,3750200,Jermaine Pennant,Liverpool,9,1,92.25,69.12499999999999,saved,right_foot,none,0.04901542888271536,calculated,0.04993875
+4d4add73-9721-4056-899a-156db6a3b841,3750200,Ricardo Izecson dos Santos Leite,AC Milan,16,1,74.16666666666667,46.0,saved,right_foot,none,,unsupported,0.019567935
+b6849131-b60e-454e-850b-3f1aea317bd5,3750200,Steven Gerrard,Liverpool,22,1,84.58333333333333,35.125,off_target,right_foot,none,0.03475217730904949,calculated,0.045748424
+596c1269-e21b-4358-894e-62b097b9bf67,3750200,Xabier Alonso Olano,Liverpool,26,1,78.75,60.75000000000001,off_target,right_foot,none,,unsupported,0.028044768
+4f2b4431-c7b2-4db1-90bf-3234fc79a3cc,3750200,John Arne Semundseth Riise,Liverpool,31,1,73.5,40.5,off_target,left_foot,none,,unsupported,0.023730466
+9738a2a4-39b1-40de-84e2-582d8c94d594,3750200,Dirk Kuijt,Liverpool,35,1,88.33333333333333,50.37499999999999,blocked,right_foot,none,0.10537416509382151,calculated,0.07390213
+eb95d7b5-b453-458f-a04d-d60391fcef3f,3750200,Andrea Pirlo,AC Milan,44,1,80.08333333333333,45.0,blocked,right_foot,none,,unsupported,0.07133702
+afb3e917-b271-41a8-add7-88edca0f96c9,3750200,Filippo Inzaghi,AC Milan,44,1,91.25,51.125,goal,other,none,0.1447795528843027,calculated,0.18218282
+7d50c4a9-be2e-4cf1-9b59-aa47d3cf4a3e,3750200,Daniel Munthe Agger,Liverpool,47,2,92.83333333333333,41.5,off_target,head,none,0.07973312844398084,calculated,0.040920705
+46d5d83e-e3b5-4fb6-8fa5-2a8f311ae2af,3750200,Andrea Pirlo,AC Milan,59,2,79.66666666666666,27.749999999999996,off_target,right_foot,none,,unsupported,0.010338778
+986f47db-df93-488c-a8e9-6cca0379fd51,3750200,Steven Gerrard,Liverpool,62,2,92.5,34.875,saved,right_foot,none,0.07292419264780908,calculated,0.14369622
+2571a205-1b14-4e43-aabc-9f365117a9d8,3750200,John Arne Semundseth Riise,Liverpool,67,2,82.66666666666667,26.125,off_target,left_foot,none,,unsupported,0.009766074
+a8590328-b34d-4a63-90f9-a623030a6b5a,3750200,Steven Gerrard,Liverpool,71,2,77.0,66.5,off_target,right_foot,none,,unsupported,0.019804774
+a8d7d217-8b9e-4c87-aa72-e03381ff1531,3750200,Clarence Seedorf,AC Milan,75,2,84.24999999999999,34.125,blocked,right_foot,none,,unsupported,0.025320701
+82017a86-dd1d-4792-83f9-9ed4ccd42445,3750200,Filippo Inzaghi,AC Milan,81,2,95.58333333333333,66.75,goal,right_foot,none,0.06724020492614673,calculated,0.15057753
+1a5b383a-dac0-4782-9419-4f25b321cd69,3750200,John Arne Semundseth Riise,Liverpool,84,2,80.25,27.999999999999996,blocked,left_foot,none,,unsupported,0.012088103
+e5880520-e157-42fa-8c0e-e62c65002504,3750200,Peter Crouch,Liverpool,84,2,77.75,56.875,saved,right_foot,none,,unsupported,0.034697767
+e0493116-eea1-4386-98f0-2b8d75d44b3c,3750200,Daniel Munthe Agger,Liverpool,88,2,92.16666666666666,40.37499999999999,blocked,head,none,0.06499274476838307,calculated,0.03497667
+4969dea5-a145-44f6-ae0d-74df36be7458,3750200,Dirk Kuijt,Liverpool,88,2,97.41666666666667,55.375,goal,head,none,0.26851243436305916,calculated,0.3990517
+0a5663c0-8f10-47c9-b72b-a78c7fafcfad,3750200,Steven Gerrard,Liverpool,92,2,74.58333333333333,66.875,blocked,right_foot,none,,unsupported,0.00894332
+ea96e2b2-af1e-4157-a700-5919a9c075dc,22912,Mohamed Salah,Liverpool,1,1,90.16666666666667,50.125,goal,left_foot,none,0.14639278414304482,calculated,0.7835
+67b9cbde-0eb7-4800-9bfe-c2ce1ad406a6,22912,Moussa Sissoko,Tottenham Hotspur,9,1,76.58333333333334,53.87500000000001,off_target,right_foot,none,,unsupported,0.026188651
+08c3746b-a125-4adb-991e-c8053578451a,22912,Trent Alexander-Arnold,Liverpool,16,1,75.16666666666667,74.125,off_target,right_foot,none,,unsupported,0.0062032556
+8fb3106d-10fb-42c6-bcf6-2ea34c7ff9a3,22912,Mohamed Salah,Liverpool,20,1,79.33333333333333,59.00000000000001,blocked,left_foot,none,,unsupported,0.03979926
+4004264d-14a1-4e0d-b01d-a5d025e26c17,22912,Mohamed Salah,Liverpool,21,1,94.16666666666667,74.375,off_target,left_foot,none,0.03207259777866382,calculated,0.007077651
+ac439699-4dde-42dd-9f67-dd9ef6b6e885,22912,Andrew Robertson,Liverpool,37,1,82.0,25.5,saved,left_foot,none,,unsupported,0.0091631785
+8f904ef7-277c-4da9-9508-758c51af8a1f,22912,Mohamed Salah,Liverpool,38,1,81.33333333333333,46.75,off_target,right_foot,none,,unsupported,0.038274758
+25e13a1a-af67-47d7-b179-c0a6328f6d03,22912,Jordan Brian Henderson,Liverpool,41,1,74.16666666666667,59.875,blocked,right_foot,none,,unsupported,0.018781843
+35d86371-56e1-4f3f-a3c9-f4a9b1bb1e32,22912,Mohamed Salah,Liverpool,41,1,78.33333333333333,39.125,blocked,left_foot,none,,unsupported,0.021911133
+1c2f8976-cb1e-41d2-90a8-4c587306d4bf,22912,Christian Dannemann Eriksen,Tottenham Hotspur,45,1,80.08333333333333,52.0,off_target,left_foot,none,,unsupported,0.045138687
+a0270fc6-79b0-4054-b570-dfa274e171a0,22912,Fábio Henrique Tavares,Liverpool,52,2,73.83333333333333,48.75,blocked,right_foot,none,,unsupported,0.020487793
+88e73cb6-8cde-4fab-95f6-9a7d7d9b1234,22912,Mohamed Salah,Liverpool,53,2,91.83333333333333,65.875,blocked,left_foot,none,0.06504852084892115,calculated,0.046969783
+a8b0c66e-51f0-4b76-a991-2fe3f4a8c48e,22912,Bamidele Alli,Tottenham Hotspur,53,2,92.33333333333333,61.74999999999999,blocked,right_foot,none,0.10119378764708864,calculated,0.11269027
+dfffee9b-6c44-40b2-aa8b-408ffb592951,22912,Danny Rose,Tottenham Hotspur,56,2,84.66666666666666,32.0,blocked,left_foot,none,0.0289661235908257,calculated,0.020857124
+e3ae0a6b-4b2d-4738-8c67-61fe693430a4,22912,Jan Vertonghen,Tottenham Hotspur,57,2,92.25,62.87499999999999,off_target,head,none,0.046677424620703394,calculated,0.057148643
+78e0292d-efae-43fc-b02c-77d0d5bddb6e,22912,Christian Dannemann Eriksen,Tottenham Hotspur,60,2,76.75,58.375,blocked,right_foot,none,,unsupported,0.022679387
+40332dc4-d7f9-4716-8e44-1d3f75ff685b,22912,James Philip Milner,Liverpool,68,2,85.91666666666666,57.375,off_target,left_foot,none,0.06038596042899141,calculated,0.044091757
+89bcf4f1-7cdd-4cc0-95e7-60ed13ccec3a,22912,Bamidele Alli,Tottenham Hotspur,72,2,88.33333333333333,34.0,saved,right_foot,none,0.04825461694515055,calculated,0.06948169
+834c48aa-ba51-481c-a5b4-3f91f87b1db4,22912,Bamidele Alli,Tottenham Hotspur,78,2,94.5,46.75,off_target,head,none,0.1895463071236754,calculated,0.1563633
+1118eeda-cde7-4662-af23-889052eb24e8,22912,Heung-Min Son,Tottenham Hotspur,79,2,75.66666666666666,56.125,saved,right_foot,none,,unsupported,0.027245786
+2d031ac5-91ad-4e51-92c5-3a36b4ed1143,22912,Lucas Rodrigues Moura da Silva,Tottenham Hotspur,79,2,88.5,48.25000000000001,saved,right_foot,none,0.10717534386105948,calculated,0.07394664
+a5b2497f-ad15-48e5-a187-673d5c9befe9,22912,Heung-Min Son,Tottenham Hotspur,80,2,78.91666666666667,46.125,saved,left_foot,none,,unsupported,0.040406317
+f3172c1f-4234-4588-bad0-3230d3b43f57,22912,Jordan Brian Henderson,Liverpool,82,2,77.99999999999999,66.75,off_target,right_foot,none,,unsupported,0.026962453
+7af96bd6-9fe3-4de3-9b91-c000e7a36eca,22912,Christian Dannemann Eriksen,Tottenham Hotspur,84,2,86.66666666666667,21.125,saved,right_foot,none,0.015701467050928206,calculated,0.008574429
+697d9519-480f-4b5c-8e6f-26519eea34e7,22912,Lucas Rodrigues Moura da Silva,Tottenham Hotspur,84,2,93.5,52.5,blocked,right_foot,none,0.270942971173042,calculated,0.12961794
+b59370eb-a6e7-47e6-abc1-0f8f15d33b47,22912,Virgil van Dijk,Liverpool,86,2,88.33333333333333,48.62499999999999,blocked,right_foot,none,0.10463843087392842,calculated,0.061952036
+cca34ecd-9dbc-44a1-94db-f244aba90b2f,22912,Divock Okoth Origi,Liverpool,86,2,88.41666666666667,39.5,goal,left_foot,none,0.07232708133835995,calculated,0.077972755
+c32e88ca-f722-4dd1-a346-30a66e2b428d,22912,Danny Rose,Tottenham Hotspur,91,2,80.75,34.0,saved,right_foot,none,,unsupported,0.026976045
+56488ac2-014c-46f8-a2f6-3e20f2e74d48,22912,Heung-Min Son,Tottenham Hotspur,92,2,87.08333333333333,31.0,saved,left_foot,none,0.034291800041615264,calculated,0.05625648
+39be210f-9f22-4c0e-bdc1-aedba8e16911,22912,Harry Kane,Tottenham Hotspur,92,2,86.75,30.874999999999996,saved,left_foot,none,0.03295954669113753,calculated,0.05069226
+4b31ef19-0fd1-456e-bb13-cd7f32cc8736,18240,Robert Lewandowski,Borussia Dortmund,2,1,88.33333333333333,50.0,blocked,right_foot,none,0.10543365918052149,calculated,0.056618184
+a83a0d0b-1291-414c-88e3-0b67d2914ba6,18240,Jakub Błaszczykowski,Borussia Dortmund,9,1,86.66666666666667,65.0,off_target,right_foot,none,0.04365588199780389,calculated,0.044798315
+76aef6c2-a546-4ab9-86eb-afa71d36c2e0,18240,Robert Lewandowski,Borussia Dortmund,13,1,73.33333333333333,41.25,saved,right_foot,none,,unsupported,0.0207092
+07cbde86-3135-4e29-8979-2567f935c7b1,18240,Jakub Błaszczykowski,Borussia Dortmund,14,1,93.33333333333333,61.25000000000001,saved,right_foot,none,0.11606313006199678,calculated,0.08620959
+191b28d3-4d52-4188-b7e0-1836bf5e2e0d,18240,Marco Reus,Borussia Dortmund,18,1,83.33333333333334,31.25,saved,left_foot,none,,unsupported,0.043400362
+2b202229-20d8-43c6-8851-4e1d3abdb134,18240,Sven Bender,Borussia Dortmund,21,1,88.33333333333333,35.0,saved,right_foot,none,0.052050976311117554,calculated,0.0717146
+0f180445-ae47-4978-bc52-fe43f2e08dfd,18240,Mario Mandžukić,Bayern Munich,25,1,95.0,53.75,saved,head,none,0.20469293188007745,calculated,0.18568288
+6793c0f9-13e4-495a-b405-429fe4b97768,18240,Javier Martínez Aginaga,Bayern Munich,26,1,94.16666666666667,51.24999999999999,off_target,head,none,0.19516352723811242,calculated,0.14334956
+c534d17d-5610-4ea4-a828-de6ad4f3cb27,18240,Arjen Robben,Bayern Munich,29,1,90.83333333333333,65.0,saved,left_foot,none,0.06554394119494636,calculated,0.21232319
+89f9c067-f28a-4d5e-9174-702cb9f6251f,18240,Bastian Schweinsteiger,Bayern Munich,30,1,84.16666666666667,55.00000000000001,blocked,left_foot,none,,unsupported,0.0565875
+186d659c-7f4c-4b6f-a9d1-65bb03067847,18240,Franck Bilal Ribéry,Bayern Munich,30,1,80.83333333333333,46.25,blocked,left_foot,none,,unsupported,0.038802557
+a3b50196-ad01-4b21-8f9b-a021cda593a7,18240,Robert Lewandowski,Borussia Dortmund,34,1,95.83333333333334,65.0,saved,right_foot,none,0.08126490544968627,calculated,0.11280683
+59f1d6ca-aec3-44de-8001-32e224b0bc0d,18240,Thomas Müller,Bayern Munich,36,1,95.83333333333334,50.0,off_target,head,none,0.3253581186579119,calculated,0.14494705
+fffdec88-1900-4f3b-9027-b4c97140309c,18240,Arjen Robben,Bayern Munich,42,1,90.0,52.5,saved,left_foot,none,0.13752640046336764,calculated,0.40676996
+7f7dfb81-0fab-44d8-addc-77230576eed5,18240,Javier Martínez Aginaga,Bayern Munich,58,2,95.0,55.00000000000001,off_target,head,none,0.17572522260007495,calculated,0.13742875
+53a7815a-55f9-4810-aaa5-6c47f7f09128,18240,Mario Mandžukić,Bayern Munich,58,2,95.83333333333334,46.25,saved,head,none,0.25333851721271894,calculated,0.4836622
+a8c889ab-58ab-44d4-a330-5b569583dd7a,18240,Mario Mandžukić,Bayern Munich,59,2,97.5,53.75,goal,left_foot,none,0.5771354508412134,calculated,0.60025716
+18045edf-bd7f-4e38-a8e8-ae25c839065d,18240,Mario Mandžukić,Bayern Munich,61,2,92.5,67.5,saved,right_foot,none,0.05781722030658168,calculated,0.06450153
+47425ece-908a-4e21-bd12-a6a96752fab6,18240,Kevin Großkreutz,Borussia Dortmund,62,2,73.33333333333333,42.5,blocked,right_foot,none,,unsupported,0.033446345
+b30a5897-a075-4d50-be6f-5ba702b171dc,18240,Łukasz Piszczek,Borussia Dortmund,65,2,84.16666666666667,57.49999999999999,off_target,right_foot,none,,unsupported,0.102628164
+1cea8bfe-7d7c-4e55-a72f-f1e991f1c188,18240,İlkay Gündoğan,Borussia Dortmund,67,2,90.0,50.0,goal,right_foot,none,0.1419551459873803,calculated,0.7835
+4ec3aa69-13c9-43ca-957b-5372f2dd6f76,18240,Mats Hummels,Borussia Dortmund,69,2,81.66666666666667,57.49999999999999,off_target,right_foot,none,,unsupported,0.04367414
+aba8a755-80f4-42c9-bb0e-0e970f832f62,18240,Thomas Müller,Bayern Munich,71,2,94.16666666666667,72.5,blocked,right_foot,none,0.03800128761912734,calculated,0.030600615
+bf01420c-5497-4db6-92bc-545c9f906bf2,18240,Jakub Błaszczykowski,Borussia Dortmund,74,2,84.16666666666667,60.0,blocked,right_foot,none,,unsupported,0.05097173
+3ad9833c-44ab-4885-8091-a97fb9f7074a,18240,David Olatukunbo Alaba,Bayern Munich,75,2,80.83333333333333,33.75,saved,left_foot,none,,unsupported,0.029493675
+75f27532-b995-4f6f-a3fa-48823b6861c2,18240,Mario Mandžukić,Bayern Munich,76,2,97.5,68.75,off_target,right_foot,none,0.05281967226278101,calculated,0.013565563
+0ea6bc24-e73f-4797-9af1-6ae3ec7a1fe2,18240,Bastian Schweinsteiger,Bayern Munich,82,2,85.0,58.75,off_target,left_foot,none,0.05009498233057582,calculated,0.046204455
+520c7bb9-99d0-46ce-9f2c-8b63a17388d7,18240,Bastian Schweinsteiger,Bayern Munich,86,2,83.33333333333334,51.24999999999999,saved,left_foot,none,,unsupported,0.071432434
+0e4aa482-5c72-4020-805e-f9a96402df4f,18240,Arjen Robben,Bayern Munich,88,2,93.33333333333333,51.24999999999999,goal,left_foot,none,0.2729822393628281,calculated,0.41058818
+4bdcc9f9-ef90-4857-a9bf-4845cb3b8f84,18240,Julian Schieber,Borussia Dortmund,90,2,90.0,33.75,saved,left_foot,none,0.05490863104605302,calculated,0.06644401
+4855e5fb-2f78-4f0e-b87a-bc51af23021b,3752619,Edouard Cissé,AS Monaco,2,1,85.66666666666667,71.0,off_target,left_foot,none,0.02609310567437789,calculated,0.03650979
+015f91d8-4a0f-4544-8588-9deb8e92ed0b,3752619,Anderson Luís de Souza,FC Porto,6,1,84.91666666666667,66.5,blocked,right_foot,none,0.03271477269970332,calculated,0.024593187
+dba87c72-d73a-484b-955b-c147e553c335,3752619,Carlos Alberto Gomes de Jesus,FC Porto,38,1,89.75000000000001,51.5,goal,right_foot,none,0.13409898978643991,calculated,0.06706375
+845576f6-7333-4f4f-9510-e87ce2db90d1,3752619,Dado Prso,AS Monaco,59,2,88.75,52.87499999999999,off_target,head,none,0.05754853595293564,calculated,0.028215595
+4c5e50db-e527-4951-bcff-4907e445d454,3752619,Julien Rodriguez,AS Monaco,61,2,94.83333333333334,50.37499999999999,off_target,head,none,0.2398600166217669,calculated,0.18971464
+14be20f9-2a56-4138-8a64-7f1a9f6d5f9e,3752619,Anderson Luís de Souza,FC Porto,70,2,88.16666666666666,46.0,goal,right_foot,none,0.09633233859382194,calculated,0.17332596
+c93a083d-9140-4875-ac0b-b2a029e82f61,3752619,Fernando Morientes Sánchez,AS Monaco,72,2,81.83333333333334,50.125,off_target,right_foot,none,,unsupported,0.05956815
+2def7400-094f-4aa7-8e46-7a27151fcfaa,3752619,Sébastien Squillaci,AS Monaco,73,2,92.91666666666667,45.25,off_target,head,none,0.11711700921754514,calculated,0.05776764
+ef776d09-eb2c-4dea-905c-69c4211a54cb,3752619,Dmitriy Alenichev,FC Porto,74,2,91.83333333333333,37.25,goal,right_foot,none,0.0877732988547281,calculated,0.234937
+b1b20205-95c6-4537-b229-be0a9cc267bc,3752619,Sébastien Squillaci,AS Monaco,76,2,73.16666666666667,51.37500000000001,off_target,right_foot,none,,unsupported,0.018692572
+5f5dcf87-cb30-4edc-8640-1d94123695dd,3752619,Patrice Evra,AS Monaco,84,2,92.83333333333333,34.625,off_target,left_foot,none,0.0724670496796351,calculated,0.117621645
+deeb0d54-a210-4016-bc26-23eed01d7338,3752619,Sébastien Squillaci,AS Monaco,89,2,92.91666666666667,53.125,off_target,head,none,0.13127041573465245,calculated,0.06134508
+19de3897-d14a-487e-9f71-055f23879e40,3752619,Sébastien Squillaci,AS Monaco,90,2,94.91666666666667,56.25,off_target,head,none,0.14471061901006677,calculated,0.113258526
+129d6ccd-ef7d-44e2-87e1-b55d018f5e24,18243,Jorge Resurrección Merodio,Atlético Madrid,4,1,90.0,65.0,saved,right_foot,none,0.06104076771650145,calculated,0.069306016
+855d5fee-a32c-4818-b5c8-9c98bb17bac5,18243,Karim Benzema,Real Madrid,5,1,95.83333333333334,51.24999999999999,saved,left_foot,none,0.4824439426960137,calculated,0.41807303
+f17c2cb5-cc03-4991-987c-fae2518a21c9,18243,Marcelo Vieira da Silva Júnior,Real Madrid,5,1,80.0,40.0,off_target,left_foot,none,,unsupported,0.032652855
+158ca4ad-9fd2-4f86-94f9-c711e4b2993f,18243,Toni Kroos,Real Madrid,8,1,80.83333333333333,31.25,blocked,left_foot,none,,unsupported,0.023983413
+2bf5883e-1d85-4412-b1e9-9f03ff8dafa0,18243,Sergio Ramos García,Real Madrid,14,1,97.5,50.0,goal,left_foot,none,0.7114774851660244,calculated,0.5623978
+793a58d0-0e35-4987-9197-bee42d84a10c,18243,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,22,1,78.33333333333333,30.0,blocked,left_foot,none,,unsupported,0.020320546
+97411bc2-5346-4086-adfd-973f9c947648,18243,Juan Francisco Torres Belén,Atlético Madrid,24,1,84.16666666666667,72.5,off_target,right_foot,none,,unsupported,0.018110937
+2dd5f4d5-75b0-43a9-b07b-2e7c33264e50,18243,Antoine Griezmann,Atlético Madrid,33,1,81.66666666666667,40.0,saved,left_foot,none,,unsupported,0.04426239
+67243207-864c-4899-8588-7168b3353509,18243,Antoine Griezmann,Atlético Madrid,39,1,72.5,53.75,saved,left_foot,none,,unsupported,0.028468803
+7d2addef-35f1-4422-ba69-ccdf034e8ac3,18243,Antoine Griezmann,Atlético Madrid,42,1,80.0,42.5,off_target,right_foot,none,,unsupported,0.049887635
+e64ae9d5-81cf-47ae-be17-f722322c3bdd,18243,Antoine Griezmann,Atlético Madrid,47,2,90.0,50.0,post,left_foot,none,0.1419551459873803,calculated,0.7835
+622f5af7-f231-4a79-a6d9-c50230fc7d35,18243,Diego Roberto Godín Leal,Atlético Madrid,53,2,95.83333333333334,56.25,off_target,head,none,0.16831532451099745,calculated,0.18377863
+80f48391-c0c4-41df-803a-01fed4413e50,18243,Antoine Griezmann,Atlético Madrid,53,2,94.16666666666667,50.0,off_target,left_foot,none,0.33359355063221147,calculated,0.14559157
+44d0c095-b3a4-4383-9029-ccf6df635ba8,18243,Stefan Savić,Atlético Madrid,53,2,95.83333333333334,46.25,off_target,left_foot,none,0.40591338969045637,calculated,0.31139183
+d3f03900-52fa-4014-a18d-848fddb272d7,18243,Gareth Frank Bale,Real Madrid,54,2,74.16666666666667,51.24999999999999,off_target,left_foot,none,,unsupported,0.026141018
+73062342-06c0-452b-b0a9-6a8559e5d27d,18243,Gareth Frank Bale,Real Madrid,56,2,95.0,60.0,off_target,head,none,0.08171259283834043,calculated,0.056916248
+725e7759-3d45-485e-a8e3-58084cd687d7,18243,Jorge Resurrección Merodio,Atlético Madrid,57,2,86.66666666666667,78.75,off_target,right_foot,none,0.01585324658141319,calculated,0.008927562
+722da811-983e-4980-99d5-cf12a4f92d77,18243,Saúl Ñíguez Esclapez,Atlético Madrid,58,2,87.5,50.0,off_target,left_foot,none,0.0914610469663791,calculated,0.07256556
+1fc7a699-2d83-4b7a-9377-0e57e92db8ac,18243,Jorge Resurrección Merodio,Atlético Madrid,61,2,79.16666666666666,56.25,blocked,right_foot,none,,unsupported,0.034006912
+b6a02019-ea89-446d-85db-94c43e4e206b,18243,Gareth Frank Bale,Real Madrid,61,2,83.33333333333334,38.75,blocked,left_foot,none,,unsupported,0.061375666
+d6b82b22-f46f-42a3-841f-2525d4ec6b76,18243,Saúl Ñíguez Esclapez,Atlético Madrid,62,2,76.66666666666667,35.0,off_target,left_foot,none,,unsupported,0.02516255
+c82d9b08-5233-43cb-ae39-094ec9038e9a,18243,Gareth Frank Bale,Real Madrid,67,2,80.83333333333333,77.5,blocked,left_foot,none,,unsupported,0.008989693
+446da448-8a3d-4a1e-a532-f47e5e3734c8,18243,Karim Benzema,Real Madrid,69,2,91.66666666666666,65.0,saved,right_foot,none,0.06987134676057913,calculated,0.22443372
+6d8bd3d9-3b13-4598-ba20-230b39076d44,18243,Fernando José Torres Sanz,Atlético Madrid,73,2,92.5,45.0,off_target,head,none,0.10572912975775645,calculated,0.09830945
+8ac053c9-5dbd-4712-a9d7-4d1bde98ebf0,18243,Gabriel Fernández Arenas,Atlético Madrid,75,2,70.83333333333334,48.75,blocked,right_foot,none,,unsupported,0.015440093
+79de6d07-8c91-4326-9545-f9984751fa68,18243,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,77,2,81.66666666666667,63.74999999999999,saved,right_foot,none,,unsupported,0.051891547
+bdef2255-fc4c-44f3-a592-ab82658e7181,18243,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,77,2,92.5,50.0,saved,right_foot,none,0.23171733102542916,calculated,0.34312502
+56844d38-55b8-41fe-9743-da228290fc51,18243,Gareth Frank Bale,Real Madrid,77,2,95.0,62.5,blocked,right_foot,none,0.10914533060593704,calculated,0.09359068
+501c97b6-3eac-4f65-a67a-1c7ec0d0d1bf,18243,Yannick Ferreira Carrasco,Atlético Madrid,78,2,95.83333333333334,47.5,goal,right_foot,none,0.45252047601634315,calculated,0.56457525
+d5c2ea12-053f-40a0-bf5e-941ab5d368eb,18243,Gareth Frank Bale,Real Madrid,84,2,96.66666666666667,27.500000000000004,blocked,right_foot,none,0.03817991572271984,calculated,0.007515605
+11d68bb2-389d-4722-b2db-c1a4dd63e53e,18243,Gareth Frank Bale,Real Madrid,85,2,96.66666666666667,52.5,blocked,head,none,0.37418613997465777,calculated,0.19115591
+4ffa553b-8cc4-4af1-8090-8899931354c5,18243,Carlos Henrique Casimiro,Real Madrid,91,3,71.66666666666667,48.75,saved,right_foot,none,,unsupported,0.01860388
+f4d91657-04b1-4a32-8977-c9a8acdf7f69,18243,Gareth Frank Bale,Real Madrid,92,3,75.0,27.500000000000004,off_target,left_foot,none,,unsupported,0.0072154016
+3aeeaebf-bbe7-4bc3-b2fb-672bbcd92ff0,18243,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,93,3,94.16666666666667,43.75,saved,head,none,0.12719842083199093,calculated,0.110161476
+a97cb7f6-041a-45c0-8956-0a33429584af,18243,Gareth Frank Bale,Real Madrid,100,3,85.0,52.5,blocked,left_foot,none,0.05987366984442528,calculated,0.06203611
+069a5ef2-fbf0-40f4-90bb-654194e5c276,18243,Luka Modrić,Real Madrid,100,3,76.66666666666667,56.25,blocked,right_foot,none,,unsupported,0.024222028
+a8872963-32e2-4c81-9453-85b42df382fa,18243,Danilo Luiz da Silva,Real Madrid,101,3,77.5,70.0,off_target,left_foot,none,,unsupported,0.012664168
+73a92d08-3803-4e21-b3ca-1ebbc693160f,18243,Yannick Ferreira Carrasco,Atlético Madrid,104,3,87.5,31.25,blocked,left_foot,none,0.0362718664748457,calculated,0.04315578
+ab8d3eb1-7ac8-462f-bea9-5bcefe22bc25,18243,Antoine Griezmann,Atlético Madrid,104,3,93.33333333333333,65.0,off_target,left_foot,none,0.07721735694413184,calculated,0.041965958
+9712e1e8-8763-4195-b555-f08621b69260,18243,Carlos Henrique Casimiro,Real Madrid,106,4,80.0,57.49999999999999,off_target,right_foot,none,,unsupported,0.05956497
+d7a023ef-ace5-4f10-87f0-3dd192e24940,18243,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,116,4,73.33333333333333,41.25,blocked,right_foot,none,,unsupported,0.029977908
+0ed811d4-7d33-4edf-8574-9aa92614cb41,18243,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,118,4,85.83333333333333,58.75,blocked,left_foot,none,0.056269385045627444,calculated,0.04665298
+3628805f-8ba4-4fc2-b9c8-97e9f22051cb,18243,Lucas Vázquez Iglesias,Real Madrid,118,4,90.83333333333333,56.25,blocked,right_foot,none,0.1341293219383033,calculated,0.0811711
+11d04bdc-9f8b-401b-b41e-37cb918d8bfa,18243,Danilo Luiz da Silva,Real Madrid,121,4,92.5,75.0,blocked,right_foot,none,0.029141453078288693,calculated,0.008481465
+e037c6c5-3cfe-48f1-9a43-ce8385d0b7aa,18242,Carlos Alberto Tevez,Juventus,0,1,83.33333333333334,50.0,off_target,right_foot,none,,unsupported,0.046273656
+b028efbb-c5d9-4f82-9b3f-6afb32ebda0b,18242,Patrice Evra,Juventus,1,1,90.0,53.75,off_target,head,none,0.07038904377414285,calculated,0.06086964
+6ff7a431-2cf4-4f5a-8348-256c6dc44dad,18242,Ivan Rakitić,Barcelona,3,1,93.33333333333333,47.5,goal,left_foot,none,0.2616683039766321,calculated,0.3783839
+393f16bd-fe24-4832-80da-004d9b9d058e,18242,Arturo Erasmo Vidal Pardo,Juventus,7,1,84.16666666666667,65.0,off_target,right_foot,none,,unsupported,0.05160495
+15d1aa41-9064-4c15-ab88-157fc9140369,18242,Neymar da Silva Santos Junior,Barcelona,8,1,85.0,58.75,off_target,right_foot,none,0.05009498233057582,calculated,0.055676848
+b9e652ca-be91-40c1-80fb-9e02ae64f8dd,18242,Daniel Alves da Silva,Barcelona,12,1,88.33333333333333,57.49999999999999,saved,right_foot,none,0.08543426643835941,calculated,0.10685889
+969f2ed8-b6cd-4214-bf3d-fddcf301f5b2,18242,Jordi Alba Ramos,Barcelona,15,1,90.83333333333333,37.5,off_target,left_foot,none,0.08185695297700948,calculated,0.06602102
+5694fb32-bc7d-4cf3-a4da-7e02ba721764,18242,Álvaro Borja Morata Martín,Juventus,23,1,86.66666666666667,60.0,off_target,left_foot,none,0.059267466735469836,calculated,0.12633477
+5fc64041-7054-4c1a-8302-291444f68662,18242,Neymar da Silva Santos Junior,Barcelona,26,1,87.5,31.25,saved,right_foot,none,0.0362718664748457,calculated,0.057562362
+230b02e5-9f93-4bd6-9110-6a633e3b013b,18242,Luis Alberto Suárez Díaz,Barcelona,38,1,86.66666666666667,68.75,off_target,right_foot,none,0.03360538479555106,calculated,0.052028827
+96c49ca0-fe8a-4960-84fe-5166436bda01,18242,Luis Alberto Suárez Díaz,Barcelona,39,1,87.5,31.25,saved,right_foot,none,0.0362718664748457,calculated,0.057236888
+2fb0327d-3258-411b-9809-c3a0fc437a80,18242,Arturo Erasmo Vidal Pardo,Juventus,43,1,79.16666666666666,30.0,blocked,right_foot,none,,unsupported,0.02202018
+d911dfe5-3c2f-46d2-a29d-30e1777c0946,18242,Claudio Marchisio,Juventus,43,1,76.66666666666667,47.5,saved,right_foot,none,,unsupported,0.023348866
+968cbe39-7bff-43cd-89b8-852c89e7a084,18242,Luis Alberto Suárez Díaz,Barcelona,48,2,90.0,33.75,saved,right_foot,none,0.05490863104605302,calculated,0.09212255
+466ddafe-c119-4f94-950e-c7fa0d155a13,18242,Luis Alberto Suárez Díaz,Barcelona,48,2,93.33333333333333,70.0,off_target,right_foot,none,0.04704218889098978,calculated,0.013941046
+3be90160-9abe-4039-9a90-77b25496dfe8,18242,Lionel Andrés Messi Cuccittini,Barcelona,50,2,86.66666666666667,36.25,off_target,left_foot,none,0.047396393307447854,calculated,0.04603501
+a345546f-3a5b-474d-b1ad-84a450e9b034,18242,Carlos Alberto Tevez,Juventus,54,2,90.0,55.00000000000001,saved,left_foot,none,0.12553300124594144,calculated,0.097749144
+d8de9c17-e485-4624-938f-a340318ba58d,18242,Álvaro Borja Morata Martín,Juventus,54,2,95.83333333333334,45.0,goal,right_foot,none,0.34875347996117584,calculated,0.6005701
+7a60ac0c-9f72-437f-aede-36f6db6ba9a2,18242,Álvaro Borja Morata Martín,Juventus,57,2,91.66666666666666,53.75,off_target,head,none,0.09719043684832956,calculated,0.066200376
+07630473-e001-407c-b626-013beac8331c,18242,Carlos Alberto Tevez,Juventus,62,2,85.0,47.5,off_target,right_foot,none,0.05987366984442528,calculated,0.0604446
+eb8005c8-c9ac-4bca-9849-de431f3693c0,18242,Paul Pogba,Juventus,64,2,80.0,42.5,saved,right_foot,none,,unsupported,0.041178025
+7047fb08-8a84-4196-af84-196ccee7c64d,18242,Lionel Andrés Messi Cuccittini,Barcelona,67,2,85.0,37.5,saved,left_foot,none,0.04176759397213623,calculated,0.080091104
+344acb91-8f9e-499d-ae65-39d7305e39ad,18242,Luis Alberto Suárez Díaz,Barcelona,67,2,95.0,53.75,goal,right_foot,none,0.34136497731760124,calculated,0.53866917
+d4260fc6-5a6e-4ee5-a847-33515148e3da,18242,Lionel Andrés Messi Cuccittini,Barcelona,76,2,80.0,26.25,off_target,left_foot,none,,unsupported,0.012663346
+6fe934d6-0306-4158-9518-54c63135f4d3,18242,Paul Pogba,Juventus,78,2,96.66666666666667,58.75,off_target,head,none,0.1082667604027535,calculated,0.081363015
+7652b938-e1ce-47ad-835c-c24d4abc2381,18242,Luis Alberto Suárez Díaz,Barcelona,81,2,93.33333333333333,45.0,off_target,right_foot,none,0.22277764870997244,calculated,0.18992585
+80e60ccc-bf8d-4c78-af73-07d1a7d2827c,18242,Gerard Piqué Bernabéu,Barcelona,81,2,93.33333333333333,61.25000000000001,off_target,right_foot,none,0.11606313006199678,calculated,0.19920498
+ba1c4125-87d8-4b31-aacb-d15fdce97e8d,18242,Luis Alberto Suárez Díaz,Barcelona,83,2,89.16666666666667,41.25,off_target,left_foot,none,0.08946230929538586,calculated,0.06387972
+11a6fad4-790a-4f4f-bf43-339b0db44ea6,18242,Claudio Marchisio,Juventus,88,2,73.33333333333333,48.75,saved,left_foot,none,,unsupported,0.02337703
+904c9967-5977-4f5f-badb-828f016559f1,18242,Claudio Marchisio,Juventus,89,2,78.33333333333333,60.0,off_target,right_foot,none,,unsupported,0.019783499
+0c543d92-2c8d-4cbb-98c2-5536d22fffcb,18242,Carlos Alberto Tevez,Juventus,91,2,83.33333333333334,38.75,saved,right_foot,none,,unsupported,0.06307037
+b09ba265-78b8-4bc6-af24-eb3c4047c8e3,18242,Neymar da Silva Santos Junior,Barcelona,96,2,90.83333333333333,38.75,goal,left_foot,none,0.09126839388788287,calculated,0.26035696
+682270cc-4bc4-4952-8f91-d3c5a704a691,18245,Georginio Wijnaldum,Liverpool,2,1,81.75,65.125,blocked,right_foot,none,,unsupported,0.03639871
+9f5aa3eb-3bed-4bc0-97a5-bb8444b235b9,18245,Mohamed Salah,Liverpool,5,1,80.5,64.375,blocked,left_foot,none,,unsupported,0.027975515
+399ac143-5f7b-4080-8c0b-3c18435d7fc1,18245,Roberto Firmino Barbosa de Oliveira,Liverpool,7,1,93.41666666666666,38.25,off_target,head,none,0.05806002630575133,calculated,0.07536108
+660d9d98-46b6-4b5e-9c9a-435d63142c93,18245,Marcelo Vieira da Silva Júnior,Real Madrid,10,1,78.75,33.625,off_target,left_foot,none,,unsupported,0.023375953
+fe6c7f60-2ff0-4077-882e-b045c8abc7c3,18245,James Philip Milner,Liverpool,13,1,84.33333333333334,38.25,blocked,left_foot,none,0.03990433806117177,calculated,0.0437719
+eda7e108-2479-46f2-9cd0-a0bc2939e352,18245,Mohamed Salah,Liverpool,13,1,87.08333333333333,51.37500000000001,blocked,left_foot,none,0.08475449244942349,calculated,0.06565269
+c36dfe04-2f8e-48f0-8df6-1c4d0b93a16e,18245,Sadio Mané,Liverpool,13,1,86.41666666666666,44.875,blocked,right_foot,none,0.07049914226812305,calculated,0.057769474
+3e93f456-9971-4a33-9b10-ee9961410a32,18245,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,14,1,93.08333333333334,73.375,off_target,right_foot,none,0.03425360807698443,calculated,0.012568896
+9def9ed2-52f0-496b-8ae8-f4c5a97c2d8a,18245,Virgil van Dijk,Liverpool,17,1,97.08333333333333,46.375,off_target,head,none,0.3651723408520792,calculated,0.24867696
+20b934f1-9afa-401d-9a16-f97fea2b80d9,18245,Roberto Firmino Barbosa de Oliveira,Liverpool,22,1,88.08333333333334,51.74999999999999,blocked,right_foot,none,0.0998014729630629,calculated,0.083349325
+6711367a-6855-4914-903e-a5e19771429c,18245,Trent Alexander-Arnold,Liverpool,22,1,88.66666666666667,69.12499999999999,saved,right_foot,none,0.03889808312817639,calculated,0.03727715
+e8c20962-0eef-4066-97ce-dcaad4f70b52,18245,Luka Modrić,Real Madrid,31,1,89.25,66.5,blocked,right_foot,none,0.050463400448395715,calculated,0.03428409
+02f0755f-76cf-4d30-8062-369dc9509bdd,18245,Karim Benzema,Real Madrid,32,1,90.66666666666666,40.5,blocked,right_foot,none,0.1034801810171421,calculated,0.0959495
+6cb4171b-90e6-4473-831e-df7a2da29f28,18245,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,42,1,93.91666666666667,49.875,saved,head,none,0.18601572739936026,calculated,0.1714123
+93c40040-ab9a-4549-8f0e-46c5c1c8e9cd,18245,José Ignacio Fernández Iglesias,Real Madrid,44,1,91.91666666666667,68.0,off_target,right_foot,none,0.05353097049641007,calculated,0.048763823
+6f994944-70fc-4a30-acca-315e3fede0bb,18245,Karim Benzema,Real Madrid,47,1,77.99999999999999,34.375,off_target,right_foot,none,,unsupported,0.021335443
+142e18c8-316a-4f9f-a0f8-3c41549ad1c3,18245,Francisco Román Alarcón Suárez,Real Madrid,47,2,88.25,44.5,post,right_foot,none,0.09258796845011945,calculated,0.12395585
+7654fe57-734f-45d8-bc83-ab940cd37c45,18245,Karim Benzema,Real Madrid,50,2,86.41666666666666,57.99999999999999,goal,right_foot,none,0.06320194944320764,calculated,0.62239987
+30a872eb-fe88-4c46-858b-a4f487cb69e4,18245,Dejan Lovren,Liverpool,54,2,91.66666666666666,47.0,blocked,head,none,0.10075202463296169,calculated,0.04927483
+53b73ee0-8c9c-4b64-83c5-69fc453376a1,18245,Sadio Mané,Liverpool,54,2,97.5,51.37500000000001,goal,right_foot,none,0.6950700765420698,calculated,0.58832175
+804f8c8e-d714-4e6a-9cd1-599665efb8c8,18245,Francisco Román Alarcón Suárez,Real Madrid,59,2,92.75,55.75,saved,right_foot,none,0.18954246466574157,calculated,0.105558105
+36687201-f131-4418-9dd0-f632bc9c4257,18245,Gareth Frank Bale,Real Madrid,63,2,87.25,47.625,goal,left_foot,none,0.08600811786467705,calculated,0.04580498
+650a2dc2-e5bb-4fac-9259-afbc03bdc322,18245,Sadio Mané,Liverpool,69,2,82.33333333333334,59.375,post,left_foot,none,,unsupported,0.04298672
+312f9c86-6a3c-42b1-bdeb-f92cb1b16a48,18245,Roberto Firmino Barbosa de Oliveira,Liverpool,72,2,91.66666666666666,74.25,saved,right_foot,none,0.030189933845835164,calculated,0.009025229
+222c90b6-8293-409a-ac6d-e2c3c2e69948,18245,Cristiano Ronaldo dos Santos Aveiro,Real Madrid,73,2,89.33333333333333,48.25000000000001,blocked,left_foot,none,0.12397776035275856,calculated,0.28314868
+c7f3935c-23fa-4ddc-a6ee-eb9d0972d034,18245,Karim Benzema,Real Madrid,81,2,89.0,37.75,saved,right_foot,none,0.06865982667299242,calculated,0.08103228
+05688a6e-37f8-4aa6-a36e-d8151aa75997,18245,Gareth Frank Bale,Real Madrid,82,2,75.16666666666667,73.25,goal,left_foot,none,,unsupported,0.0075294827
+18f64bd1-c8a9-4f31-9e58-3ec7a1de0a80,18245,Adam David Lallana,Liverpool,90,2,86.91666666666666,44.00000000000001,blocked,left_foot,none,0.07388407558172982,calculated,0.061225574
+ab2792f1-6fab-4126-8836-f45840b70f81,18235,Ivica Olić,Bayern Munich,9,1,95.0,60.0,off_target,right_foot,none,0.15196105413807276,calculated,0.18124305
+519f4448-527b-4824-bc4b-b8e0b91255d4,18235,Maicon Douglas Sisenando,Inter Milan,10,1,76.66666666666667,78.75,off_target,right_foot,none,,unsupported,0.0063452623
+f0c52445-bb42-49d4-8597-a138828dc944,18235,Hamit Altıntop,Bayern Munich,12,1,80.0,41.25,blocked,right_foot,none,,unsupported,0.046331525
+966edbca-dc57-40ea-9bbf-af3f1d97f321,18235,Daniel Van Buyten,Bayern Munich,15,1,91.66666666666666,50.0,blocked,head,none,0.10764195839064579,calculated,0.070251696
+f9eaee7e-de55-45d2-8bde-06b9cb94d6d0,18235,Wesley Sneijder,Inter Milan,17,1,67.5,37.5,saved,right_foot,none,,unsupported,0.008091472
+1a4e6346-f2d2-4c77-8bee-089731d17a8c,18235,Esteban Matías Cambiasso Delau,Inter Milan,18,1,89.16666666666667,50.0,blocked,right_foot,none,0.1220456291011141,calculated,0.06827557
+50e30164-0502-43a7-ac09-063262e3af00,18235,Arjen Robben,Bayern Munich,22,1,86.66666666666667,51.24999999999999,off_target,left_foot,none,0.07922219483019198,calculated,0.069696575
+374e326b-0846-41c7-9567-ff5db275f77c,18235,Wesley Sneijder,Inter Milan,25,1,66.66666666666666,41.25,saved,right_foot,none,,unsupported,0.005588494
+67b2f1bd-3bba-433c-8080-526d3c289871,18235,Thomas Müller,Bayern Munich,31,1,75.83333333333333,50.0,off_target,right_foot,none,,unsupported,0.029827887
+1cd7cf67-b9d6-49ac-b784-db976284bc9f,18235,Wesley Sneijder,Inter Milan,32,1,92.5,63.74999999999999,off_target,right_foot,none,0.08371988842035266,calculated,0.0897631
+13810a7a-3159-4157-980d-a9874abe61fe,18235,Diego Alberto Milito,Inter Milan,33,1,89.16666666666667,57.49999999999999,goal,right_foot,none,0.09653915515055106,calculated,0.3830916
+574fe7d4-f034-440f-93a8-8af399366c05,18235,Hamit Altıntop,Bayern Munich,40,1,75.83333333333333,52.5,saved,right_foot,none,,unsupported,0.03753288
+0298fa13-0700-4d34-ba61-5277ed55c7c4,18235,Arjen Robben,Bayern Munich,40,1,75.83333333333333,62.5,off_target,left_foot,none,,unsupported,0.01996498
+f602d17b-045c-46b4-b8e4-aa8a3865f503,18235,Wesley Sneijder,Inter Milan,42,1,88.33333333333333,43.75,saved,left_foot,none,0.09082367083499834,calculated,0.17239982
+196b154f-2e53-47ec-8ddc-b738e4d5fee2,18235,Ivica Olić,Bayern Munich,44,1,79.16666666666666,26.25,off_target,left_foot,none,,unsupported,0.00867654
+e99e2a90-f939-45cc-80f9-7be5d0bcf86b,18235,Mark van Bommel,Bayern Munich,45,1,74.16666666666667,61.25000000000001,blocked,right_foot,none,,unsupported,0.01700997
+0b7471e0-f1c6-4eeb-bd0a-858d82624e54,18235,Mark van Bommel,Bayern Munich,45,1,78.33333333333333,60.0,off_target,right_foot,none,,unsupported,0.036953866
+be4fb0d9-130d-4412-bcdd-88313049cbc2,18235,Thomas Müller,Bayern Munich,45,2,89.16666666666667,56.25,saved,right_foot,none,0.10330421140608721,calculated,0.18862773
+40bb4712-0865-4590-a59f-69e9707958d1,18235,Arjen Robben,Bayern Munich,45,2,94.16666666666667,77.5,blocked,left_foot,none,0.024356001603458403,calculated,0.005745546
+98f04be6-52e9-4a31-a014-1db56e6ea007,18235,Goran Pandev,Inter Milan,46,2,87.5,40.0,saved,left_foot,none,0.06621345929754081,calculated,0.08949893
+0fa9a30d-2f7a-4a80-ba52-fdd240159c60,18235,Arjen Robben,Bayern Munich,51,2,80.83333333333333,51.24999999999999,blocked,left_foot,none,,unsupported,0.05739926
+a33742c1-0cc1-4e31-bee8-3db481ab6a73,18235,Wesley Sneijder,Inter Milan,53,2,76.66666666666667,57.49999999999999,off_target,right_foot,none,,unsupported,0.053999748
+00852696-33bd-4784-83c2-d1e60a0eb7b9,18235,Hamit Altıntop,Bayern Munich,53,2,88.33333333333333,33.75,off_target,right_foot,none,0.047341048706866416,calculated,0.052042354
+f64416c9-23df-438e-8e77-898c44179b69,18235,Lucimar da Silva Ferreira,Inter Milan,55,2,90.0,46.25,blocked,head,none,0.07038904377414285,calculated,0.056061357
+119e251d-62d2-44e7-bea5-04b814408253,18235,Mark van Bommel,Bayern Munich,58,2,70.0,81.25,blocked,right_foot,none,,unsupported,0.005545284
+4ac817c0-c27b-4217-9d1f-c64bf8f46194,18235,Arjen Robben,Bayern Munich,62,2,90.0,83.75,blocked,left_foot,none,,unsupported,0.0069266786
+015f7fe7-76fe-4ed4-b5b0-5ab9cac27478,18235,Thomas Müller,Bayern Munich,62,2,88.33333333333333,52.5,blocked,right_foot,none,0.10284230137732847,calculated,0.06875604
+85e181c2-677e-495f-974d-b8bae2257d36,18235,Wesley Sneijder,Inter Milan,64,2,68.33333333333333,51.24999999999999,saved,right_foot,none,,unsupported,0.007148503
+9cf3f422-d174-4d8a-b62f-3946e87109b7,18235,Arjen Robben,Bayern Munich,64,2,87.5,76.25,saved,left_foot,none,0.020346129202447587,calculated,0.008772062
+80f874c2-9cfe-4486-8eaa-0ed8d3fd7fb7,18235,Ivica Olić,Bayern Munich,69,2,91.66666666666666,58.75,blocked,left_foot,none,0.12516844703626823,calculated,0.11061519
+e36e2002-90fc-4b23-be49-1ff9b042258b,18235,Diego Alberto Milito,Inter Milan,69,2,89.16666666666667,38.75,goal,right_foot,none,0.07534705121487086,calculated,0.20716602
+b28502fa-8022-4c20-bb85-075a15a117b4,18235,Arjen Robben,Bayern Munich,80,2,79.16666666666666,73.75,blocked,left_foot,none,,unsupported,0.007910266
+7a3c5712-7ab9-4d43-ae78-ecab817e548a,18235,Arjen Robben,Bayern Munich,82,2,76.66666666666667,41.25,blocked,left_foot,none,,unsupported,0.05178217
+86463202-d93d-4d49-be04-f542e9920713,18235,Mark van Bommel,Bayern Munich,90,2,75.0,61.25000000000001,blocked,right_foot,none,,unsupported,0.017485753
+e8bac22f-e886-4dc6-a15c-87132c905858,18236,Javier Hernández Balcázar,Manchester United,2,1,82.5,38.75,blocked,right_foot,none,,unsupported,0.05095734
+7761d73b-4886-4252-bc2f-7ef244aecdd2,18236,David Villa Sánchez,Barcelona,10,1,82.5,48.75,blocked,left_foot,none,,unsupported,0.051226057
+c2d6b795-10a3-4698-8fe4-9f08ece0b4c2,18236,David Villa Sánchez,Barcelona,10,1,91.66666666666666,32.5,blocked,left_foot,none,0.055291125144088224,calculated,0.030320471
+3d9b107f-ef40-4b7a-9eae-1eba10f6143c,18236,Pedro Eliezer Rodríguez Ledesma,Barcelona,15,1,93.33333333333333,55.00000000000001,off_target,left_foot,none,0.22277764870997221,calculated,0.26719016
+cc8e9903-4e10-4153-a816-3d1be9794005,18236,David Villa Sánchez,Barcelona,19,1,80.83333333333333,56.25,off_target,right_foot,none,,unsupported,0.042916227
+074af283-951f-4a5c-b628-99a0a5e7eabc,18236,David Villa Sánchez,Barcelona,20,1,87.5,68.75,saved,right_foot,none,0.0362718664748457,calculated,0.05555657
+cf91a97b-34fa-4b06-b6c0-4a35e0001f72,18236,Pedro Eliezer Rodríguez Ledesma,Barcelona,26,1,87.5,58.75,goal,right_foot,none,0.07099988413765121,calculated,0.12857077
+bbaaaa60-d451-4b60-9eb2-bc42b63089ec,18236,Andrés Iniesta Luján,Barcelona,29,1,75.83333333333333,41.25,blocked,right_foot,none,,unsupported,0.02357238
+72667f5e-630a-4456-81af-e1bee207bb29,18236,Wayne Mark Rooney,Manchester United,33,1,87.5,53.75,goal,right_foot,none,0.08701989143374726,calculated,0.15370104
+e9e826ba-be94-4d0d-a6de-f45030ee7c19,18236,Xavier Hernández Creus,Barcelona,36,1,81.66666666666667,65.0,off_target,right_foot,none,,unsupported,0.028585957
+d307c003-2806-44ba-a551-815fcf945aa8,18236,Andrés Iniesta Luján,Barcelona,38,1,73.33333333333333,53.75,saved,right_foot,none,,unsupported,0.024055533
+7baf4792-f0a2-427a-8be6-f1aab538d297,18236,Lionel Andrés Messi Cuccittini,Barcelona,42,1,95.83333333333334,51.24999999999999,off_target,left_foot,none,0.4824439426960137,calculated,0.3706616
+80ee431f-f905-4ce5-8c8f-01854abc3f15,18236,Andrés Iniesta Luján,Barcelona,46,2,77.5,51.24999999999999,blocked,right_foot,none,,unsupported,0.026587047
+12bb35a1-6ddd-4ee5-88e2-4dc127c2767a,18236,Xavier Hernández Creus,Barcelona,46,2,82.5,55.00000000000001,blocked,right_foot,none,,unsupported,0.05035425
+185303a8-89fe-4706-b7f6-2f50cd475738,18236,Daniel Alves da Silva,Barcelona,51,2,94.16666666666667,67.5,saved,right_foot,none,0.06136387774288508,calculated,0.07287654
+8fe2193d-0162-49ca-9cbe-e85c4c07dd4b,18236,Lionel Andrés Messi Cuccittini,Barcelona,51,2,86.66666666666667,57.49999999999999,blocked,left_foot,none,0.06698543383125774,calculated,0.0568718
+2cb44ea0-08a7-462d-aa08-ba89c1f6ef17,18236,Lionel Andrés Messi Cuccittini,Barcelona,53,2,78.33333333333333,53.75,goal,left_foot,none,,unsupported,0.04044454
+b7a7c148-be74-4992-9718-3f6bc8dd2b90,18236,Lionel Andrés Messi Cuccittini,Barcelona,62,2,90.0,37.5,saved,left_foot,none,0.07515653468405771,calculated,0.15484966
+57d56fdb-7b2e-4cdc-8d0c-cb39a09049c8,18236,Lionel Andrés Messi Cuccittini,Barcelona,64,2,95.83333333333334,55.00000000000001,blocked,right_foot,none,0.34875347996117523,calculated,0.34534055
+42ff17b0-4eb3-4cfe-8223-210e6ab795b8,18236,Xavier Hernández Creus,Barcelona,65,2,78.33333333333333,58.75,saved,right_foot,none,,unsupported,0.034108758
+e0ff73b8-ff8e-4c15-a1ff-823ae7a1d4a8,18236,Andrés Iniesta Luján,Barcelona,66,2,76.66666666666667,48.75,saved,right_foot,none,,unsupported,0.024149418
+f0043ac8-b885-4853-89a3-4592f25e6244,18236,David Villa Sánchez,Barcelona,68,2,83.33333333333334,56.25,goal,right_foot,none,,unsupported,0.08189525
+30962e8d-529d-422a-9d57-1b78e3bea4f7,18236,Wayne Mark Rooney,Manchester United,70,2,82.5,40.0,off_target,right_foot,none,,unsupported,0.052839383
+82936640-98b7-4865-bdc6-60e76b900cec,18236,Luís Carlos Almeida da Cunha,Manchester United,84,2,82.5,60.0,off_target,left_foot,none,,unsupported,0.045260325
+5cea71b8-b869-4a9c-b568-d0025e0bc1f0,18236,Andrés Iniesta Luján,Barcelona,90,2,71.66666666666667,70.0,saved,right_foot,none,,unsupported,0.01128677
+3171a54b-2927-4a42-a117-1fba03f1b549,18236,Ibrahim Afellay,Barcelona,92,2,89.16666666666667,73.75,saved,right_foot,none,0.027680711167545984,calculated,0.010115318
+08eb8fb6-02d1-4124-92e7-2fed285e9b81,2302764,Paolo Maldini,AC Milan,0,1,89.66666666666666,52.625,goal,right_foot,none,0.12918857625688063,calculated,0.06472687
+0afba362-b890-445f-a2e8-a880fdf6caf1,2302764,John Arne Semundseth Riise,Liverpool,3,1,82.0,41.62499999999999,blocked,left_foot,none,,unsupported,0.0314916
+f1f292c0-5590-4108-b3bf-36d4f4aaf756,2302764,Sami Hyypiä,Liverpool,3,1,89.08333333333334,55.49999999999999,saved,head,none,0.05542404022657025,calculated,0.03462095
+ef380ac5-5548-4102-85dc-03f6e68a72e2,2302764,Ivan Gennaro Gattuso,AC Milan,9,1,72.08333333333333,66.875,blocked,right_foot,none,,unsupported,0.006152208
+64cc7e5d-31f8-4ec0-9df6-ebe9b1d2880b,2302764,Hernán Jorge Crespo,AC Milan,13,1,95.75,62.75000000000001,blocked,head,none,0.0559758419176597,calculated,0.04594358
+6a9bc88d-a268-45c2-bb2d-ee79febebcb8,2302764,Jaap Stam,AC Milan,13,1,94.25,50.625,blocked,head,none,0.20267618564246442,calculated,0.094540775
+3e9e78a0-0e9b-4b46-b37a-77b25bd40d87,2302764,Ricardo Izecson dos Santos Leite,AC Milan,17,1,87.08333333333333,60.62499999999999,off_target,head,none,0.030964212705292607,calculated,0.03281061
+2658c2f8-3487-42bc-be90-352cb311cdd4,2302764,Milan Baroš,Liverpool,29,1,81.66666666666667,47.87499999999999,off_target,left_foot,none,,unsupported,0.046267614
+3afcb6c8-6d24-4657-9e5d-136662396bec,2302764,Luis Javier García Sanz,Liverpool,32,1,81.0,36.375,off_target,left_foot,none,,unsupported,0.037581705
+c6808176-723b-41b0-a7ff-70c951acae9d,2302764,Luis Javier García Sanz,Liverpool,35,1,84.75,45.12500000000001,off_target,right_foot,none,0.05504724320868189,calculated,0.07908834
+ec78705a-7839-407d-b759-8a061dc2023b,2302764,Hernán Jorge Crespo,AC Milan,38,1,95.16666666666667,45.49999999999999,goal,right_foot,none,0.3275948987082307,calculated,0.61097133
+78a594c9-cf9b-4029-8c05-31c1294bb49e,2302764,Hernán Jorge Crespo,AC Milan,42,1,84.16666666666667,45.25,goal,right_foot,none,,unsupported,0.44821304
+052671e1-7962-4c6e-9378-88e168be1271,2302764,Ricardo Izecson dos Santos Leite,AC Milan,45,2,78.75,51.0,blocked,right_foot,none,,unsupported,0.027549382
+c401dbb3-5731-4cce-9c22-66d91143987b,2302764,Marcos Evangelista de Moraes,AC Milan,48,2,89.08333333333334,76.5,blocked,right_foot,none,0.021999017744171328,calculated,0.007226059
+71277f71-46ba-43bb-ad15-e0e63b6855ee,2302764,Paolo Maldini,AC Milan,48,2,83.58333333333333,34.875,blocked,left_foot,none,,unsupported,0.02697761
+31e7a3a3-c0c2-46ad-9f71-598e4b420b55,2302764,Xabier Alonso Olano,Liverpool,49,2,68.58333333333333,64.875,off_target,right_foot,none,,unsupported,0.0059242635
+cf491a38-da90-44ad-841b-a009a3d70d48,2302764,Andriy Shevchenko,AC Milan,51,2,79.25,39.875,saved,right_foot,none,,unsupported,0.029725134
+ee135123-b822-4de1-acbe-f75eaf3be9ae,2302764,Steven Gerrard,Liverpool,53,2,91.49999999999999,42.5,goal,head,none,0.07235775128334662,calculated,0.07084901
+1e00f030-41ba-4e02-8f4e-5f0c96bd0ccb,2302764,Vladimir Smicer,Liverpool,55,2,79.75,63.25000000000001,goal,right_foot,none,,unsupported,0.029839605
+a91e9f5b-98a7-455b-8d59-29c2477497d5,2302764,Xabier Alonso Olano,Liverpool,56,2,77.41666666666667,63.0,blocked,right_foot,none,,unsupported,0.016542211
+76002b10-608c-41ea-8b4c-7ed986c190a6,2302764,Xabier Alonso Olano,Liverpool,59,2,89.91666666666667,49.875,saved,right_foot,none,0.13978193064486738,calculated,0.7835
+aa6cc484-518a-4e39-8592-8d4ad159f43e,2302764,Xabier Alonso Olano,Liverpool,59,2,95.75,45.625,goal,left_foot,none,0.3720321206656264,calculated,0.5287507
+fa8f69a4-d9b1-4184-9a7b-f9e0945c08d8,2302764,Paolo Maldini,AC Milan,61,2,87.0,50.625,blocked,head,none,0.04356523483683003,calculated,0.025793351
+0b268bdd-327b-479d-824e-3fcf35f54e96,2302764,Clarence Seedorf,AC Milan,61,2,77.83333333333334,41.5,off_target,right_foot,none,,unsupported,0.028140448
+097ecdf9-ff3b-47c0-9338-c78278f2f4fe,2302764,John Arne Semundseth Riise,Liverpool,62,2,82.08333333333333,30.874999999999996,saved,left_foot,none,,unsupported,0.02808162
+8dac8ce8-2193-4d63-892e-5b3a2597c07d,2302764,Andriy Shevchenko,AC Milan,69,2,90.66666666666666,51.0,blocked,left_foot,none,0.15991961620440695,calculated,0.22169314
+76266d32-c98f-4098-bc40-241a11aadf0b,2302764,Alessandro Nesta,AC Milan,69,2,70.08333333333333,46.62499999999999,off_target,right_foot,none,,unsupported,0.0078793345
+45ea9f3d-3483-43ea-92f9-d5ca54345dda,2302764,Steven Gerrard,Liverpool,70,2,77.83333333333334,66.25,off_target,right_foot,none,,unsupported,0.021584108
+5146e2c1-79c3-4728-9727-6568d39631a7,2302764,Vladimir Smicer,Liverpool,73,2,76.16666666666667,40.37499999999999,off_target,left_foot,none,,unsupported,0.027240317
+c0fd8378-1825-4265-b83b-29e809425859,2302764,Ricardo Izecson dos Santos Leite,AC Milan,79,2,93.83333333333333,56.62499999999999,off_target,right_foot,none,0.2070470725881559,calculated,0.12770139
+cee278de-2036-4a26-8a4d-57d7b0fad450,2302764,Andriy Shevchenko,AC Milan,81,2,80.41666666666667,67.375,off_target,right_foot,none,,unsupported,0.020720087
+aa388041-7e29-4b65-b17d-9a4fb1c5c47d,2302764,Jaap Stam,AC Milan,88,2,92.75,54.50000000000001,blocked,head,none,0.11547915309839606,calculated,0.067987844
+5901bdb4-f341-4756-953d-3ee7198ea99d,2302764,Ricardo Izecson dos Santos Leite,AC Milan,88,2,96.74999999999999,47.375,off_target,head,none,0.3788623857882307,calculated,0.40111133
+fb200848-f6da-41ce-8c65-76ed9d0f8bf3,2302764,Andrea Pirlo,AC Milan,91,3,67.0,52.125,off_target,right_foot,none,,unsupported,0.006049864
+a1e93c6d-a6a2-4f6e-9293-e90d91d5a463,2302764,Andrea Pirlo,AC Milan,94,3,72.83333333333334,46.125,off_target,right_foot,none,,unsupported,0.02695397
+98fe7fab-3ba8-4724-84a5-35c23e41b772,2302764,Andriy Shevchenko,AC Milan,105,3,94.41666666666666,34.125,saved,left_foot,none,0.07304763092049141,calculated,0.041408125
+ea5f6bd0-8bde-4a18-ad8a-62f3614a190a,2302764,Dietmar Hamann,Liverpool,107,4,80.5,62.0,blocked,right_foot,none,,unsupported,0.031143213
+b3c39397-ef36-4b91-b13e-f599a2f8fd3f,2302764,Djibril Cissé,Liverpool,109,4,70.75,68.625,saved,right_foot,none,,unsupported,0.006917075
+6978b7c3-426d-42ae-9069-5f32d0a8c30f,2302764,Andriy Shevchenko,AC Milan,117,4,92.83333333333333,49.375,saved,head,none,0.140580611855396,calculated,0.14925134
+ef98b6a0-a47e-4e1f-9c1c-846940810986,2302764,Andriy Shevchenko,AC Milan,117,4,97.74999999999999,46.0,saved,right_foot,none,0.5871274472602872,calculated,0.6360495
+4f768611-5705-4476-a02e-bb478503139f,2302764,John Arne Semundseth Riise,Liverpool,121,4,73.58333333333333,59.12499999999999,blocked,left_foot,none,,unsupported,0.017208826
