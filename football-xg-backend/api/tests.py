@@ -458,6 +458,13 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         message = " ".join(logged.output)
         self.assertIn("category=missing_config", message)
         self.assertRegex(message, r"request_id=[0-9a-f]{12}")
+        self.assertRegex(
+            response.headers["X-AI-Request-ID"], r"^[0-9a-f]{12}$"
+        )
+        self.assertIn(
+            f'request_id={response.headers["X-AI-Request-ID"]}',
+            message,
+        )
         self.assertNotIn("mock-test-key", message)
 
     @patch.dict(

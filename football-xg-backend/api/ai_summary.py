@@ -19,6 +19,15 @@ from rest_framework import serializers
 logger = logging.getLogger(__name__)
 
 
+class AIProviderError(RuntimeError):
+    """Sanitized provider failure safe to expose through fallback handling."""
+
+    def __init__(self, request_id, category):
+        self.request_id = request_id
+        self.category = category
+        super().__init__("AI provider request failed.")
+
+
 class TeamStatsSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=100)
     shots = serializers.IntegerField(min_value=0)
@@ -321,17 +330,13 @@ def generate_summary(stats):
                 "GEMINI_MODEL" if provider == "gemini" else "OPENAI_MODEL"
             )
         )
-        raise RuntimeError(
-            "AI provider configuration is invalid."
-        ) from None
+        raise AIProviderError(request_id, "invalid_config") from None
 
     if not key:
         _log_provider_failure(
             "missing_config", request_id, provider, model
         )
-        raise RuntimeError(
-            "AI summary is not configured on the server."
-        )
+        raise AIProviderError(request_id, "missing_config")
 
     payload = {
         "model": model,
@@ -371,9 +376,7 @@ def generate_summary(stats):
         _log_provider_failure(
             category, request_id, provider, model, status=exc.code
         )
-        raise RuntimeError(
-            "AI service is unavailable or returned invalid data."
-        ) from None
+        raise AIProviderError(request_id, category) from None
     except URLError as exc:
         timed_out = isinstance(exc.reason, (TimeoutError, socket.timeout))
         _log_provider_failure(
@@ -382,24 +385,17 @@ def generate_summary(stats):
             provider,
             model,
         )
-        raise RuntimeError(
-            "AI service is unavailable or returned invalid data."
-        ) from None
+        category = "timeout" if timed_out else "transport"
+        raise AIProviderError(request_id, category) from None
     except (TimeoutError, socket.timeout):
         _log_provider_failure("timeout", request_id, provider, model)
-        raise RuntimeError(
-            "AI service is unavailable or returned invalid data."
-        ) from None
+        raise AIProviderError(request_id, "timeout") from None
     except (OSError, UnicodeError):
         _log_provider_failure("transport", request_id, provider, model)
-        raise RuntimeError(
-            "AI service is unavailable or returned invalid data."
-        ) from None
+        raise AIProviderError(request_id, "transport") from None
     except json.JSONDecodeError:
         _log_provider_failure("malformed_json", request_id, provider, model)
-        raise RuntimeError(
-            "AI service is unavailable or returned invalid data."
-        ) from None
+        raise AIProviderError(request_id, "malformed_json") from None
 
     try:
         content = data["choices"][0]["message"]["content"]
@@ -416,8 +412,8 @@ def generate_summary(stats):
         _log_provider_failure(
             "assessment_validation", request_id, provider, model
         )
-        raise RuntimeError(
-            "AI response did not pass accuracy checks."
+        raise AIProviderError(
+            request_id, "assessment_validation"
         ) from None
 
 
