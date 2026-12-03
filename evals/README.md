@@ -158,6 +158,10 @@ The current GitHub Actions workflow runs the evaluator in mock mode and the
 Deploy job depends on both Test and Eval. Use the separate live protocol above
 to evaluate the provider revision intended for release.
 
+[Issue #63's PR #71 review](golden/ISSUE_63_REVIEW.md) records the mocked
+prompt-injection assessment and its result. That assessment did not involve
+a live provider.
+
 Codex assisted with implementation, mock fixtures, tests and documentation. The
 earlier runner accepted the backend's deterministic fallback as live because
 both paths set `is_placeholder: false`. The live runner now checks provenance

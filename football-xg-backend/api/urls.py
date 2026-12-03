@@ -1,9 +1,10 @@
 from django.urls import path
 
-from .views import ai_match_summary, calculate_xg, health
+from .views import ai_match_summary, calculate_xg, health, matches
 
 urlpatterns = [
     path("health/", health, name="health"),
+    path("matches/", matches, name="matches"),
     path("ai/match-summary/", ai_match_summary, name="ai_match_summary"),
     path("xg/calculate/", calculate_xg, name="calculate_xg"),
 ]
