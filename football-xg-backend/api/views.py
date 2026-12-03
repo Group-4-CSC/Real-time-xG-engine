@@ -1,10 +1,17 @@
 
 from Analytics.xg_model import compute_xg
 from rest_framework import serializers
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import (
+    api_view,
+    permission_classes,
+    throttle_classes,
+)
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.throttling import AnonRateThrottle
+
+from .throttles import AIBurstThrottle, AIDailyThrottle
 
 from .ai_summary import (
     SummaryInputSerializer,
@@ -73,6 +80,7 @@ def calculate_xg(request):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([AnonRateThrottle, AIBurstThrottle, AIDailyThrottle])
 def ai_match_summary(request):
     serializer = SummaryInputSerializer(data=request.data)
 
