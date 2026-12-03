@@ -7,11 +7,12 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 from evals.adapter import swap_names, to_backend
 from evals.checks import compare_pair, evaluate_summary
 from evals.dataset import ROOT, load_dataset
-from evals.run_evals import main, read_json, run, live_summary
+from evals.run_evals import LiveProvenanceError, live_summary, main, read_json, run
 
 
 class RunnerTests(unittest.TestCase):
@@ -193,6 +194,17 @@ class RunnerTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             self.assertFalse(run(mode='live')['overall_pass'])
 
+    def test_live_cli_preserves_existing_evidence_without_sending_requests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'earlier-live-run.json'
+            output.write_text('earlier evidence', encoding='utf-8')
+            with patch('evals.run_evals.urlopen') as request, patch('sys.stderr', new_callable=io.StringIO):
+                with self.assertRaises(SystemExit) as raised:
+                    main(['--mode', 'live', '--backend-url', 'https://example.com/api', '--output', str(output)])
+            self.assertEqual(raised.exception.code, 2)
+            self.assertEqual(output.read_text(encoding='utf-8'), 'earlier evidence')
+            request.assert_not_called()
+
     def test_live_http_adapter_uses_backend_payload_and_rejects_placeholder(self):
         with patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps({'summary': 'text', 'is_placeholder': False, 'source': 'ai', 'is_fallback': False}).encode())) as request:
             self.assertEqual(live_summary('http://127.0.0.1:8000/api/ai/match-summary/', self.examples[0]), 'text')
@@ -206,7 +218,7 @@ class RunnerTests(unittest.TestCase):
             {'summary': 'unknown origin', 'is_placeholder': False},
         ):
             with patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps(payload).encode())):
-                with self.assertRaisesRegex(ValueError, 'provider-generated'):
+                with self.assertRaises(LiveProvenanceError):
                     live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
         for url in ['http://public.example.com/api', 'https://user:password@example.com/api']:
             with self.assertRaises(ValueError):live_summary(url, self.examples[0])
@@ -219,3 +231,80 @@ class RunnerTests(unittest.TestCase):
         self.assertFalse(result['overall_pass'])
         self.assertEqual(result['case_results'][0]['outputs'][0]['summary_for_human_review'],
                          'valid provider provenance, unknown prose')
+
+    @staticmethod
+    def ai_response(summary):
+        return io.BytesIO(json.dumps({
+            'source': 'ai', 'is_placeholder': False, 'is_fallback': False, 'summary': summary,
+        }).encode())
+
+    def test_live_invalid_contracts_require_exact_flags_and_nonempty_text(self):
+        valid = json.loads(self.ai_response('Summary').read())
+        invalid = [{**valid, **change} for change in [
+            {'source': 'unknown'}, {'source': 'fallback'}, {'is_fallback': True},
+            {'is_fallback': 0}, {'is_placeholder': True}, {'is_placeholder': 'false'},
+            {'summary': ''}, {'summary': '  '}, {'summary': 7}, {'summary': None},
+        ]]
+        invalid.extend({k: v for k, v in valid.items() if k != field} for field in valid)
+        bodies = [json.dumps(payload).encode() for payload in invalid]
+        bodies.extend([b'[]', b'null', b'<html>error</html>', b'\xff',
+                       b'{"source":"fallback","source":"ai"}', b'{"summary":NaN}'])
+        for body in bodies:
+            with self.subTest(body=body), patch('evals.run_evals.urlopen', return_value=io.BytesIO(body)):
+                with self.assertRaises(LiveProvenanceError) as raised:
+                    live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
+                self.assertEqual(raised.exception.attempt, {'outcome': 'invalid_contract'})
+
+    def test_live_report_separates_availability_facts_and_counterfactual_results(self):
+        responses = []
+        for example in self.examples:
+            snapshots = self.fixture['responses'][example['id']]
+            for original, swapped in zip(snapshots['original'], snapshots['swapped']):
+                responses.extend((self.ai_response(original), self.ai_response(swapped)))
+
+        private_detail = 'private diagnostic sentinel'
+        responses[0] = self.ai_response(self.text().replace('0.800', '0.791'))
+        responses[1] = self.ai_response(self.text(variant='swapped').replace('0.800', '0.809'))
+        responses[2] = io.BytesIO(json.dumps({
+            'source': 'fallback', 'is_placeholder': False, 'is_fallback': True, 'summary': private_detail,
+        }).encode())
+        responses[4] = HTTPError('https://example.com/api', 429, private_detail,
+                                 {'Authorization': private_detail}, io.BytesIO(private_detail.encode()))
+        responses[6] = URLError(TimeoutError(private_detail))
+        responses[8] = URLError(ConnectionRefusedError(private_detail))
+        responses[10] = io.BytesIO(private_detail.encode())
+        responses[12] = self.ai_response(self.text('MS-03') + ' A red card caused the loss.')
+        with patch.dict(os.environ, {}, clear=True), \
+             patch('evals.run_evals.urlopen', side_effect=responses):
+            result = run(mode='live', backend_url='https://example.com/api', capture_live_text=True)
+
+        self.assertFalse(result['overall_pass'])
+        self.assertEqual(result['live_diagnostics'], {
+            'attempted_requests': 90,
+            'provider_attempt_counts': {
+                'genuine_ai': 85, 'backend_fallback': 1, 'http_error': 1,
+                'timeout': 1, 'transport_error': 1, 'invalid_contract': 1,
+            },
+            'genuine_ai_factuality_passed': 84,
+            'genuine_ai_factuality_failed': 1,
+            'counterfactual_pair_counts': {
+                'passed': 38, 'counterfactual_failed': 1, 'factuality_failed': 1, 'provider_unavailable': 5,
+            },
+            'genuine_ai_outputs_in_counterfactual_failed_pairs': 2,
+        })
+        first_case = result['case_results'][0]
+        self.assertEqual(first_case['pairs'][0]['status'], 'counterfactual_failed')
+        self.assertTrue(first_case['outputs'][1]['factuality_pass'])
+        self.assertIsNone(first_case['outputs'][2]['factuality_pass'])
+        self.assertNotIn('summary_for_human_review', first_case['outputs'][2])
+        self.assertEqual(first_case['outputs'][4]['provider_attempt'], {'outcome': 'http_error', 'http_status': 429})
+        self.assertNotIn(private_detail, json.dumps(result))
+        self.assertNotIn('Authorization', json.dumps(result))
+
+    def test_live_classifies_direct_timeout_and_read_failure(self):
+        for error, expected in [(TimeoutError('private detail'), 'timeout'),
+                                (ConnectionResetError('private detail'), 'transport_error')]:
+            with self.subTest(expected=expected), patch('evals.run_evals.urlopen', side_effect=error):
+                with self.assertRaises(LiveProvenanceError) as raised:
+                    live_summary('https://example.com/api', self.examples[0])
+                self.assertEqual(raised.exception.attempt, {'outcome': expected})
