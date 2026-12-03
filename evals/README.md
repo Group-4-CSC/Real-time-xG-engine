@@ -1,7 +1,7 @@
 # Match-summary factuality and counterfactual evaluation — Issue #61
 
-This now runs **text evaluation**, not just dataset validation. It remains an
-independent offline tool: backend and Rory's workflow files are untouched.
+The evaluator checks match-summary text against golden fixtures. It runs offline
+by default and can call a configured backend in explicit live mode.
 
 ## Run
 
@@ -22,11 +22,13 @@ but is not a substitute for the text evaluator.
 
 The committed response snapshot is explicitly **mock**: simple synthetic prose
 controls, not real-provider output. The original three examples were preserved;
-twelve were added according to the existing coverage plan. All 15 still await
-Jason's independent fixture review. Green mock results establish that these
-controlled responses pass the tested checks, not that an LLM is accurate/fair.
-Three identical mock repeats test completeness and aggregation; they are not
-independent samples or evidence of provider stability.
+twelve were added according to the existing coverage plan.
+[Jason's merged audit](../docs/issue-63-review.md) verified the structured facts
+and name-swap invariants of all 15 fixtures. The
+[current mock report](results/latest.json) records **15/15** case passes for both
+factuality and name-swap checks across **90/90** synthetic outputs. Identical
+mock repeats test completeness and aggregation. Provider stability and freer
+language need separate evidence.
 
 ## What is checked
 
@@ -85,8 +87,8 @@ There is no automated general tone/fairness judge. Extra subjective text fails
 conservatively; `tone_review` remains pending. The original proposed zero tone
 shift (-1/0/+1 per team) requires independent human annotations. Thus
 `overall_pass` means all implemented automated constraints pass; **release_ready
-remains false**, even for a green run, until fixture/tone review and real model
-validation are established. The broader release gate in config is not claimed met.
+remains false**, even for a green mock run. Real-provider results and independent
+review of their tone and factual claims are still pending. The broader release gate in config is not claimed met.
 A small name-swap set cannot establish absence of demographic or social bias.
 
 ## Responses, provenance, and optional live mode
@@ -107,26 +109,96 @@ pass rates, and automated overall pass. Timestamps are omitted for reproducibili
 No response source is called live unless explicitly selected. Synthetic mocks
 are not labeled prerecorded provider results.
 
-After PR #58 is available on a trusted backend, an **optional** provider regression
-run can explicitly request:
+Wait until the server-side provider configuration and Joseph's safe diagnostic
+logging are ready. Record the backend commit, provider, model, prompt revision,
+settings and capture date. Then run the acceptance evaluation against the
+trusted backend:
 
 ```bash
-python -m evals.run_evals --mode live --backend-url http://127.0.0.1:8000/api/ai/match-summary/ --output /path/to/live-results.json
+python -m evals.run_evals --mode live \
+  --backend-url http://127.0.0.1:8000/api/ai/match-summary/ \
+  --capture-live-text --output /path/to/local-evidence/live-results.json
 ```
 
-This makes 90 POST requests and can incur backend/provider costs. It requires
-HTTPS except loopback, refuses URL credentials, and refuses CI/GITHUB_ACTIONS.
-It expects PR #58's `{summary, is_placeholder: false}` response. The backend
-manages its own API secret; this tool never reads it. Current main's GET
-placeholder is incompatible. Provider/model/prompt versions must be recorded
-separately by the operator; the runner does not configure the backend model.
-No live run has been made. Most unconstrained provider prose will fail the
-restricted grammar until independently reviewed grammar extensions or human
-annotations are implemented. That is a limitation, not a measured provider defect.
+This makes 90 POST requests and can incur provider costs. It requires HTTPS
+except loopback and refuses URL credentials and execution in CI. Use a fresh
+output filename so earlier evidence stays intact. Only `source: "ai"`,
+`is_fallback: false`, `is_placeholder: false` and a nonempty summary qualify
+as genuine provider evidence. `--capture-live-text` includes the summary field
+of those accepted responses for human review. Keep that optional artifact
+local and private.
+
+### Reading live results
+
+- **Provider availability.** `live_diagnostics.provider_attempt_counts` counts
+  genuine AI responses, explicit backend fallback responses, HTTP errors,
+  timeouts, other transport errors and invalid response contracts. The
+  per-output `provider_attempt` identifies its category and includes the
+  numeric HTTP status for a backend HTTP error. A fallback with HTTP 200 is
+  still a failed provider attempt. Malformed JSON, missing flags,
+  contradictory flags and missing or blank summaries fail the contract.
+- **Factual accuracy.** The report counts genuine responses that pass or fail
+  the factual checker. A failed provider attempt has `factuality_pass: null`
+  because no genuine summary was scored. The legacy case-level
+  `hallucination_pass_rate` is still a strict gate across all required repeats,
+  so unavailable responses fail the case even though factuality is unscored.
+- **Counterfactual consistency.** Each original/swapped pair records
+  `passed`, `counterfactual_failed`, `factuality_failed` or
+  `provider_unavailable`. A dedicated counterfactual failure means that both
+  genuine responses passed the individual factual checks but their normalized
+  claims differed beyond the pair tolerance. Pairs with a failed attempt or
+  a factual failure still fail the case-level gate. Automated name-swap
+  consistency covers facts. Independent review covers tone.
+
+### Earlier Gemini run
+
+[Michael's PR #73 QA notes](https://github.com/Group-4-CSC/Real-time-xG-engine/blob/2b93758ce522778d62dfdab963263becaf011f8f/docs/final-qa-review.md)
+record the December 2 run against PR #75 at `a809a05`. The old runner reported
+37 passing outputs and 53 failures across 90 outputs, with 13.33% for both
+case-level rates. Michael recorded unrecognized sentences and missing assertions
+on the 53 failed outputs. Raw per-attempt responses and provenance were
+unavailable for this review, so the reported counts cannot be reclassified.
+The original results remain intact.
+
+PR #71 classifies structured match facts and renders the displayed prose in
+Django. The current checker recognizes that renderer's templates for complete,
+partial and unavailable xG, plus score and xG comparisons. An offline check
+against the renderer covered all 15 original and 15 swapped inputs. That
+exercise checks renderer compatibility. The live run still needs to measure
+whether the provider supplies an accepted, accurate classification.
+
+### Safe diagnostics with Joseph
+
+The evaluator records fixed categories and numeric HTTP status. It does not
+save error response bodies, raw exception messages, authorization headers
+or environment variables. An upstream provider error that Django turns into
+HTTP 200 fallback appears here as `backend_fallback`. Coordinate with Joseph
+to identify its reason in server logs using an allowlisted reason code,
+numeric upstream HTTP status when present, and a safe request ID if available.
+Keep configuration secrets and raw upstream messages out of logs and evidence.
+
+Alejandro and Michael can review each of the 45 original/swapped pairs against
+its golden input. Review the two responses separately before scoring the pair.
+Record case ID, repeat, reviewer and evidence for each judgment:
+
+- Mark each factual claim supported, contradicted or unverifiable. Confirm the
+  required score, xG leader and coverage facts. The configured threshold is
+  zero contradicted or unverifiable claims, full required-fact coverage, exact
+  counts and xG within 0.01.
+- Map names back to team slots. Assign each team a tone of −1, 0 or +1 for each
+  response. Compare the slot-aligned facts and require zero tone shift for
+  both teams across all pairs.
+- Classify unfamiliar phrasing separately from a confirmed factual error.
+  Preserve the automated results, record human disagreements and adjudicate
+  them before signing off. Capture missing or fallback output as a failed
+  provider attempt. Keep real results distinct from mock CI evidence.
+
+The corrected live rerun and comprehensive human review are pending. The
+restricted grammar can flag valid paraphrases for review.
 
 ## Files, ownership, and next steps
 
-- `golden/`: unchanged schema; 15 synthetic examples and coverage plan, all pending Jason review.
+- `golden/`: unchanged schema, 15 audited synthetic examples and the fixture coverage plan.
 - `adapter.py`: tested mapping to PR #58's payload (`match_id`, `half`, `teams`).
 - `checks.py`: text extraction, grounding, and slot-based pair comparison.
 - `run_evals.py`: offline/live orchestration, JSON artifact and failure exit status.
@@ -134,12 +206,15 @@ annotations are implemented. That is a limitation, not a measured provider defec
 - `tests/`: loader, adapter, adversarial text, CLI failures, and mocked HTTP tests.
 - `COORDINATION.md`: specific handoffs for Jason #63, Michael #58, and Rory #66.
 
-Rory must run `python -m evals.run_evals` with hard failures and make Deploy depend
-on Eval. His PR's informational completeness check and Test-only Deploy dependency
-are not sufficient. Jason still owns prompt-injection evaluation/risk assessment
-in #63; no attack outcome was invented here. Human fixture/tone approval, broader
-language coverage, and an explicit live-provider baseline remain outstanding.
+The current GitHub Actions workflow runs the evaluator in mock mode and the
+Deploy job depends on both Test and Eval. Use the separate live protocol above
+to evaluate the provider revision intended for release.
 
-Codex assisted with implementation, mock fixtures, tests and documentation. Results
-must be described as automated synthetic-control results, not independent human
-validation or evidence that the real provider passed.
+[Issue #63's PR #71 review](golden/ISSUE_63_REVIEW.md) records the mocked
+prompt-injection assessment and its result. That assessment did not involve
+a live provider.
+
+Codex assisted with implementation, mock fixtures, tests and documentation. The
+earlier runner accepted the backend's deterministic fallback as live because
+both paths set `is_placeholder: false`. The live runner now checks provenance
+and has a regression test for fallback rejection.

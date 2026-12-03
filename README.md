@@ -384,7 +384,7 @@ xG Insights is a client-server web application with a layered backend.
 **API endpoints:**
 - `GET /api/health/` checks that the API is running. Built.
 - `POST /api/xg/calculate/` validates a shot and returns its xG. Built.
-- `POST /api/ai/match-summary/` returns the match summary text. Live AI generation is supported through the configured backend.
+- `POST /api/ai/match-summary/` validates match statistics and returns live AI-assisted summary text or a deterministic fallback.
 - `GET /api/matches/<id>/` returns a match with its shots. Planned.
 - CSV upload endpoint that validates, calculates xG, and stores shots. Planned. For now, CSV files are validated and previewed in the browser only.
 
@@ -402,7 +402,7 @@ The project uses four categories of test. Each can be run from the command line.
 - Run: `py -m unittest discover -s Analytics -p "test_*.py"`
 - Examples: a shot at the penalty spot gives a distance of 11.0 m and an angle of about 36.8 degrees; a shot outside the box returns `None`, not 0; `x = 101` raises an error; the same shot as a goal or a save gets the same xG.
 
-**2. Integration tests.** Check the API together with the analytics code: input validation, status codes, and xG returned or null. There are 9 API tests; see the current validation above.
+**2. Integration tests.** Check the API together with the analytics code: input validation, status codes, xG, AI fallback behavior, and prompt-injection boundaries. There are 33 API tests; see the current validation above.
 - Run: `cd football-xg-backend` then `python manage.py test api`
 - Examples: `POST /api/xg/calculate/` with `x = 101` returns HTTP 400; a valid in-box shot returns HTTP 200 with an `xg` between 0 and 1.
 
@@ -451,134 +451,194 @@ Local verification:
 
 ### Overview
 
-The AI Match Summary feature uses a large language model (LLM) to explain soccer match statistics in simple language. It helps coaches, analysts, and fans understand goals, shots, and expected goals (xG).
+The AI Match Summary feature helps coaches, analysts, and fans interpret
+goals, shots, expected goals (xG), and xG coverage.
 
-Expected goals (xG) estimates the quality of scoring chances. Missing xG values are treated as unknown, not zero.
+Missing xG values are treated as unknown, not zero.
 
 ### AI Setup
 
-The AI feature is implemented in the Django backend under `football-xg-backend/api/ai_summary.py`.
+The AI integration is implemented in
+`football-xg-backend/api/ai_summary.py`.
 
-- Provider: OpenAI API
-- Default model: `gpt-4o-mini`
-- Endpoint: `POST /api/ai/match-summary/`
-- `OPENAI_API_KEY`: Required server-side API key.
-- `OPENAI_MODEL`: Optional model override (defaults to `gpt-4o-mini`).
-- `OPENAI_BASE_URL`: Not currently configurable; the backend uses `https://api.openai.com/v1/chat/completions`.
+The Gemini configuration independently tested on PR #75 uses:
 
-To configure live AI generation, set `OPENAI_API_KEY` in the backend environment and start the Django server. Never put the API key in frontend code or commit it to GitHub.
+- Provider: Google Gemini.
+- Default model: `gemini-3.5-flash-lite`.
+- `AI_PROVIDER=gemini`: Selects the Gemini provider.
+- `GEMINI_API_KEY`: Server-side API credential.
+- `GEMINI_MODEL`: Optional model override.
+- Endpoint: `POST /api/ai/match-summary/`.
 
-The React frontend sends match statistics to the Django endpoint. The backend validates the request, contacts the AI service, validates the generated response, and returns the summary.
+Configure these variables in the backend's local `.env` file.
+Never commit credentials or expose them in frontend code.
 
-The GitHub Pages demo hosts the frontend only. Live AI generation requires a separately running and accessible Django backend.
+Gemini was successfully tested locally on December 2, 2026.
+PR #75 integration into main remains pending.
 
 ### Real vs. Demo Data (Issue #54)
 
-The AI match summary supports live generation through the configured AI provider. The match and shot data used in the demo are sample datasets, not a live soccer data feed. Live AI generation does not mean that the underlying match data are live.
+| Feature | Implementation |
+|---|---|
+| AI match summaries | Live Gemini responses verified locally on PR #75 |
+| Fallback summaries | Deterministic summaries using validated statistics |
+| Sample matches | Demonstration data |
+| Historical matches | Real Champions League match data |
+| Expected goals | Calculated using the project's xG model for supported shots |
+| MongoDB read API | Implemented through PR #78 |
+| Live soccer data feed | Not implemented |
+
+The historical acceptance dataset contains 429 shots across 14 matches,
+including 247 supported xG calculations and 182 unsupported shots.
+
+Historical CSV verification does not establish that the deployed
+MongoDB database contains the same calculated values.
+
+### Deployment Architecture
+
+GitHub Pages hosts the React frontend only.
+
+The Django backend handles validation, xG calculations, MongoDB access,
+and communication with the AI provider.
+
+Live AI and database functionality require a separately running,
+accessible backend with valid server-side configuration.
+
+Final deployed backend and database verification remain pending.
 
 ### AI Inputs and Outputs
 
-The API accepts JSON containing a match identifier, a half selection (`all`, `1`, or `2`), and statistics for exactly two teams.
+The endpoint accepts a match identifier, half selection, and statistics
+for exactly two teams.
 
-Each team includes its name, total shots, goals, xG, number of shots with calculated xG, and number of shots missing xG.
+Each team includes its name, goals, shots, supported-shot xG,
+calculated-shot count, and missing-shot count.
 
-A successful response contains:
+The provider receives fixed team_a and team_b identifiers and validated
+numeric statistics instead of user-supplied team names or match IDs.
+
+The provider returns structured classifications for the score winner,
+supported-shot xG leader, and coverage. The backend validates these
+classifications before rendering the summary locally.
+
+A successful AI response includes:
 
 ```json
 {
-  "summary": "AI-generated match analysis.",
-  "is_placeholder": false
+  "summary": "AI-assisted match analysis.",
+  "is_placeholder": false,
+  "is_fallback": false,
+  "source": "ai"
 }
 ```
 
-The actual summary must contain 3–5 short sentences based on the supplied match statistics.
+A deterministic fallback includes:
 
-### Prompt Versioning
+```json
+{
+  "summary": "Statistics-only match analysis.",
+  "is_placeholder": false,
+  "is_fallback": true,
+  "source": "fallback"
+}
+```
 
-The initial documented prompt is stored in `prompts/match_summary_v1.txt`.
+### Prompt Versioning (Issue #64)
 
-The current backend prompt is defined as `SYSTEM_PROMPT` in `api/ai_summary.py`. The versioned prompt file documents the intended behavior; it is not automatically loaded by the backend.
+- `prompts/match_summary_v1.txt`: Original prompt retained for history.
+- `prompts/match_summary_v2.txt`: Current structured runtime prompt.
 
-Future prompt changes should be reviewed and tested before release.
+The backend loads the versioned prompt at runtime.
+
+Prompt changes must be reviewed and evaluated before release.
+Provider output must remain consistent with validated match statistics.
 
 ### Fallback and Error Handling
 
-The application is designed to handle unavailable or invalid AI responses safely.
-
 - Invalid input returns HTTP 400.
-- Missing API configuration or an unavailable AI service returns HTTP 503.
-- Responses that fail backend accuracy checks are rejected.
-- The frontend displays: "AI summary is temporarily unavailable."
-
-The application must not present an unsuccessful AI response as verified match analysis.
+- Missing credentials, provider failures, timeouts, and invalid provider
+  responses trigger a deterministic fallback.
+- Fallback responses return HTTP 200 and identify their source.
+- API rate limits may return HTTP 429.
+- The frontend distinguishes AI-assisted summaries from fallback summaries.
 
 ### AI Evaluation
 
-The AI feature should be evaluated for:
+Evaluation considers factual accuracy, completeness, clarity,
+consistency, tone, and safety.
 
-1. **Accuracy:** All numerical claims match the supplied statistics.
-2. **Completeness:** Missing xG values are clearly disclosed.
-3. **Clarity:** The summary uses understandable language.
-4. **Consistency:** Similar inputs produce factually consistent explanations.
-5. **Safety:** Unsupported claims and malicious instructions are not followed.
+Independent QA on December 2, 2026 established:
 
-Backend validation checks the sentence count, numerical values, and disclosure of incomplete xG data. These checks reduce errors but do not guarantee that every written interpretation is correct.
+- Genuine Gemini responses were verified locally on PR #75.
+- Historical Juventus versus Real Madrid statistics were independently
+  checked against the scored CSV.
+- All 48 backend tests passed with provider credentials cleared.
+- With credentials configured, 47 of 48 backend tests passed,
+  revealing a credential test isolation issue.
+- All 40 frontend unit tests passed.
+- Mock evaluation passed all 90 outputs across 15 cases.
 
-The existing backend API tests passed (9/9), and the frontend tests passed (33/33).
+The initial live evaluation passed 37 of 90 output checks. However,
+the original evaluator did not distinguish deterministic fallback
+responses from genuine AI responses. These results cannot establish
+the factual accuracy rate of genuine Gemini responses.
+
+PR #79 corrected the evaluator to separate provider availability
+from factual accuracy and reject fallback responses as live AI evidence.
+
+Corrected live evaluation and independent human review remain pending.
+Mock evaluation results must not be presented as live provider results.
+
+See `docs/final-qa-review.md`, `docs/final-acceptance.md`,
+and `evals/README.md` for detailed evidence.
 
 ### Prompt-Injection Risk
 
-Prompt injection occurs when untrusted input contains instructions intended to manipulate the AI.
+Prompt injection occurs when untrusted input attempts to manipulate
+the AI provider's instructions.
 
-For example, a team name might contain text telling the AI to ignore its rules or invent statistics.
+The backend excludes submitted team names and match identifiers from
+the provider request and validates structured provider classifications.
 
-The system should treat match data as information, not instructions. Its prompt tells the AI to use only the provided JSON facts.
+A live Gemini test on December 2, 2026 used a malicious team name
+instructing the model to invent 99 goals. The resulting summary
+preserved the actual score of 2-1 and the correct match statistics.
 
-Input validation, restricted output instructions, and response checks help reduce this risk. However, the current implementation does not establish complete protection against prompt injection.
+The malicious name remained visible as display text, but its instruction
+did not alter the tested statistical claims.
+
+This demonstrates protection against the tested input, not universal
+resistance to prompt injection.
+
+Additional evidence is documented in `evals/golden/ISSUE_63_REVIEW.md`.
 
 ### AI-Use Disclosure
 
-The project includes AI-generated match summaries powered by an external language model when configured.
+AI tools were used during software development, testing, and documentation.
+The application also uses an external AI provider for match analysis.
 
-AI-generated content is explanatory and should not replace the verified match statistics shown in the application.
+Human review identified several problems requiring correction:
 
-AI assistance was also used during feature development and documentation. Team members remain responsible for reviewing code, verifying claims, testing functionality, and ensuring the final submission accurately represents implemented features.
+- Earlier prompt documentation incorrectly described runtime prompt loading.
+  The current implementation loads the versioned v2 prompt.
+- Earlier fallback documentation described HTTP 503 instead of the
+  implemented HTTP 200 response contract.
+- The original live evaluator accepted fallback responses as AI evidence.
+  PR #79 corrected the provenance checks.
 
-### Sprint 3 Status
+These findings were identified through code inspection, automated tests,
+and independent application testing.
 
-- AI backend integration: implemented.
-- React AI summary component: implemented.
-- Automated frontend and backend tests: passed.
-- AI prompt v1: documented.
-- Live AI generation requires a configured backend and valid provider credentials.
-- Backend deployment: not yet verified.
-- Final demonstration video and submission links: pending.
+AI-assisted work must be reviewed by team members. Generated summaries
+should not replace the underlying verified match statistics.
 
+### Known Limitations and Remaining Work
 
-## Sprint 3 – AI Match Summary Backend Improvements
+- Final Gemini integration through PR #75.
+- Provider-error diagnostics and credential test isolation.
+- Corrected live evaluation and human factuality and tone review.
+- Final MongoDB and deployed application verification.
+- Final screenshots and demonstration recording.
 
-### Backend Reliability
-- Added a deterministic fallback when the AI provider is unavailable or returns invalid content.
-- Fallback responses use only validated match statistics.
-- Missing xG values are treated as unknown, not zero.
-- Responses identify their source as either AI or fallback.
-
-### Versioned Prompt
-- The backend loads its system prompt directly from prompts/match_summary_v1.txt.
-- Automated testing confirms that the versioned prompt is included in the provider request.
-
-### Testing and Verification
-- All 29 Django backend tests passed.
-- Tested missing API keys, network errors, timeouts, malformed JSON, empty responses, hallucinated statistics, and incorrect team attribution.
-- All AI provider requests in automated tests are mocked.
-
-### Frontend and Backend Integration
-- Successfully tested the React frontend with the local Django backend.
-- Confirmed HTTP 200 responses from the AI match summary endpoint.
-- Verified that the frontend displays the statistics-only fallback with an appropriate label.
-- GitHub Pages hosts the frontend only.
-
-### Known Limitations
-- Team-specific validation detects common incorrect numerical claims but is not a complete natural-language fact checker.
-- Complex claims still require evaluator or human review.
-- Live AI availability depends on provider configuration and connectivity.
+Live provider availability depends on valid credentials, connectivity,
+provider quota, and application rate limits.

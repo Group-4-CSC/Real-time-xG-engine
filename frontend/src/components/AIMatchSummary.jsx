@@ -62,10 +62,9 @@ export default function AIMatchSummary({ matchId, half, teams }) {
           {result.message && <p className="viz-note" role="alert">{result.message}</p>}
         </>
       )}
-      <p className="viz-note">
-        {mode === 'ai' ? 'AI-generated analysis of the selected match statistics. Check the figures above for accuracy.'
-          : 'The fallback uses supplied match statistics and does not make AI-generated claims.'}
-      </p>
+      {mode === 'ai' && <p className="viz-note">
+        AI-generated analysis of the selected match statistics. Check the figures above for accuracy.
+      </p>}
       {valid && <button className="secondary" type="button" disabled={loading}
         onClick={() => setRetryCount(count => count + 1)}>
         {loading ? 'Generating...' : 'Retry summary'}
