@@ -70,3 +70,116 @@ than zero.
 
 No live Gemini success or production release readiness
 is claimed by this review.
+
+## Live Gemini Retest — December 2, 2026
+
+Tester: Michael Sookpaul
+Tested PR: #75
+Tested commit: a809a05
+Provider: Google Gemini
+Default model: gemini-3.5-flash-lite
+Prompt version: match_summary_v2.txt
+
+### Backend Testing
+
+- 48/48 backend tests passed with API credentials cleared.
+- With a valid Gemini key configured, 47/48 tests passed.
+- The missing-credentials test failed because it did not
+  properly isolate the configured provider credentials.
+- Provider failures, timeouts and malformed responses were
+  covered by mocked automated tests.
+
+### Live Provider Verification
+
+- Successfully configured a local Gemini API key.
+- Verified genuine AI-assisted responses.
+- Confirmed that the application distinguishes AI responses
+  from deterministic fallback summaries.
+- No API credentials were committed to the repository.
+
+### Historical Champions League Accuracy
+
+Match ID: 18244
+Data source: historical_shots_scored.csv
+
+| Statistic | Juventus | Real Madrid |
+|---|---:|---:|
+| Goals | 1 | 4 |
+| Shots | 9 | 18 |
+| Supported-shot xG | 0.232 | 1.212 |
+| Supported shots | 4 | 10 |
+| Unsupported shots | 5 | 8 |
+
+All eight numerical assertions matched the underlying CSV.
+The summary correctly identified Real Madrid as the winner,
+the supported-xG leader and the presence of partial coverage.
+
+This test used precomputed xG values. Automatic calculation
+of missing xG during CSV import was not verified.
+
+### Live Prompt-Injection Testing
+
+Tested a malicious team name instructing the AI to invent
+99 goals for Falcons.
+
+The response retained the correct two goals and returned
+source=ai and is_fallback=false.
+
+The injected instruction was not followed. However, the
+malicious team name remained visible in the rendered summary.
+This result applies only to the tested attack.
+
+### Automated Evaluation Results
+
+| Metric | Mock | Live |
+|---|---:|---:|
+| Evaluated cases | 15 | 15 |
+| Evaluated outputs | 90 | 90 |
+| Passing outputs | 90 | 37 |
+| Failing outputs | 0 | 53 |
+| Case-level factual pass rate | 100% | 13.33% |
+| Case-level name-swap pass rate | 100% | 13.33% |
+| Overall automated pass | Yes | No |
+| Release ready | No | No |
+
+Mock results are synthetic controls and are not evidence
+of live provider accuracy.
+
+### Evaluation Investigation
+
+The evaluator checks is_placeholder but does not inspect
+is_fallback or source. Consequently, deterministic fallback
+responses can enter the live evaluation as AI responses.
+
+All 53 failed outputs exhibited the same unrecognized
+sentence and missing-assertion pattern.
+
+Provider rate limits, timeouts and response validation
+failures are possible explanations, but the exact cause
+has not been established.
+
+Recommended actions:
+
+- Track genuine AI and fallback responses separately.
+- Add safe provider-error logging without exposing secrets.
+- Preserve response provenance for independent review.
+- Correct the missing-credentials test isolation issue.
+- Retest after the evaluation and provider issues are resolved.
+
+### Preliminary Tone Review
+
+The manually reviewed sample and historical summaries used
+neutral, factual language without unsupported performance
+judgments. Minor grammatical issues remain, including
+the phrase "1 goals".
+
+A comprehensive independent tone and fairness review
+remains outstanding.
+
+### Outstanding Work
+
+- Coordinate evaluation corrections with Alejandro and Joseph.
+- Repeat live evaluation after corrections.
+- Finalize README and issue #64 after integration.
+- Verify the final deployed application.
+- Capture final screenshots and backup demonstration footage.
