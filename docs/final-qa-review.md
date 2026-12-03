@@ -183,3 +183,34 @@ remains outstanding.
 - Finalize README and issue #64 after integration.
 - Verify the final deployed application.
 - Capture final screenshots and backup demonstration footage.
+
+## Independent Integrated Regression Testing — December 2, 2026
+
+Tested documentation branch commit `ceda826` after integrating
+main, including PRs #71, #78, #79, and #82.
+
+| Test suite | Result |
+|---|---|
+| Analytics | 54/54 passed |
+| Django backend | 64/64 passed |
+| Frontend unit tests | 41/41 passed |
+| Playwright browser tests | 5/5 passed |
+| Mock AI evaluation | 90/90 outputs passed |
+| Frontend lint | 5 warnings, 0 errors |
+| Production build | Successful |
+
+All 164 automated application tests passed.
+
+The initial analytics dependency error was resolved by installing
+Analytics/requirements-ml.txt.
+
+Backend tests were executed with provider credentials cleared.
+The corrected mock evaluation achieved 100% factuality and
+name-swap consistency across 15 cases and 90 synthetic outputs.
+
+Existing React reference and memoization warnings remain.
+No application code was modified during this regression review.
+
+Final live Gemini evaluation, human review, MongoDB verification,
+and deployed application acceptance remain pending.
+These results do not establish final release readiness.
