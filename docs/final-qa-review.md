@@ -214,3 +214,86 @@ No application code was modified during this regression review.
 Final live Gemini evaluation, human review, MongoDB verification,
 and deployed application acceptance remain pending.
 These results do not establish final release readiness.
+
+## December 4, 2026 — Final Live Gemini Evaluation
+
+Tester: Michael Sookpaul
+Tested commit: 8198ad9
+Provider: Google Gemini
+Model: gemini-3.5-flash-lite
+Evaluation mode: Live
+Dataset version: 1.0
+Configuration version: 1.1
+
+### Live Evaluation Results
+
+| Metric | Result |
+|---|---|
+| Evaluation cases | 15 |
+| Total requests | 90 |
+| Genuine AI responses | 75/90 (83.3%) |
+| Backend fallbacks | 15/90 (16.7%) |
+| Genuine responses passing automated factual checks | 75/75 |
+| Completed name-swap comparisons passed | 32/32 |
+| Unavailable name-swap comparisons | 13 |
+| Complete case pass rate | 40% |
+| Overall evaluation passed | No |
+| Release ready | No |
+
+Backend logs identified 14 provider HTTP 503 errors
+and one assessment validation failure. All 15 failures
+returned deterministic fallback summaries.
+
+No factual errors were detected by the restricted
+automated checker in the 75 genuine AI responses.
+Independent human factuality and tone reviews remain
+pending. These results do not establish universal
+AI accuracy or absence of bias.
+
+### Backend Regression Testing
+
+- 79/79 backend tests passed.
+- Gemini credential isolation verified.
+- Missing credentials and provider failure handling tested.
+- Timeout and malformed response handling tested.
+- Sanitized provider error diagnostics verified.
+- Genuine AI and fallback responses distinguished.
+
+### Deployed Frontend Testing
+
+- Public website accessibility: PASS.
+- Demo workspace: PASS.
+- Sample dashboard statistics: PASS.
+- Match summary and fallback labeling: PASS.
+- Shot map visualization: PASS.
+- Team filtering and reset: PASS.
+- Valid and invalid CSV handling: PASS.
+- Historical data integration: PARTIAL PASS.
+
+Historical Juventus vs. Real Madrid match statistics
+were verified:
+
+- Juventus: 1 goal, 9 shots, 0.232 supported-shot xG.
+- Real Madrid: 4 goals, 18 shots, 1.212 supported-shot xG.
+- Partial xG coverage correctly disclosed.
+
+### Outstanding Issues
+
+- Intermittent Gemini provider failures.
+- Historical dashboard aggregation issue addressed by PR #81.
+- Deployed live AI connectivity remains unverified.
+- Independent MongoDB deployment verification pending.
+- Minor singular/plural grammar issues.
+- Independent human evaluation sign-off pending.
+- Final integrated regression testing and demonstration
+  recordings pending.
+
+### Team Coordination
+
+Live evaluation findings were communicated to the team
+through Discord. Final evaluation coordination with
+Alejandro remains pending.
+
+The live evaluation report is retained separately as
+QA evidence. Mock evaluation results must not be
+represented as live provider results.
