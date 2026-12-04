@@ -190,6 +190,11 @@ def _validate_provider_assessment(content, stats):
     return assessment
 
 
+def _count_phrase(value, singular, plural=None):
+    noun = singular if value == 1 else (plural or f"{singular}s")
+    return f"{value} {noun}"
+
+
 def _render_summary(stats, assessment):
     sentences = []
     names = {
@@ -201,16 +206,19 @@ def _render_summary(stats, assessment):
         name = names[slot]
         if team["xg"] is None:
             sentences.append(
-                f"{name} scored {team['goals']} goals from "
-                f"{team['shots']} shots; its xG is unknown with "
-                f"{team['xg_calculated_shots']} supported shots."
+                f"{name} scored "
+                f"{_count_phrase(team['goals'], 'goal')} from "
+                f"{_count_phrase(team['shots'], 'shot')}; its xG is unknown with "
+                f"{_count_phrase(team['xg_calculated_shots'], 'supported shot')}."
             )
         else:
             sentences.append(
-                f"{name} scored {team['goals']} goals from "
-                f"{team['shots']} shots and recorded {team['xg']:.3f} "
+                f"{name} scored "
+                f"{_count_phrase(team['goals'], 'goal')} from "
+                f"{_count_phrase(team['shots'], 'shot')} and recorded "
+                f"{team['xg']:.3f} "
                 f"supported-shot xG from {team['xg_calculated_shots']} "
-                f"of {team['shots']} shots."
+                f"of {_count_phrase(team['shots'], 'shot')}."
             )
 
     if assessment["score_winner"] == "draw":
@@ -438,7 +446,8 @@ def generate_fallback_summary(stats):
             xg_text += " (incomplete xG data)"
 
         lines.append(
-            f"{name}: {goals} goals, {shots} shots, {xg_text}."
+            f"{name}: {_count_phrase(goals, 'goal')}, "
+            f"{_count_phrase(shots, 'shot')}, {xg_text}."
         )
 
     return (

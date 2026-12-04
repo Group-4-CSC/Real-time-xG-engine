@@ -102,6 +102,30 @@ class RunnerTests(unittest.TestCase):
         self.assertFalse(self.check(self.text().replace('0.800', '0.82'))['pass'])
         self.assertFalse(self.check(self.text().replace('2 goals', '2.0 goals'))['pass'])
 
+    def test_singular_goal_and_shot_wording_is_accepted(self):
+        example = copy.deepcopy(self.examples[0])
+        example['input']['team_a']['goals'] = 1
+        example['input']['team_a']['shots'] = 1
+        example['input']['team_a']['supported_shots'] = 1
+        example['expected']['score_winner'] = 'draw'
+        singular = (
+            self.text()
+            .replace(
+                'Falcons scored 2 goals from 10 shots',
+                'Falcons scored 1 goal from 1 shot',
+            )
+            .replace('from 10 of 10 shots', 'from 1 of 1 shot')
+            .replace('Harbor scored 1 goals', 'Harbor scored 1 goal')
+            .replace(
+                'The score winner was Falcons.',
+                'The score was drawn.',
+            )
+        )
+
+        result = evaluate_summary(singular, example, self.config)
+
+        self.assertTrue(result['pass'], result['reasons'])
+
     def test_adapter_contract_all_cases_and_halves_without_mutating_inputs(self):
         for example in self.examples:
             before = copy.deepcopy(example)

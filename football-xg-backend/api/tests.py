@@ -271,7 +271,7 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         }
 
         self.valid_summary = (
-            "Home scored 1 goals from 5 shots and recorded 0.800 "
+            "Home scored 1 goal from 5 shots and recorded 0.800 "
             "supported-shot xG from 5 of 5 shots. "
             "Away scored 0 goals from 3 shots and recorded 0.400 "
             "supported-shot xG from 3 of 3 shots. "
@@ -298,7 +298,7 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         self.assertEqual(data["source"], "fallback")
 
         self.assertIn(
-            "Home: 1 goals, 5 shots",
+            "Home: 1 goal, 5 shots",
             data["summary"],
         )
 
@@ -396,9 +396,50 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         )
 
         self.assertNotIn(
-            "Home: 1 goals, 5 shots, xG is 0.00",
+            "Home: 1 goal, 5 shots, xG is 0.00",
             response.json()["summary"],
         )
+
+    def test_summary_uses_singular_goal_and_shot_for_one(self):
+        from api.ai_summary import (
+            _render_summary,
+            generate_fallback_summary,
+        )
+
+        stats = {
+            "teams": [
+                {
+                    "name": "Home",
+                    "shots": 1,
+                    "goals": 1,
+                    "xg": 0.5,
+                    "xg_calculated_shots": 1,
+                    "xg_missing_shots": 0,
+                },
+                {
+                    "name": "Away",
+                    "shots": 1,
+                    "goals": 0,
+                    "xg": 0.0,
+                    "xg_calculated_shots": 1,
+                    "xg_missing_shots": 0,
+                },
+            ]
+        }
+        assessment = {
+            "score_winner": "team_a",
+            "xg_leader": "team_a",
+            "coverage": "complete",
+        }
+
+        rendered = _render_summary(stats, assessment)
+        fallback = generate_fallback_summary(stats)
+
+        self.assertIn("Home scored 1 goal from 1 shot", rendered)
+        self.assertIn("of 1 shot.", rendered)
+        self.assertIn("Home: 1 goal, 1 shot", fallback)
+        self.assertNotIn("1 goals", rendered + fallback)
+        self.assertNotIn("1 shots", rendered + fallback)
 
     @patch(
         "api.views.generate_summary",
