@@ -84,20 +84,20 @@ npm run lint
 npm run build -- --base=/Real-time-xG-engine/
 ```
 
-Local validation: **51 analytics tests, 9 API tests, and 4 frontend helper tests
+Earlier Sprint 2 validation: **51 analytics tests, 9 API tests, and 4 frontend helper tests
 passed**, with no skipped tests. Lint/build passed. The data smoke check processed
 429 shots: 247 numeric predictions, 182 outside-model shots, zero errors.
 The new analytics acceptance scenarios in `Analytics/test_acceptance.py` cover
 physical distance/angle, invalid coordinates, numeric xG, label/provider-xG
 independence, and unsupported shots returning missing values rather than zero.
-The frontend tests exercise existing visualization helpers, not full browser
-acceptance. See the [story evidence and submission checklist](docs/capstone-ci-cd.md)
+The earlier frontend tests exercised visualization helpers.
+Sprint 3 also includes automated Playwright browser acceptance tests. See the [story evidence and submission checklist](docs/capstone-ci-cd.md)
 for verified PR approvals, remaining gaps, and the browser smoke-check scope.
 
 ## CI/CD and deployment
 
 One workflow, [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml), runs on
-**every push** and **every pull request targeting main**. Its four jobs are:
+**every push** and **every pull request targeting main**. Its five jobs are:
 
 1. **Setup** — select Python 3.12/Node 24 and verify manifests.
 2. **Dependencies** — install/check Python dependencies and run frozen `npm ci`.
@@ -105,7 +105,8 @@ One workflow, [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml), runs
    acceptance/unit tests, dataset smoke check, Django tests, frontend helper
    tests/lint, and a Pages-compatible build. No failing command is ignored.
    Prerequisite failure also fails this required check instead of skipping it.
-4. **Deploy** — only a successful **push to main** deploys the exact tested
+4. **Eval** — runs offline AI evaluation checks without live provider credentials.
+5. **Deploy** — only a successful **push to main** deploys the exact tested
    frontend artifact to GitHub Pages. Feature pushes and all PRs skip deployment.
 
 Jobs run on separate machines: dependency caches save download time, but the
@@ -369,7 +370,7 @@ Priya follows a shorter path: she opens a stored match, reads the Match Summary,
 
 xG Insights is a client-server web application with a layered backend.
 
-- **Client:** a React + Vite single-page app in `frontend/`. It shows the screens, validates uploaded CSVs, and calculates filters and totals in the browser. PR #23 proposes a frontend API module but is still open; `frontend/src/api.js` is not in this checkout. The AI match summary component (`AIMatchSummary.jsx`) currently fetches its endpoint directly.
+- **Client:** a React + Vite single-page app in `frontend/`. It shows the screens, validates uploaded CSVs, and calculates filters and totals in the browser. The AI match summary component (`AIMatchSummary.jsx`) communicates with the Django backend.
 - **Server:** a Django REST Framework API in `football-xg-backend/`. It validates requests and returns JSON.
 - **Analytics package:** `Analytics/` holds the shot geometry (distance, angle, penalty-box check) and the xG model. It is plain Python with no Django dependency, so it can be tested on its own and replaced later without changing the API.
 - **Database:** MongoDB Atlas with two collections, `matchCollection` and `shotCollection`, linked by `match_id`. The CSVs define the intended records; this checkout does not provide an ingestion endpoint, and live Atlas contents/connectivity have not been verified.
@@ -385,6 +386,7 @@ xG Insights is a client-server web application with a layered backend.
 - `GET /api/health/` checks that the API is running. Built.
 - `POST /api/xg/calculate/` validates a shot and returns its xG. Built.
 - `POST /api/ai/match-summary/` validates match statistics and returns live AI-assisted summary text or a deterministic fallback.
+- `GET /api/matches/` returns MongoDB matches and associated shots. Implemented through PR #78.
 - `GET /api/matches/<id>/` returns a match with its shots. Planned.
 - CSV upload endpoint that validates, calculates xG, and stores shots. Planned. For now, CSV files are validated and previewed in the browser only.
 
@@ -398,17 +400,17 @@ xG Insights is a client-server web application with a layered backend.
 
 The project uses four categories of test. Each can be run from the command line.
 
-**1. Unit tests.** Check single functions in the analytics package: input checks, distance, angle, penalty-box check, and the xG model. There are now 51 analytics tests; see the current validation and acceptance evidence above.
+**1. Unit tests.** Check single functions in the analytics package: input checks, distance, angle, penalty-box check, and the xG model. All 54 analytics tests passed during December 2 regression testing; see the current validation and acceptance evidence above.
 - Run: `py -m unittest discover -s Analytics -p "test_*.py"`
 - Examples: a shot at the penalty spot gives a distance of 11.0 m and an angle of about 36.8 degrees; a shot outside the box returns `None`, not 0; `x = 101` raises an error; the same shot as a goal or a save gets the same xG.
 
-**2. Integration tests.** Check the API together with the analytics code: input validation, status codes, xG, AI fallback behavior, and prompt-injection boundaries. There are 33 API tests; see the current validation above.
+**2. Integration tests.** Check the API together with the analytics code: input validation, status codes, xG, AI fallback behavior, and prompt-injection boundaries. December 2 integrated regression passed 64 API tests, and subsequent PR #75 testing passed 79 API tests; see the current validation above.
 - Run: `cd football-xg-backend` then `python manage.py test api`
 - Examples: `POST /api/xg/calculate/` with `x = 101` returns HTTP 400; a valid in-box shot returns HTTP 200 with an `xg` between 0 and 1.
 
 **3. Build and lint checks (frontend).** Check that the frontend compiles and has no lint errors.
 - Run: `cd frontend` then `npm run lint` and `npm run build`
-- Four automated visualization-helper tests now run with `npm run test`; full browser acceptance remains separate from these helper tests.
+- December 2 regression testing passed 41 frontend tests and 5 Playwright browser tests.
 
 **4. System and acceptance tests (manual).** Check the whole workflow as a user would. The team runs these before each demo, using `PROTOTYPE_TESTING_CHECKLIST.md`.
 - Upload a CSV with a missing column: the error names the column and nothing is imported.
@@ -473,7 +475,10 @@ The Gemini configuration independently tested on PR #75 uses:
 Configure these variables in the backend's local `.env` file.
 Never commit credentials or expose them in frontend code.
 
-Gemini was successfully tested locally on December 2, 2026.
+Gemini was successfully tested locally on December 2 and December 4, 2026.
+The updated provider configuration passed all 79 backend tests.
+OpenAI remains an alternative when explicitly selected with AI_PROVIDER=openai
+and configured with its own server-side credentials.
 PR #75 integration into main remains pending.
 
 ### Real vs. Demo Data (Issue #54)
@@ -586,7 +591,50 @@ the factual accuracy rate of genuine Gemini responses.
 PR #79 corrected the evaluator to separate provider availability
 from factual accuracy and reject fallback responses as live AI evidence.
 
-Corrected live evaluation and independent human review remain pending.
+### Corrected Live Evaluation — December 4, 2026
+
+Tested commit: `8198ad9` (PR #75).
+
+| Metric | Result |
+|---|---|
+| Total live requests | 90 |
+| Genuine AI responses | 75 (83.3%) |
+| Deterministic fallbacks | 15 (16.7%) |
+| Genuine responses passing automated factual checks | 75/75 |
+| Completed name-swap comparisons passed | 32/32 |
+| Unavailable name-swap comparisons | 13 |
+| Complete evaluation cases passed | 6/15 (40%) |
+| Overall evaluation passed | No |
+| Release ready | No |
+
+Backend diagnostics identified 14 provider HTTP 503 errors
+and one assessment validation failure.
+
+No factual errors were detected in the genuine responses
+by the restricted automated checker. Independent human
+factuality and tone review remains pending.
+
+### Integrated Regression Testing
+
+December 2 testing on commit `ceda826` passed:
+
+- 54 analytics tests.
+- 64 backend API tests.
+- 41 frontend tests.
+- 5 Playwright browser tests.
+- 90/90 mocked evaluation outputs.
+- Production frontend build.
+- Lint with zero errors and five warnings.
+
+December 4 deployed frontend testing passed seven of eight
+test categories. Historical data integration received a partial
+pass because of incorrect dashboard aggregation across matches.
+
+Individual historical match statistics were correct for the
+tested Juventus versus Real Madrid match.
+
+Live Gemini functionality was verified locally, not on
+the deployed frontend.
 Mock evaluation results must not be presented as live provider results.
 
 See `docs/final-qa-review.md`, `docs/final-acceptance.md`,
@@ -635,8 +683,10 @@ should not replace the underlying verified match statistics.
 ### Known Limitations and Remaining Work
 
 - Final Gemini integration through PR #75.
-- Provider-error diagnostics and credential test isolation.
-- Corrected live evaluation and human factuality and tone review.
+- Provider-error diagnostics and credential isolation passed testing on PR #75.
+- Intermittent Gemini provider failures remain an availability limitation.
+- Corrected live evaluation completed; independent human factuality and tone review pending.
+- Historical dashboard aggregation fix (PR #81) requires deployed regression testing.
 - Final MongoDB and deployed application verification.
 - Final screenshots and demonstration recording.
 
