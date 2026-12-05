@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 from django.core.cache import cache
 from django.test import SimpleTestCase
@@ -18,6 +19,9 @@ class ThrottlingTests(SimpleTestCase):
 
     def test_ai_endpoint_has_a_short_burst_limit(self):
         client = APIClient()
+        client.force_authenticate(
+            user=SimpleNamespace(is_authenticated=True, pk="user-1")
+        )
 
         statuses = [
             client.post("/api/ai/match-summary/", {}, format="json").status_code
@@ -29,6 +33,9 @@ class ThrottlingTests(SimpleTestCase):
 
     def test_throttled_response_tells_the_client_when_to_retry(self):
         client = APIClient()
+        client.force_authenticate(
+            user=SimpleNamespace(is_authenticated=True, pk="user-1")
+        )
         for _ in range(6):
             client.post("/api/ai/match-summary/", {}, format="json")
 
