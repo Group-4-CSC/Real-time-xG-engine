@@ -117,6 +117,98 @@ class AuthEndpointTests(SimpleTestCase):
         self.assertEqual(statuses[:10], [401] * 10)
         self.assertEqual(statuses[10], 429)
 
+    @patch("api.auth.get_user_model")
+    def test_registration_creates_normal_user_and_returns_token(
+        self, get_user_model
+    ):
+        user_model = get_user_model.return_value
+        user_model._default_manager.filter.return_value.exists.return_value = False
+        created = SimpleNamespace(
+            pk="user-2",
+            email="new.user@example.com",
+            username="new.user@example.com",
+            is_active=True,
+            is_staff=False,
+            is_superuser=False,
+            get_username=lambda: "new.user@example.com",
+            get_full_name=lambda: "",
+        )
+        user_model._default_manager.create_user.return_value = created
+
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "email": "New.User@Example.com",
+                "password": "correct horse battery staple",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.json()["user"],
+            {
+                "email": "new.user@example.com",
+                "display_name": "new.user@example.com",
+            },
+        )
+        self.assertIn("token", response.json())
+        self.assertGreater(response.json()["expires_in"], 0)
+        self.assertNotIn("password", response.json())
+        user_model._default_manager.create_user.assert_called_once_with(
+            username="new.user@example.com",
+            email="new.user@example.com",
+            password="correct horse battery staple",
+        )
+
+    @patch("api.auth.get_user_model")
+    def test_registration_rejects_duplicate_email_case_insensitively(
+        self, get_user_model
+    ):
+        user_model = get_user_model.return_value
+        user_model._default_manager.filter.return_value.exists.return_value = True
+
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "email": "Existing@Example.com",
+                "password": "correct horse battery staple",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("email", response.json())
+        user_model._default_manager.create_user.assert_not_called()
+
+    @patch("api.auth.get_user_model")
+    def test_registration_rejects_weak_password(self, get_user_model):
+        user_model = get_user_model.return_value
+        user_model._default_manager.filter.return_value.exists.return_value = False
+
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "email": "new.user@example.com",
+                "password": "password",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("password", response.json())
+        user_model._default_manager.create_user.assert_not_called()
+
+    def test_registration_rejects_malformed_email(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {"email": "not-an-email", "password": "strong enough password"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("email", response.json())
+
 
 class SignedTokenAuthenticationTests(SimpleTestCase):
     def setUp(self):
