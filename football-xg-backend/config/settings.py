@@ -82,14 +82,18 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-CORS_ALLOWED_ORIGINS = env_list(
-    "CORS_ALLOWED_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173",
-)
-LOOPBACK_CORS_ORIGINS = {
+LOOPBACK_CORS_ORIGINS = (
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-}
+)
+CORS_ALLOWED_ORIGINS = list(
+    dict.fromkeys(
+        [
+            *env_list("CORS_ALLOWED_ORIGINS"),
+            *LOOPBACK_CORS_ORIGINS,
+        ]
+    )
+)
 if not DEBUG and any(
     not origin.startswith("https://") and origin not in LOOPBACK_CORS_ORIGINS
     for origin in CORS_ALLOWED_ORIGINS

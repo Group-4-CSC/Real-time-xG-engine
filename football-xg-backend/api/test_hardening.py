@@ -96,7 +96,12 @@ class ProductionSettingsTests(SimpleTestCase):
         )
         self.assertEqual(values["ALLOWED_HOSTS"], ["api.example.com"])
         self.assertEqual(
-            values["CORS_ALLOWED_ORIGINS"], ["https://app.example.com"]
+            values["CORS_ALLOWED_ORIGINS"],
+            [
+                "https://app.example.com",
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+            ],
         )
         self.assertEqual(
             values["CSRF_TRUSTED_ORIGINS"], ["https://app.example.com"]
