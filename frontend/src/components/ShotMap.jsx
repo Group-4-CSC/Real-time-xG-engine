@@ -416,9 +416,7 @@ export default function ShotMap({ shots, homeTeam, onBack }) {
                   {st.xg == null ? '' : ' xG'}
                   {coverageText(st) && (
                     <small className="viz-cover">
-                      {' ('}
-                      {coverageText(st).replace(/ *\(*.*\)*$/, '')}
-                      {')'}
+ {coverageText(st)}
                     </small>
                   )}
                 </span>
