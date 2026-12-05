@@ -16,7 +16,6 @@ export default function App() {
   const [email, setEmail] = useState(() => sessionStorage.getItem('xg_user_email') || '')
   const [password, setPassword] = useState('')
   const [loginError, setLoginError] = useState('')
-  const [registrationNotice, setRegistrationNotice] = useState('')
   const [loginLoading, setLoginLoading] = useState(false)
   const [authToken, setAuthToken] = useState(() => sessionStorage.getItem('xg_access_token') || '')
   const [workspaceMode, setWorkspaceMode] = useState(() => sessionStorage.getItem('xg_access_token') ? 'authenticated' : 'none')
@@ -58,22 +57,32 @@ export default function App() {
   }, [reloadCount, useLiveMatches, workspaceMode, authToken])
 
   function navTo(target) { setNotice(''); setPage(target) }
+  function acceptSession(session) {
+    if (typeof session?.token !== 'string' || !session.token || typeof session?.user?.email !== 'string' || !session.user.email) {
+      throw new Error('The server did not return a valid login session.')
+    }
+    importedCsv.current = false
+    setShots([])
+    setMatchesError('')
+    setDataSource('demo')
+    setLoginError('')
+    sessionStorage.setItem('xg_access_token', session.token)
+    sessionStorage.setItem('xg_user_email', session.user.email)
+    setEmail(session.user.email)
+    setAuthToken(session.token)
+    setWorkspaceMode('authenticated')
+    setPassword('')
+    setPage('dashboard')
+  }
   async function login(e) {
     e.preventDefault()
     if (!email.trim() || !password) return setLoginError('Enter an email and password.')
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setLoginError('Enter a valid email address.')
     setLoginError('')
-    setRegistrationNotice('')
     setLoginLoading(true)
     try {
       const session = await signIn(email, password)
-      sessionStorage.setItem('xg_access_token', session.token)
-      sessionStorage.setItem('xg_user_email', session.user.email)
-      setEmail(session.user.email)
-      setAuthToken(session.token)
-      setWorkspaceMode('authenticated')
-      setPassword('')
-      setPage('dashboard')
+      acceptSession(session)
     } catch (error) {
       sessionStorage.removeItem('xg_access_token')
       sessionStorage.removeItem('xg_user_email')
@@ -94,6 +103,13 @@ export default function App() {
   }
   function logout() {
     sessionStorage.removeItem('xg_access_token')
+    sessionStorage.removeItem('xg_user_email')
+    importedCsv.current = false
+    setShots([])
+    setPreview(null)
+    setDataSource('demo')
+    setMatchesError('')
+    setEmail('')
     setAuthToken('')
     setWorkspaceMode('none')
     setPassword('')
@@ -128,19 +144,13 @@ export default function App() {
 
   if (page === 'register') return <Register
     onBack={() => setPage('login')}
-    onSuccess={registeredEmail => {
-      setEmail(registeredEmail)
-      setPassword('')
-      setLoginError('')
-      setRegistrationNotice('Account created. Log in with your new credentials.')
-      setPage('login')
-    }}
+    onSuccess={acceptSession}
   />
 
   if (page === 'login') return <Login
     email={email} setEmail={setEmail} password={password} setPassword={setPassword}
     loginError={loginError} loginLoading={loginLoading} onLogin={login} onDemo={openDemo}
-    registrationNotice={registrationNotice} onRegister={() => { setPassword(''); setLoginError(''); setRegistrationNotice(''); setPage('register') }}
+    onRegister={() => { setPassword(''); setLoginError(''); setPage('register') }}
   />
 
   return <div className="app-shell">
