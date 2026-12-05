@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import UploadCSV from './pages/UploadCSV.jsx'
 import MatchSummary from './components/MatchSummary.jsx'
@@ -56,6 +57,23 @@ export default function App() {
   }, [reloadCount, useLiveMatches, workspaceMode, authToken])
 
   function navTo(target) { setNotice(''); setPage(target) }
+  function acceptSession(session) {
+    if (typeof session?.token !== 'string' || !session.token || typeof session?.user?.email !== 'string' || !session.user.email) {
+      throw new Error('The server did not return a valid login session.')
+    }
+    importedCsv.current = false
+    setShots([])
+    setMatchesError('')
+    setDataSource('demo')
+    setLoginError('')
+    sessionStorage.setItem('xg_access_token', session.token)
+    sessionStorage.setItem('xg_user_email', session.user.email)
+    setEmail(session.user.email)
+    setAuthToken(session.token)
+    setWorkspaceMode('authenticated')
+    setPassword('')
+    setPage('dashboard')
+  }
   async function login(e) {
     e.preventDefault()
     if (!email.trim() || !password) return setLoginError('Enter an email and password.')
@@ -64,13 +82,7 @@ export default function App() {
     setLoginLoading(true)
     try {
       const session = await signIn(email, password)
-      sessionStorage.setItem('xg_access_token', session.token)
-      sessionStorage.setItem('xg_user_email', session.user.email)
-      setEmail(session.user.email)
-      setAuthToken(session.token)
-      setWorkspaceMode('authenticated')
-      setPassword('')
-      setPage('dashboard')
+      acceptSession(session)
     } catch (error) {
       sessionStorage.removeItem('xg_access_token')
       sessionStorage.removeItem('xg_user_email')
@@ -91,6 +103,13 @@ export default function App() {
   }
   function logout() {
     sessionStorage.removeItem('xg_access_token')
+    sessionStorage.removeItem('xg_user_email')
+    importedCsv.current = false
+    setShots([])
+    setPreview(null)
+    setDataSource('demo')
+    setMatchesError('')
+    setEmail('')
     setAuthToken('')
     setWorkspaceMode('none')
     setPassword('')
@@ -123,9 +142,15 @@ export default function App() {
     setPreview(sampleShots); setFileName('sample_shots.csv'); setUploadError(''); setUploadRowErrors([])
   }
 
+  if (page === 'register') return <Register
+    onBack={() => setPage('login')}
+    onSuccess={acceptSession}
+  />
+
   if (page === 'login') return <Login
     email={email} setEmail={setEmail} password={password} setPassword={setPassword}
     loginError={loginError} loginLoading={loginLoading} onLogin={login} onDemo={openDemo}
+    onRegister={() => { setPassword(''); setLoginError(''); setPage('register') }}
   />
 
   return <div className="app-shell">

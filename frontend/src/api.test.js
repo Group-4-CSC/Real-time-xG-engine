@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { getMatches, signIn } from './api.js'
+import { getMatches, signIn, registerAccount } from './api.js'
 import { sampleShots } from './data/mockShots.js'
 
 test('uses mock match data by default while matches endpoint is unavailable', async () => {
@@ -76,6 +76,26 @@ test('signIn exposes a generic credential error without accepting fake email syn
       signIn('fake@example.com', 'anything'),
       error => error.status === 401 && error.message === 'Invalid email or password.',
     )
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
+test('registration posts email and password and returns an authenticated session', async () => {
+  const originalFetch = globalThis.fetch
+  let called
+  globalThis.fetch = async (url, options) => {
+    called = { url, options }
+    return { ok: true, status: 201, json: async () => ({ token: 'signed-token', expires_in: 28800, user: { email: 'coach@example.com' } }) }
+  }
+  try {
+    const session = await registerAccount({ email: ' coach@example.com ', password: 'test-password' })
+    assert.equal(session.token, 'signed-token')
+    assert.equal(called.url, 'http://localhost:8000/api/auth/register/')
+    assert.equal(called.options.method, 'POST')
+    assert.deepEqual(JSON.parse(called.options.body), {
+      email: 'coach@example.com', password: 'test-password',
+    })
   } finally {
     globalThis.fetch = originalFetch
   }
