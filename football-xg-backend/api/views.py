@@ -14,6 +14,7 @@ from rest_framework.throttling import AnonRateThrottle
 from .throttles import AIBurstThrottle, AIDailyThrottle
 
 from .ai_summary import (
+    AIProviderError,
     SummaryInputSerializer,
     generate_summary,
     generate_fallback_summary,
@@ -93,8 +94,8 @@ def ai_match_summary(request):
     try:
         summary = generate_summary(serializer.validated_data)
 
-    except RuntimeError:
-        return Response({
+    except RuntimeError as exc:
+        response = Response({
             "summary": generate_fallback_summary(
                 serializer.validated_data
             ),
@@ -102,6 +103,9 @@ def ai_match_summary(request):
             "is_fallback": True,
             "source": "fallback",
         })
+        if isinstance(exc, AIProviderError):
+            response["X-AI-Request-ID"] = exc.request_id
+        return response
 
     return Response({
         "summary": summary,

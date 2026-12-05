@@ -463,14 +463,14 @@ Missing xG values are treated as unknown, not zero.
 The AI integration is implemented in
 `football-xg-backend/api/ai_summary.py`.
 
-The Gemini configuration independently tested on PR #75 uses:
+- Provider: selected with `AI_PROVIDER` (`gemini` by default, or `openai`)
+- Gemini (default): `GEMINI_API_KEY`, optional `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), through Google's OpenAI-compatible endpoint
+- OpenAI: set `AI_PROVIDER=openai`, `OPENAI_API_KEY`, optional `OPENAI_MODEL` (default `gpt-4o-mini`) and `OPENAI_BASE_URL` (any OpenAI-compatible HTTPS endpoint)
+- Endpoint: `POST /api/ai/match-summary/`
 
-- Provider: Google Gemini.
-- Default model: `gemini-3.5-flash-lite`.
-- `AI_PROVIDER=gemini`: Selects the Gemini provider.
-- `GEMINI_API_KEY`: Server-side API credential.
-- `GEMINI_MODEL`: Optional model override.
-- Endpoint: `POST /api/ai/match-summary/`.
+Only the selected provider's variables are read, so a key is never sent to a different provider, and a missing key makes the endpoint return the safe stats-only fallback. An `OPENAI_API_KEY` alone no longer enables AI: also set `AI_PROVIDER=openai`.
+
+To configure live AI generation, set the selected provider's key in the backend environment and start the Django server. Never put the API key in frontend code or commit it to GitHub.
 
 Configure these variables in the backend's local `.env` file.
 Never commit credentials or expose them in frontend code.
@@ -479,7 +479,7 @@ Gemini was successfully tested locally on December 2 and December 4, 2026.
 The updated provider configuration passed all 79 backend tests.
 OpenAI remains an alternative when explicitly selected with AI_PROVIDER=openai
 and configured with its own server-side credentials.
-PR #75 integration into main remains pending.
+Final integrated Gemini regression testing remains pending.
 
 ### Real vs. Demo Data (Issue #54)
 
@@ -682,7 +682,7 @@ should not replace the underlying verified match statistics.
 
 ### Known Limitations and Remaining Work
 
-- Final Gemini integration through PR #75.
+- Gemini integration through PR #75 is merged; final regression testing remains pending.
 - Provider-error diagnostics and credential isolation passed testing on PR #75.
 - Intermittent Gemini provider failures remain an availability limitation.
 - Corrected live evaluation completed. Michael's independent factuality and tone review passed; Alejandro's independent review remains pending.
