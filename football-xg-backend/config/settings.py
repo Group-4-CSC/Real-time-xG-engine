@@ -86,11 +86,17 @@ CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS",
     "http://localhost:5173,http://127.0.0.1:5173",
 )
+LOOPBACK_CORS_ORIGINS = {
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+}
 if not DEBUG and any(
-    not origin.startswith("https://") for origin in CORS_ALLOWED_ORIGINS
+    not origin.startswith("https://") and origin not in LOOPBACK_CORS_ORIGINS
+    for origin in CORS_ALLOWED_ORIGINS
 ):
     raise ImproperlyConfigured(
-        "CORS_ALLOWED_ORIGINS must list https:// origins in production."
+        "CORS_ALLOWED_ORIGINS must use https:// in production, except for "
+        "localhost:5173 and 127.0.0.1:5173."
     )
 
 ROOT_URLCONF = "config.urls"

@@ -44,24 +44,53 @@ In production Django redirects HTTP to HTTPS (except `/api/health/` for platform
 
 ### Authentication
 
-Live match data and AI summaries require a signed bearer token. `POST /api/auth/login/`
-accepts a JSON body with `email` and `password`, authenticates only an existing
-active Django user, and returns `token`, `expires_in`, and non-sensitive user
-details. Unknown emails and wrong passwords both return HTTP 401 with the same
-`Invalid email or password.` message. Login is limited by `AUTH_LOGIN_RATE_LIMIT`
-(default `10/min`), and tokens expire after `AUTH_TOKEN_TTL_SECONDS` (default
-28800 seconds / 8 hours).
+Live match data and AI summaries require a signed bearer token.
 
-Create a normal team account from the backend environment. The command prompts
-for the password twice and creates a non-staff user:
+`POST /api/auth/register/` accepts:
+
+```json
+{
+  "email": "coach@example.com",
+  "password": "a strong unique password"
+}
+```
+
+It returns HTTP 201 with `token`, `expires_in`, and non-sensitive user details:
+
+```json
+{
+  "token": "<signed bearer token>",
+  "expires_in": 28800,
+  "user": {
+    "email": "coach@example.com",
+    "display_name": "coach@example.com"
+  }
+}
+```
+
+Emails are trimmed and lowercased, and duplicate emails are rejected with HTTP
+400. Passwords pass Django's configured password validators before Django's user
+manager securely hashes them with `set_password`; plaintext passwords are never
+returned or stored. New accounts are active, authenticated frontend users and
+receive no staff, superuser, group, or admin permissions.
+
+`POST /api/auth/login/` accepts the same `email` and `password` body,
+authenticates only an existing active Django user, and returns the same response
+shape. Unknown emails and wrong passwords both return HTTP 401 with the same
+`Invalid email or password.` message. Registration and login share
+`AUTH_LOGIN_RATE_LIMIT` (default `10/min`), and tokens expire after
+`AUTH_TOKEN_TTL_SECONDS` (default 28800 seconds / 8 hours).
+
+For controlled operational accounts, the management command remains available.
+It prompts for the password twice and creates a non-staff user:
 
 ```powershell
 python manage.py create_team_user coach@example.com
 ```
 
-There is intentionally no open self-registration endpoint. Public page/demo
-access remains available, while `/api/matches/` and `/api/ai/match-summary/`
-require `Authorization: Bearer <token>`. `/api/health/` remains public.
+Public page/demo access remains available, while `/api/matches/` and
+`/api/ai/match-summary/` require `Authorization: Bearer <token>`.
+`/api/health/`, registration, and login remain public.
 
 - `GET /api/health/` returns `{"status": "ok"}`. This checks that the API process is responding; it does not check MongoDB connectivity.
 - `GET /api/matches/` returns the matches from MongoDB as
@@ -95,7 +124,8 @@ require `Authorization: Bearer <token>`. `/api/health/` remains public.
 - `POST /api/ai/match-summary/` accepts two validated teams and returns AI-assisted match prose. User-controlled names and match identifiers are excluded from the provider prompt; the provider receives fixed `team_a`/`team_b` slots and numeric statistics only. The provider must return exact structured score, xG, and coverage classifications. The backend checks them against independently computed results and renders prose locally. Invalid provider data falls back to a deterministic statistics-only summary.
 - Django admin is available at `/admin/` after creating a superuser with `python manage.py createsuperuser`.
 
-All API endpoints are currently public. Authentication and role-based access are still to be agreed and implemented.
+Only registration, login, health, and the demo/public calculation endpoints are
+anonymous. Live matches and AI summaries require authentication.
 
 ## Tests
 

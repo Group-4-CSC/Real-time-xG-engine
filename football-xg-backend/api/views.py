@@ -12,7 +12,7 @@ from rest_framework import status
 from rest_framework.throttling import AnonRateThrottle
 
 from .throttles import AIBurstThrottle, AIDailyThrottle, LoginThrottle
-from .auth import LoginSerializer, login_payload
+from .auth import LoginSerializer, RegistrationSerializer, login_payload
 
 from .ai_summary import (
     AIProviderError,
@@ -52,6 +52,19 @@ def login(request):
     )
     serializer.is_valid(raise_exception=True)
     return Response(login_payload(serializer.validated_data))
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([LoginThrottle])
+def register(request):
+    serializer = RegistrationSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    user = serializer.save()
+    return Response(
+        login_payload({"user": user}),
+        status=status.HTTP_201_CREATED,
+    )
 
 
 @api_view(["GET"])
