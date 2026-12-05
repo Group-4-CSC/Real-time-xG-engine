@@ -52,7 +52,7 @@ function Timeline({ shots, teams, colors }) {
   </>
 }
 
-export default function MatchSummary({ shots, homeTeam, onOpenShotMap, onBack }) {
+export default function MatchSummary({ shots, homeTeam, authToken, onOpenShotMap, onBack }) {
   const matchIds = useMemo(() => [...new Set(shots.map(s => s.match_id))], [shots])
   const [matchId, setMatchId] = useState(matchIds[0] ?? '')
   const [half, setHalf] = useState('all')
@@ -102,6 +102,7 @@ export default function MatchSummary({ shots, homeTeam, onOpenShotMap, onBack })
     <AIMatchSummary
   matchId={currentMatch}
   half={half}
+  token={authToken}
   teams={[
     {
       name: home,

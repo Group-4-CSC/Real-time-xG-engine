@@ -70,8 +70,15 @@ def validate_backend_url(url):
 def live_summary(url, example):
     """Return text only from a genuine, contract-valid backend response."""
     validate_backend_url(url)
+    token = os.getenv('XG_ACCESS_TOKEN', '').strip()
+    if not token:
+        raise LiveConfigurationError('XG_ACCESS_TOKEN is required for live mode')
+    headers = {
+        'Content-Type': 'application/json',
+        'Authorization': f'Bearer {token}',
+    }
     request = Request(url, data=json.dumps(to_backend(example)).encode(),
-                      headers={'Content-Type': 'application/json'}, method='POST')
+                      headers=headers, method='POST')
     # Report fixed categories and status numbers, never raw errors, bodies or headers.
     try:
         with urlopen(request, timeout=30) as response:
@@ -178,6 +185,8 @@ def run(dataset_path=ROOT / 'golden/examples.json', responses_path=ROOT / 'respo
             if not backend_url:
                 raise LiveConfigurationError('Live mode requires --backend-url for the match-summary POST endpoint')
             validate_backend_url(backend_url)
+            if not os.getenv('XG_ACCESS_TOKEN', '').strip():
+                raise LiveConfigurationError('Live mode requires XG_ACCESS_TOKEN')
             result['provenance'] = 'Explicit live backend HTTP requests; backend model/version must be recorded separately'
         else:
             if mode not in ('mock', 'prerecorded'):

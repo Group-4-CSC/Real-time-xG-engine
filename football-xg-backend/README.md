@@ -42,6 +42,27 @@ In production Django redirects HTTP to HTTPS (except `/api/health/` for platform
 
 ## API
 
+### Authentication
+
+Live match data and AI summaries require a signed bearer token. `POST /api/auth/login/`
+accepts a JSON body with `email` and `password`, authenticates only an existing
+active Django user, and returns `token`, `expires_in`, and non-sensitive user
+details. Unknown emails and wrong passwords both return HTTP 401 with the same
+`Invalid email or password.` message. Login is limited by `AUTH_LOGIN_RATE_LIMIT`
+(default `10/min`), and tokens expire after `AUTH_TOKEN_TTL_SECONDS` (default
+28800 seconds / 8 hours).
+
+Create a normal team account from the backend environment. The command prompts
+for the password twice and creates a non-staff user:
+
+```powershell
+python manage.py create_team_user coach@example.com
+```
+
+There is intentionally no open self-registration endpoint. Public page/demo
+access remains available, while `/api/matches/` and `/api/ai/match-summary/`
+require `Authorization: Bearer <token>`. `/api/health/` remains public.
+
 - `GET /api/health/` returns `{"status": "ok"}`. This checks that the API process is responding; it does not check MongoDB connectivity.
 - `GET /api/matches/` returns the matches from MongoDB as
   `[{match_id, teams, shots: [{id, player, team, period, minute, x, y, outcome, xg, xg_status, statsbomb_xg, match_id}]}]`.
