@@ -28,7 +28,9 @@ test('Coach Dashboard: team selection changes the comparison and player table', 
   const dashboard = dashboardMetrics(shots, 'Away')
   assert.equal(dashboard.homeStats.shots, 2)
   assert.equal(dashboard.homeStats.goals, 1)
-  assert.equal(dashboard.awayStats.shots, 3)
+  assert.equal(dashboard.awayStats.shots, 1)
+  assert.equal(dashboard.matches, 1)
+  assert.equal(dashboard.recentMatch.id, 'M2')
   assert.deepEqual(dashboard.playerStats.map(p => p.name), ['Chris'])
   assert.equal(dashboard.playerStats[0].shots, 2)
   assert.equal(dashboard.playerStats[0].xg, 0.3)
@@ -54,4 +56,29 @@ test('Coach Dashboard: pending predictions are not presented as zero xG', () => 
   assert.equal(dashboard.homeStats.pending, 1)
   assert.equal(dashboard.homeStats.xg, null)
   assert.equal(xgText(dashboard.homeStats), 'xG pending')
+})
+
+test('dashboard: snapshot score uses one match and comparisons exclude unrelated games', () => {
+  const records = [...shots,
+    { id: '6', match_id: 'M3', team: 'Other', player: 'Jo', outcome: 'goal', xg: 0.8 },
+    { id: '7', match_id: 'M2', team: 'Home', player: 'Sam', outcome: 'goal', xg: 0.7 },
+  ]
+  const dashboard = dashboardMetrics(records, 'Home')
+  assert.equal(dashboard.matches, 2)
+  assert.equal(dashboard.homeStats.goals, 2)
+  assert.equal(dashboard.awayStats.goals, 1)
+  assert.deepEqual(dashboard.recentMatch, { id: 'M1', opponents: [], ownGoals: 1, opponentGoals: 0 })
+  assert.deepEqual(dashboard.playerStats.map(p => p.name), ['Sam', 'Alex'])
+  const away = dashboardMetrics(records, 'Away')
+  assert.deepEqual(away.recentMatch, { id: 'M2', opponents: ['Home'], ownGoals: 1, opponentGoals: 1 })
+})
+
+test('dashboard: empty or absent team has no snapshot or unrelated opponent totals', () => {
+  for (const records of [[], shots]) {
+    const dashboard = dashboardMetrics(records, 'Missing')
+    assert.equal(dashboard.matches, 0)
+    assert.equal(dashboard.recentMatch, null)
+    assert.equal(dashboard.awayStats.shots, 0)
+    assert.deepEqual(dashboard.playerStats, [])
+  }
 })
