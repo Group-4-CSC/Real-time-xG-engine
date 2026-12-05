@@ -235,6 +235,32 @@ class SignedTokenAuthenticationTests(SimpleTestCase):
 
         self.assertIs(authenticated, user)
         self.assertEqual(returned_token, token)
+        get_user_model.return_value._default_manager.filter.assert_called_once_with(
+            username="coach@example.com",
+            is_active=True,
+        )
+
+    @patch("api.authentication.get_user_model")
+    def test_token_rejects_changed_user_id_for_same_username(self, get_user_model):
+        original_user = SimpleNamespace(
+            pk="507f1f77bcf86cd799439011",
+            get_username=lambda: "coach@example.com",
+        )
+        replacement_user = SimpleNamespace(
+            pk="507f1f77bcf86cd799439012",
+            is_active=True,
+            is_authenticated=True,
+            get_username=lambda: "coach@example.com",
+        )
+        get_user_model.return_value._default_manager.filter.return_value.first.return_value = replacement_user
+        token = issue_access_token(original_user)
+        request = self.factory.get(
+            "/api/matches/",
+            HTTP_AUTHORIZATION=f"Bearer {token}",
+        )
+
+        with self.assertRaises(AuthenticationFailed):
+            SignedTokenAuthentication().authenticate(request)
 
     def test_bad_token_is_rejected(self):
         request = self.factory.get(
