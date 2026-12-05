@@ -124,12 +124,13 @@ jobs:
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
           VITE_MATCHES_SOURCE: ${{ vars.VITE_MATCHES_SOURCE }}
+          VITE_REGISTRATION_ENABLED: ${{ vars.VITE_REGISTRATION_ENABLED }}
         run: |
           if [ -n "$VITE_API_BASE_URL" ] && [ "${VITE_API_BASE_URL#https://}" = "$VITE_API_BASE_URL" ]; then
             echo "::error::VITE_API_BASE_URL must start with https:// (GitHub Pages cannot call an http:// API)"
             exit 1
           fi
-          echo "API base: ${VITE_API_BASE_URL:-<unset, demo mode>}  matches source: ${VITE_MATCHES_SOURCE:-<unset, demo data>}"
+          echo "API base: ${VITE_API_BASE_URL:-<unset, demo mode>}  matches source: ${VITE_MATCHES_SOURCE:-<unset, demo data>}  registration: ${VITE_REGISTRATION_ENABLED:-<unset, disabled>}"
           npm run build -- --base="/${GITHUB_REPOSITORY#*/}/"
       - name: Upload tested Pages artifact (trusted main pushes only)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
