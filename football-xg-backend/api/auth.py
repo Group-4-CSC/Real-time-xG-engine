@@ -72,10 +72,13 @@ class RegistrationSerializer(serializers.Serializer):
     def create(self, validated_data):
         user_model = get_user_model()
         try:
-            return user_model._default_manager.create_user(
+            user_model._default_manager.create_user(
                 username=validated_data["email"],
                 email=validated_data["email"],
                 password=validated_data["password"],
+            )
+            return user_model._default_manager.get(
+                username=validated_data["email"]
             )
         except IntegrityError as exc:
             raise serializers.ValidationError(
