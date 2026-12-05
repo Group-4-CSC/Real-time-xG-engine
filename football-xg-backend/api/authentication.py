@@ -57,12 +57,12 @@ class SignedTokenAuthentication(BaseAuthentication):
 
         user = (
             get_user_model()
-            ._default_manager.filter(pk=user_id, is_active=True)
+            ._default_manager.filter(username=username, is_active=True)
             .first()
         )
         if (
             user is None
-            or str(user.get_username()) != str(username)
+            or str(user.pk) != str(user_id)
         ):
             raise AuthenticationFailed("Invalid or expired access token.")
 

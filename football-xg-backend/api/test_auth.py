@@ -124,6 +124,11 @@ class AuthEndpointTests(SimpleTestCase):
         user_model = get_user_model.return_value
         user_model._default_manager.filter.return_value.exists.return_value = False
         created = SimpleNamespace(
+            pk=None,
+            email="new.user@example.com",
+            username="new.user@example.com",
+        )
+        persisted = SimpleNamespace(
             pk="user-2",
             email="new.user@example.com",
             username="new.user@example.com",
@@ -134,6 +139,7 @@ class AuthEndpointTests(SimpleTestCase):
             get_full_name=lambda: "",
         )
         user_model._default_manager.create_user.return_value = created
+        user_model._default_manager.get.return_value = persisted
 
         response = self.client.post(
             "/api/auth/register/",
@@ -153,12 +159,19 @@ class AuthEndpointTests(SimpleTestCase):
             },
         )
         self.assertIn("token", response.json())
+        token_payload = signing.TimestampSigner(
+            salt=TOKEN_SALT
+        ).unsign_object(response.json()["token"])
+        self.assertEqual(token_payload["user_id"], "user-2")
         self.assertGreater(response.json()["expires_in"], 0)
         self.assertNotIn("password", response.json())
         user_model._default_manager.create_user.assert_called_once_with(
             username="new.user@example.com",
             email="new.user@example.com",
             password="correct horse battery staple",
+        )
+        user_model._default_manager.get.assert_called_once_with(
+            username="new.user@example.com"
         )
 
     @patch("api.auth.get_user_model")
@@ -235,6 +248,32 @@ class SignedTokenAuthenticationTests(SimpleTestCase):
 
         self.assertIs(authenticated, user)
         self.assertEqual(returned_token, token)
+        get_user_model.return_value._default_manager.filter.assert_called_once_with(
+            username="coach@example.com",
+            is_active=True,
+        )
+
+    @patch("api.authentication.get_user_model")
+    def test_token_rejects_changed_user_id_for_same_username(self, get_user_model):
+        original_user = SimpleNamespace(
+            pk="507f1f77bcf86cd799439011",
+            get_username=lambda: "coach@example.com",
+        )
+        replacement_user = SimpleNamespace(
+            pk="507f1f77bcf86cd799439012",
+            is_active=True,
+            is_authenticated=True,
+            get_username=lambda: "coach@example.com",
+        )
+        get_user_model.return_value._default_manager.filter.return_value.first.return_value = replacement_user
+        token = issue_access_token(original_user)
+        request = self.factory.get(
+            "/api/matches/",
+            HTTP_AUTHORIZATION=f"Bearer {token}",
+        )
+
+        with self.assertRaises(AuthenticationFailed):
+            SignedTokenAuthentication().authenticate(request)
 
     def test_bad_token_is_rejected(self):
         request = self.factory.get(
