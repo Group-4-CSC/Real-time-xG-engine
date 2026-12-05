@@ -23,12 +23,12 @@ def evaluate_summary(text, example, config):
     names_pattern = '|'.join(re.escape(name) for name in sorted(names, key=len, reverse=True))
     number = r'(?:0|[1-9]\d*)(?:\.\d+)?'
     stats = re.compile(
-        rf'(?P<name>{names_pattern}) scored (?P<goals>\d+) goals from (?P<shots>\d+) shots'
-        rf' and recorded (?P<xg>{number}) supported-shot xG from (?P<supported>\d+) of (?P<total>\d+) shots\.'
+        rf'(?P<name>{names_pattern}) scored (?P<goals>\d+) goals? from (?P<shots>\d+) shots?'
+        rf' and recorded (?P<xg>{number}) supported-shot xG from (?P<supported>\d+) of (?P<total>\d+) shots?\.'
     )
     missing = re.compile(
-        rf'(?P<name>{names_pattern}) scored (?P<goals>\d+) goals from (?P<shots>\d+) shots;'
-        r' its xG is unknown with (?P<supported>\d+) supported shots\.'
+        rf'(?P<name>{names_pattern}) scored (?P<goals>\d+) goals? from (?P<shots>\d+) shots?;'
+        r' its xG is unknown with (?P<supported>\d+) supported shots?\.'
     )
     winner = re.compile(rf'The score winner was (?P<name>{names_pattern})\.')
     leader = re.compile(rf'(?P<name>{names_pattern}) had higher supported-shot xG\.')
