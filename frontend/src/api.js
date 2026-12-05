@@ -32,6 +32,15 @@ export function signIn(email, password) {
   })
 }
 
+// Proposed registration contract; enable only after the backend is ready.
+export function registerAccount({ fullName, email, password }) {
+  return request('/api/auth/register/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ full_name: fullName.trim(), email: email.trim(), password }),
+  })
+}
+
 // Send only aggregate match statistics, not player names or API keys.
 export function getAiMatchSummary(stats, { signal, token } = {}) {
   return request('/api/ai/match-summary/', {
