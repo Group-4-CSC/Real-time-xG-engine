@@ -459,13 +459,14 @@ Expected goals (xG) estimates the quality of scoring chances. Missing xG values 
 
 The AI feature is implemented in the Django backend under `football-xg-backend/api/ai_summary.py`.
 
-- Provider: OpenAI API
-- Default model: `gpt-4o-mini`
+- Provider: selected with `AI_PROVIDER` (`gemini` by default, or `openai`)
+- Gemini (default): `GEMINI_API_KEY`, optional `GEMINI_MODEL` (default `gemini-3.5-flash-lite`), through Google's OpenAI-compatible endpoint
+- OpenAI: set `AI_PROVIDER=openai`, `OPENAI_API_KEY`, optional `OPENAI_MODEL` (default `gpt-4o-mini`) and `OPENAI_BASE_URL` (any OpenAI-compatible HTTPS endpoint)
 - Endpoint: `POST /api/ai/match-summary/`
-- Environment variable: `OPENAI_API_KEY`
-- Optional model override: `OPENAI_MODEL`
 
-To configure live AI generation, set `OPENAI_API_KEY` in the backend environment and start the Django server. Never put the API key in frontend code or commit it to GitHub.
+Only the selected provider's variables are read, so a key is never sent to a different provider, and a missing key makes the endpoint return the safe stats-only fallback. An `OPENAI_API_KEY` alone no longer enables AI: also set `AI_PROVIDER=openai`.
+
+To configure live AI generation, set the selected provider's key in the backend environment and start the Django server. Never put the API key in frontend code or commit it to GitHub.
 
 The React frontend sends match statistics to the Django endpoint. The backend validates the request, contacts the AI service, validates the generated response, and returns the summary.
 

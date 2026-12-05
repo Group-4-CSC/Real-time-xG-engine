@@ -6,14 +6,16 @@ from rest_framework.decorators import (
     permission_classes,
     throttle_classes,
 )
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.throttling import AnonRateThrottle
 
-from .throttles import AIBurstThrottle, AIDailyThrottle
+from .throttles import AIBurstThrottle, AIDailyThrottle, LoginThrottle
+from .auth import LoginSerializer, login_payload
 
 from .ai_summary import (
+    AIProviderError,
     SummaryInputSerializer,
     generate_summary,
     generate_fallback_summary,
@@ -41,8 +43,19 @@ def health(request):
     return Response({"status": "ok"})
 
 
-@api_view(["GET"])
+@api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([LoginThrottle])
+def login(request):
+    serializer = LoginSerializer(
+        data=request.data, context={"request": request}
+    )
+    serializer.is_valid(raise_exception=True)
+    return Response(login_payload(serializer.validated_data))
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def matches(request):
     try:
         return Response(fetch_matches())
@@ -79,7 +92,7 @@ def calculate_xg(request):
 
 
 @api_view(["POST"])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 @throttle_classes([AnonRateThrottle, AIBurstThrottle, AIDailyThrottle])
 def ai_match_summary(request):
     serializer = SummaryInputSerializer(data=request.data)
@@ -93,8 +106,8 @@ def ai_match_summary(request):
     try:
         summary = generate_summary(serializer.validated_data)
 
-    except RuntimeError:
-        return Response({
+    except RuntimeError as exc:
+        response = Response({
             "summary": generate_fallback_summary(
                 serializer.validated_data
             ),
@@ -102,6 +115,9 @@ def ai_match_summary(request):
             "is_fallback": True,
             "source": "fallback",
         })
+        if isinstance(exc, AIProviderError):
+            response["X-AI-Request-ID"] = exc.request_id
+        return response
 
     return Response({
         "summary": summary,

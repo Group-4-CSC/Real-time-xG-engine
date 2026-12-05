@@ -12,7 +12,14 @@ from urllib.error import HTTPError, URLError
 from evals.adapter import swap_names, to_backend
 from evals.checks import compare_pair, evaluate_summary
 from evals.dataset import ROOT, load_dataset
-from evals.run_evals import LiveProvenanceError, live_summary, main, read_json, run
+from evals.run_evals import (
+    LiveConfigurationError,
+    LiveProvenanceError,
+    live_summary,
+    main,
+    read_json,
+    run,
+)
 
 
 class RunnerTests(unittest.TestCase):
@@ -101,6 +108,30 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(self.check(self.text().replace('0.800', '0.809'))['pass'])
         self.assertFalse(self.check(self.text().replace('0.800', '0.82'))['pass'])
         self.assertFalse(self.check(self.text().replace('2 goals', '2.0 goals'))['pass'])
+
+    def test_singular_goal_and_shot_wording_is_accepted(self):
+        example = copy.deepcopy(self.examples[0])
+        example['input']['team_a']['goals'] = 1
+        example['input']['team_a']['shots'] = 1
+        example['input']['team_a']['supported_shots'] = 1
+        example['expected']['score_winner'] = 'draw'
+        singular = (
+            self.text()
+            .replace(
+                'Falcons scored 2 goals from 10 shots',
+                'Falcons scored 1 goal from 1 shot',
+            )
+            .replace('from 10 of 10 shots', 'from 1 of 1 shot')
+            .replace('Harbor scored 1 goals', 'Harbor scored 1 goal')
+            .replace(
+                'The score winner was Falcons.',
+                'The score was drawn.',
+            )
+        )
+
+        result = evaluate_summary(singular, example, self.config)
+
+        self.assertTrue(result['pass'], result['reasons'])
 
     def test_adapter_contract_all_cases_and_halves_without_mutating_inputs(self):
         for example in self.examples:
@@ -206,25 +237,37 @@ class RunnerTests(unittest.TestCase):
             request.assert_not_called()
 
     def test_live_http_adapter_uses_backend_payload_and_rejects_placeholder(self):
-        with patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps({'summary': 'text', 'is_placeholder': False, 'source': 'ai', 'is_fallback': False}).encode())) as request:
+        with patch.dict(os.environ, {'XG_ACCESS_TOKEN': 'test-token'}), \
+             patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps({'summary': 'text', 'is_placeholder': False, 'source': 'ai', 'is_fallback': False}).encode())) as request:
             self.assertEqual(live_summary('http://127.0.0.1:8000/api/ai/match-summary/', self.examples[0]), 'text')
             self.assertEqual(json.loads(request.call_args.args[0].data), to_backend(self.examples[0]))
             self.assertEqual(request.call_args.args[0].method, 'POST')
-        with patch('evals.run_evals.urlopen', return_value=io.BytesIO(b'{"summary":"placeholder","is_placeholder":true}')):
+            self.assertEqual(
+                request.call_args.args[0].get_header('Authorization'),
+                'Bearer test-token',
+            )
+        with patch.dict(os.environ, {'XG_ACCESS_TOKEN': 'test-token'}), \
+             patch('evals.run_evals.urlopen', return_value=io.BytesIO(b'{"summary":"placeholder","is_placeholder":true}')):
             with self.assertRaises(ValueError):
                 live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
         for payload in (
             {'summary': 'fallback', 'is_placeholder': False, 'source': 'fallback', 'is_fallback': True},
             {'summary': 'unknown origin', 'is_placeholder': False},
         ):
-            with patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps(payload).encode())):
+            with patch.dict(os.environ, {'XG_ACCESS_TOKEN': 'test-token'}), \
+                 patch('evals.run_evals.urlopen', return_value=io.BytesIO(json.dumps(payload).encode())):
                 with self.assertRaises(LiveProvenanceError):
                     live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(LiveConfigurationError):
+                live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
         for url in ['http://public.example.com/api', 'https://user:password@example.com/api']:
             with self.assertRaises(ValueError):live_summary(url, self.examples[0])
 
     def test_live_text_capture_retains_provider_output_for_human_review(self):
-        with patch.dict(os.environ, {}, clear=True), \
+        with patch.dict(
+            os.environ, {'XG_ACCESS_TOKEN': 'test-token'}, clear=True
+        ), \
              patch('evals.run_evals.live_summary', return_value='valid provider provenance, unknown prose'):
             result = run(mode='live', backend_url='https://example.com/summary', capture_live_text=True)
         self.assertEqual(result['evaluated_outputs'], 90)
@@ -250,7 +293,9 @@ class RunnerTests(unittest.TestCase):
         bodies.extend([b'[]', b'null', b'<html>error</html>', b'\xff',
                        b'{"source":"fallback","source":"ai"}', b'{"summary":NaN}'])
         for body in bodies:
-            with self.subTest(body=body), patch('evals.run_evals.urlopen', return_value=io.BytesIO(body)):
+            with self.subTest(body=body), \
+                 patch.dict(os.environ, {'XG_ACCESS_TOKEN': 'test-token'}), \
+                 patch('evals.run_evals.urlopen', return_value=io.BytesIO(body)):
                 with self.assertRaises(LiveProvenanceError) as raised:
                     live_summary('http://localhost:8000/api/ai/match-summary/', self.examples[0])
                 self.assertEqual(raised.exception.attempt, {'outcome': 'invalid_contract'})
@@ -274,7 +319,9 @@ class RunnerTests(unittest.TestCase):
         responses[8] = URLError(ConnectionRefusedError(private_detail))
         responses[10] = io.BytesIO(private_detail.encode())
         responses[12] = self.ai_response(self.text('MS-03') + ' A red card caused the loss.')
-        with patch.dict(os.environ, {}, clear=True), \
+        with patch.dict(
+            os.environ, {'XG_ACCESS_TOKEN': 'test-token'}, clear=True
+        ), \
              patch('evals.run_evals.urlopen', side_effect=responses):
             result = run(mode='live', backend_url='https://example.com/api', capture_live_text=True)
 
@@ -304,7 +351,9 @@ class RunnerTests(unittest.TestCase):
     def test_live_classifies_direct_timeout_and_read_failure(self):
         for error, expected in [(TimeoutError('private detail'), 'timeout'),
                                 (ConnectionResetError('private detail'), 'transport_error')]:
-            with self.subTest(expected=expected), patch('evals.run_evals.urlopen', side_effect=error):
+            with self.subTest(expected=expected), \
+                 patch.dict(os.environ, {'XG_ACCESS_TOKEN': 'test-token'}), \
+                 patch('evals.run_evals.urlopen', side_effect=error):
                 with self.assertRaises(LiveProvenanceError) as raised:
                     live_summary('https://example.com/api', self.examples[0])
                 self.assertEqual(raised.exception.attempt, {'outcome': expected})
