@@ -12,7 +12,7 @@ test('all 14 finals show the expected score, team xG, xGD and player totals', as
   await page.getByRole('button', { name: /Explore the demo workspace/ }).click()
   await page.getByRole('button', { name: /Upload CSV/ }).click()
   await page.locator('input[type=file]').setInputFiles(scoredShots)
-  await page.getByRole('button', { name: /Import into workspace/ }).click()
+  await page.getByRole('button', { name: /^Import into (?:demo|workspace)\b/ }).click()
   await page.getByRole('button', { name: 'Match Summary' }).click()
   const matchSelector = page.getByRole('combobox', { name: 'Match', exact: true })
   await expect(matchSelector.locator('option')).toHaveCount(14)
