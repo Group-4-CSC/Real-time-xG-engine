@@ -53,7 +53,7 @@ for collection_name, documents in COLLECTION_NAMES.items():
         # MongoDB will create the collection if it doesn't exist when you first insert a document
         # Create an index to enforce uniqueness on the specified field   
         client[DATABASE_NAME][collection_name].create_index(INDEXES[collection_name], unique=True)
-        client[DATABASE_NAME][collection_name].insert_many(documents)
+        client[DATABASE_NAME][collection_name].insert_many(documents, ordered=False)
         print(f"Collection '{collection_name}' created in database '{DATABASE_NAME}'.")
        
     except BulkWriteError as e:
