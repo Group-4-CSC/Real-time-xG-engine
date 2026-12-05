@@ -81,19 +81,20 @@ test('signIn exposes a generic credential error without accepting fake email syn
   }
 })
 
-test('registration posts account details without the confirmation password', async () => {
+test('registration posts email and password and returns an authenticated session', async () => {
   const originalFetch = globalThis.fetch
   let called
   globalThis.fetch = async (url, options) => {
     called = { url, options }
-    return { ok: true, json: async () => ({ user: { email: 'coach@example.com' } }) }
+    return { ok: true, status: 201, json: async () => ({ token: 'signed-token', expires_in: 28800, user: { email: 'coach@example.com' } }) }
   }
   try {
-    await registerAccount({ fullName: ' Coach Example ', email: 'coach@example.com', password: 'test-password' })
+    const session = await registerAccount({ email: ' coach@example.com ', password: 'test-password' })
+    assert.equal(session.token, 'signed-token')
     assert.equal(called.url, 'http://localhost:8000/api/auth/register/')
     assert.equal(called.options.method, 'POST')
     assert.deepEqual(JSON.parse(called.options.body), {
-      full_name: 'Coach Example', email: 'coach@example.com', password: 'test-password',
+      email: 'coach@example.com', password: 'test-password',
     })
   } finally {
     globalThis.fetch = originalFetch
