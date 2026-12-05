@@ -322,3 +322,44 @@ results.
 Michael's human review is complete.
 Alejandro's independent review remains pending.
 Overall release readiness remains unconfirmed.
+
+## Final Integrated Regression Checklist
+
+Tester: Michael Sookpaul
+
+Execute after the remaining application changes are
+merged and deployed. Record the tested commit, date,
+actual results, and supporting evidence.
+
+| ID | Test | Expected Result | Status |
+|---|---|---|---|
+| TC-01 | Public website | Loads successfully | Pending |
+| TC-02 | Demo workspace | Opens without errors | Pending |
+| TC-03 | Sample dashboard | Correct goals, shots and xG | Pending |
+| TC-04 | Historical match selection | Correct match-specific statistics | Pending |
+| TC-05 | Dashboard aggregation | No unrelated match totals | Pending |
+| TC-06 | Live Gemini summary | Genuine AI response correctly labeled | Pending |
+| TC-07 | Provider failure | Correctly labeled fallback | Pending |
+| TC-08 | Shot Map | Correct markers and xG values | Pending |
+| TC-09 | Filters | Correct filtering and reset | Pending |
+| TC-10 | Valid CSV upload | Imports successfully | Pending |
+| TC-11 | Invalid CSV upload | Rejected with clear error | Pending |
+| TC-12 | MongoDB connection | Retrieves historical records | Pending |
+| TC-13 | Historical database coverage | 14 matches and 429 shots | Pending |
+| TC-14 | Summary grammar | Correct singular and plural wording | Pending |
+| TC-15 | Browser console | No unexpected application errors | Pending |
+
+### Final Evidence Requirements
+
+- Record the tested commit and deployment URL.
+- Capture dashboard and historical match screenshots.
+- Capture Shot Map and filtering screenshots.
+- Capture genuine AI and fallback response evidence.
+- Verify MongoDB historical records and xG coverage.
+- Record final automated regression results.
+- Capture the final application demonstration.
+- Prepare a backup demonstration recording.
+- Exclude credentials and sensitive configuration from evidence.
+
+All final regression tests remain pending until executed
+against the integrated application.
