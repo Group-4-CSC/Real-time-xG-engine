@@ -112,9 +112,13 @@ are not labeled prerecorded provider results.
 Wait until the server-side provider configuration and Joseph's safe diagnostic
 logging are ready. Record the backend commit, provider, model, prompt revision,
 settings and capture date. Then run the acceptance evaluation against the
-trusted backend:
+trusted backend. First sign in through `POST /api/auth/login/` with an existing
+team account and set the returned bearer token only in your local environment
+(never in a command, artifact, commit, or log):
 
 ```bash
+read -rsp "Paste private access token: " XG_ACCESS_TOKEN && echo
+export XG_ACCESS_TOKEN
 python -m evals.run_evals --mode live \
   --backend-url http://127.0.0.1:8000/api/ai/match-summary/ \
   --capture-live-text --output /path/to/local-evidence/live-results.json

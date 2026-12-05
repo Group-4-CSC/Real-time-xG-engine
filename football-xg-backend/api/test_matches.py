@@ -1,4 +1,5 @@
 from unittest.mock import MagicMock, patch
+from types import SimpleNamespace
 
 from django.test import SimpleTestCase
 from pymongo.errors import ServerSelectionTimeoutError
@@ -341,7 +342,11 @@ class MatchesFailureTests(MatchTestCase):
         ),
     )
     def test_database_failure_returns_safe_503(self, mock_fetch):
-        response = APIClient().get("/api/matches/")
+        client = APIClient()
+        client.force_authenticate(
+            user=SimpleNamespace(is_authenticated=True)
+        )
+        response = client.get("/api/matches/")
 
         self.assertEqual(response.status_code, 503)
         self.assertEqual(
