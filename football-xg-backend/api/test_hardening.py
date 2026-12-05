@@ -102,12 +102,27 @@ class ProductionSettingsTests(SimpleTestCase):
             values["CSRF_TRUSTED_ORIGINS"], ["https://app.example.com"]
         )
 
+    def test_production_allows_exact_loopback_development_origins(self):
+        origins = (
+            "http://localhost:5173,"
+            "http://127.0.0.1:5173,"
+            "https://group-4-csc.github.io"
+        )
+        result = load_settings(**{**self.GOOD, "CORS_ALLOWED_ORIGINS": origins})
+
+        self.assertEqual(result.returncode, 0, result.stderr[-400:])
+        values = json.loads(result.stdout)
+        self.assertEqual(values["CORS_ALLOWED_ORIGINS"], origins.split(","))
+
     def test_production_rejects_unsafe_configuration(self):
         unsafe = {
             "missing secret key": {"DJANGO_SECRET_KEY": ""},
             "short secret key": {"DJANGO_SECRET_KEY": "short"},
             "wildcard host": {"DJANGO_ALLOWED_HOSTS": "*"},
             "http cors origin": {"CORS_ALLOWED_ORIGINS": "http://app.example.com"},
+            "nonstandard loopback port": {
+                "CORS_ALLOWED_ORIGINS": "http://localhost:8000"
+            },
         }
         for name, override in unsafe.items():
             with self.subTest(name):
