@@ -117,7 +117,20 @@ jobs:
           npm run lint
       - name: Build the Pages demo with its repository base path
         working-directory: frontend
-        run: npm run build -- --base="/${GITHUB_REPOSITORY#*/}/"
+        # Production API settings come from repository variables (Settings >
+        # Secrets and variables > Actions > Variables), never from code.
+        # Unset = demo data and http://localhost:8000, the current behavior.
+        # VITE_API_BASE_URL must be the hosted backend's https:// origin.
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_MATCHES_SOURCE: ${{ vars.VITE_MATCHES_SOURCE }}
+        run: |
+          if [ -n "$VITE_API_BASE_URL" ] && [ "${VITE_API_BASE_URL#https://}" = "$VITE_API_BASE_URL" ]; then
+            echo "::error::VITE_API_BASE_URL must start with https:// (GitHub Pages cannot call an http:// API)"
+            exit 1
+          fi
+          echo "API base: ${VITE_API_BASE_URL:-<unset, demo mode>}  matches source: ${VITE_MATCHES_SOURCE:-<unset, demo data>}"
+          npm run build -- --base="/${GITHUB_REPOSITORY#*/}/"
       - name: Upload tested Pages artifact (trusted main pushes only)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
