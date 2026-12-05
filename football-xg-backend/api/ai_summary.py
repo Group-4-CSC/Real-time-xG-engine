@@ -8,6 +8,7 @@ import os
 import re
 import socket
 import uuid
+from time import sleep
 from urllib.parse import urlsplit
 
 from pathlib import Path
@@ -255,6 +256,8 @@ GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite"
 OPENAI_DEFAULT_BASE_URL = "https://api.openai.com/v1"
 OPENAI_DEFAULT_MODEL = "gpt-4o-mini"
 _LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+_RETRYABLE_PROVIDER_STATUSES = {502, 503, 504}
+_PROVIDER_RETRY_DELAY_SECONDS = 0.5
 
 
 def _provider_settings():
@@ -375,35 +378,40 @@ def generate_summary(stats):
         method="POST",
     )
 
-    try:
-        with urlopen(request, timeout=15) as response:
-            data = json.load(response)
+    for attempt in range(2):
+        try:
+            with urlopen(request, timeout=15) as response:
+                data = json.load(response)
+            break
 
-    except HTTPError as exc:
-        category = "rate_limit" if exc.code == 429 else "http_status"
-        _log_provider_failure(
-            category, request_id, provider, model, status=exc.code
-        )
-        raise AIProviderError(request_id, category) from None
-    except URLError as exc:
-        timed_out = isinstance(exc.reason, (TimeoutError, socket.timeout))
-        _log_provider_failure(
-            "timeout" if timed_out else "transport",
-            request_id,
-            provider,
-            model,
-        )
-        category = "timeout" if timed_out else "transport"
-        raise AIProviderError(request_id, category) from None
-    except (TimeoutError, socket.timeout):
-        _log_provider_failure("timeout", request_id, provider, model)
-        raise AIProviderError(request_id, "timeout") from None
-    except (OSError, UnicodeError):
-        _log_provider_failure("transport", request_id, provider, model)
-        raise AIProviderError(request_id, "transport") from None
-    except json.JSONDecodeError:
-        _log_provider_failure("malformed_json", request_id, provider, model)
-        raise AIProviderError(request_id, "malformed_json") from None
+        except HTTPError as exc:
+            if (
+                exc.code in _RETRYABLE_PROVIDER_STATUSES
+                and attempt == 0
+            ):
+                sleep(_PROVIDER_RETRY_DELAY_SECONDS)
+                continue
+            category = "rate_limit" if exc.code == 429 else "http_status"
+            _log_provider_failure(
+                category, request_id, provider, model, status=exc.code
+            )
+            raise AIProviderError(request_id, category) from None
+        except URLError as exc:
+            timed_out = isinstance(exc.reason, (TimeoutError, socket.timeout))
+            category = "timeout" if timed_out else "transport"
+            _log_provider_failure(
+                category, request_id, provider, model
+            )
+            raise AIProviderError(request_id, category) from None
+        except (TimeoutError, socket.timeout):
+            _log_provider_failure("timeout", request_id, provider, model)
+            raise AIProviderError(request_id, "timeout") from None
+        except (OSError, UnicodeError):
+            _log_provider_failure("transport", request_id, provider, model)
+            raise AIProviderError(request_id, "transport") from None
+        except json.JSONDecodeError:
+            _log_provider_failure("malformed_json", request_id, provider, model)
+            raise AIProviderError(request_id, "malformed_json") from None
 
     try:
         content = data["choices"][0]["message"]["content"]
