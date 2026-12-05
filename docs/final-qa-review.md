@@ -382,3 +382,82 @@ separately from genuine AI response accuracy.
 
 Overall live evaluation and release readiness remain
 unconfirmed pending final integrated verification.
+
+## December 4, 2026 — Post-integration regression and deployment status
+
+Test branch: `docs/sprint-3-final-readme`, revision `59b8135`, integrated
+with main revision `dc73c93` (PRs #75, #81, #83, #84, #87 and #88
+included). No application source code was modified by these QA checks.
+
+| Check | Local result |
+|---|---|
+| Django API including real bearer-auth tests | 89/89 PASS |
+| React/frontend unit tests | 46/46 PASS (twice) |
+| Playwright Chromium acceptance tests | 8/8 PASS |
+| Analytics tests | 54/54 PASS, plus 95 passing subtests |
+| Mock AI evaluation (15 golden cases, synthetic responses) | 90/90 PASS; release_ready=false |
+| Production Vite build | PASS |
+| React lint | 0 errors, 5 existing warnings |
+
+Total unique application tests: **197/197**; analytics subtests and
+90 mock evaluation outputs are reported separately, not added to this count.
+The first pytest collection attempt lacked `Analytics/` on the Python path;
+`PYTHONPATH="$PWD/Analytics:$PWD" python -m pytest Analytics -q`
+passed without modifying source files.
+
+Integration status: **merged** PR #81 dashboard aggregation fix;
+#83 Playwright acceptance in CI; #84 Pages build-time API variables;
+#87 genuine backend bearer authentication; #88 CSV import selector.
+PR #85 evaluator singular/plural compatibility also merged after the
+local regression snapshot. The corrected production API contract now
+requires existing backend-user credentials and a signed bearer token
+for `GET /api/matches/` and `POST /api/ai/match-summary/`.
+The public frontend/demo requires no backend account. Login mocking or
+browser test interception is not evidence of real production login.
+
+### Deployed verification after PR #84
+
+The `main` workflow for commit `f21453eb97762731a158064f88a8e94fda7e2566`
+completed successfully: Setup, Dependencies, Test, Browser, Eval,
+and Deploy all passed.
+
+- Workflow: https://github.com/Group-4-CSC/Real-time-xG-engine/actions/runs/47467588203
+- Pages URL: https://group-4-csc.github.io/Real-time-xG-engine/
+- Confirmed from GitHub Actions: production frontend artifact deployed.
+- **Not confirmed by independent post-#84 live-site inspection:** effective
+  `VITE_API_BASE_URL`/`VITE_MATCHES_SOURCE` build values, real user login,
+  bearer token access, Atlas readback, all 14 matches/429 shots in production,
+  real deployed Gemini response, or browser console health.
+- The separate manual frontend pass (7/8 categories, historical aggregation
+  partial) predates PR #84 and must not be labeled a post-#84 verification.
+  Recheck dashboard after the merged PR #81 fix; do not infer production
+  success from mocked/CI browser tests.
+
+### Requested prompt-injection and live provider disposition
+
+Jason's recorded Issue #63 assessment (`evals/golden/ISSUE_63_REVIEW.md`)
+validated all 15 fixture facts and the mocked prompt-injection cases:
+malicious team-name instructions were not forwarded to the provider,
+arbitrary attacker prose was rejected for fallback, and invalid control
+characters / xG totals were rejected with HTTP 400. Michael's separate
+December 2 **live Gemini** malicious-name test preserved the correct 2-1
+score. These narrow tests do not prove universal safety.
+
+The December 4 local **live Gemini** evaluation at `8198ad9` is completed:
+75/90 genuine provider summaries and 15/90 safe fallbacks (14 HTTP 503,
+one assessment validation failure). The restricted automated checker
+passed 75/75 genuine outputs and 32/32 available name-swap comparisons;
+13 comparisons were unavailable. Both Michael and Alejandro reported
+independent factuality/tone sign-off on the available responses.
+**Overall live evaluation: FAIL; release_ready=false.** This is distinct
+from the historical older-evaluator 37/90 result and from the separate
+mock 90/90 result. A production backend live Gemini check remains pending.
+
+### Next acceptance steps
+
+Independent manual verification is needed **on the deployed build after
+PR #84** with a real team account and separately hosted API, including
+JWT/bearer behavior, MongoDB contents and xG coverage, historical/dashboard
+aggregation, real Gemini versus fallback labels, and screenshots/demo video.
+The PR can be reviewed as truthful documentation before these steps,
+but **full deployed-system release sign-off is not claimed**.

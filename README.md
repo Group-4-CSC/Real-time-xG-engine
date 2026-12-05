@@ -24,7 +24,7 @@ Open the local Vite address printed by the command. Choose **Explore the demo
 workspace**; no real account is needed. Match Summary, Shot Map, filters, and CSV
 preview/import run in browser memory using sample or uploaded data. Refreshing
 resets the demo. Imported xG values are displayed; the frontend does not calculate
-new xG or persist records to MongoDB. Demo login is not secure authentication.
+new xG or persist records to MongoDB. The demo workspace does not require a backend account and is not backend authentication. Live match data and AI summaries use real backend login with a signed bearer token (PR #87).
 
 For Windows PowerShell, run `py -3.12 -m venv Analytics/.venv`, then call
 `.\Analytics\.venv\Scripts\python.exe` instead of activating the environment.
@@ -97,7 +97,7 @@ for verified PR approvals, remaining gaps, and the browser smoke-check scope.
 ## CI/CD and deployment
 
 One workflow, [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml), runs on
-**every push** and **every pull request targeting main**. Its five jobs are:
+**every push** and **every pull request targeting main**. Its core jobs are Setup, Dependencies, Test, Eval, Browser, and Deploy:
 
 1. **Setup** — select Python 3.12/Node 24 and verify manifests.
 2. **Dependencies** — install/check Python dependencies and run frozen `npm ci`.
@@ -106,8 +106,10 @@ One workflow, [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml), runs
    tests/lint, and a Pages-compatible build. No failing command is ignored.
    Prerequisite failure also fails this required check instead of skipping it.
 4. **Eval** — runs offline AI evaluation checks without live provider credentials.
-5. **Deploy** — only a successful **push to main** deploys the exact tested
+5. **Browser** — runs Playwright Chromium browser acceptance checks, informational/non-required while stability is monitored (PR #83); it does not call a real AI provider.
+6. **Deploy** — only a successful **push to main** deploys the exact tested
    frontend artifact to GitHub Pages. Feature pushes and all PRs skip deployment.
+   The build reads public repository variables `VITE_API_BASE_URL` and `VITE_MATCHES_SOURCE` when configured (PR #84); neither variable contains credentials.
 
 Jobs run on separate machines: dependency caches save download time, but the
 Test job still installs its dependencies. Ordinary jobs have read-only contents
@@ -115,9 +117,7 @@ permissions; only Deploy receives `pages: write` and `id-token: write`. Actions
 are pinned to inspected commit SHAs. The workflow never uses `pull_request_target`
 and never supplies production credentials to PR code.
 
-**Pages hosts only the React demo. It does not host Django, MongoDB, Python xG
-inference, or a real AI service.** The summary's unavailable message is expected
-on Pages; sample data, map, dashboard, and CSV interaction remain functional.
+**Pages hosts only React; it never hosts Django, MongoDB, Python xG inference, or a Gemini service.** Following merged PR #84, the Pages build can be configured to call a separately hosted HTTPS Django API using the public build-time repository variables `VITE_API_BASE_URL` and `VITE_MATCHES_SOURCE`. When those are unset or the backend is unavailable, the sample/demo workspace continues to work. A successful Pages build does not by itself establish that a hosted backend, authentication, MongoDB, or live Gemini is reachable.
 No custom hosting token is required: deployment uses GitHub's short-lived
 `GITHUB_TOKEN`/OIDC credentials, scoped to the Deploy job.
 
@@ -125,7 +125,7 @@ Administrator: enable Actions and set **Settings → Pages → Build and deploym
 Source: GitHub Actions**. After approved merge, the main push deploys the artifact.
 Read the verified public URL from the Deploy job's `github-pages` environment and
 test it while signed out before submitting.
-### Verified Deployment (November 8, 2026)**
+### Historical verified demo deployment (November 8, 2026)
 
 The GitHub Actions workflow successfully completed all four stages: Setup, Dependencies, Test, and Deploy, following the merge of pull request #23 into main.
 
@@ -135,7 +135,7 @@ The deployed React application was tested without signing into GitHub. The demo 
 
 The Shot Map was also tested successfully. Filtering by Farmingdale State reduced the displayed shots from 8 to 4, with 2 goals and 0.84 xG.
 
-GitHub Pages hosts the React frontend demo only. The Django backend, MongoDB database, and live AI functionality are not included in this deployment.
+That historical November 8 deployment contained the React demo only. Later PR #84 added configurable frontend-to-API URLs at build time; the presence and health of a separately deployed Django backend still require independent verification.
 
 For a local preview of the Pages build, run
 `npm run preview -- --base=/Real-time-xG-engine/` in `frontend/` and open `/Real-time-xG-engine/` on that server.
@@ -376,7 +376,7 @@ xG Insights is a client-server web application with a layered backend.
 - **Database:** MongoDB Atlas with two collections, `matchCollection` and `shotCollection`, linked by `match_id`. The CSVs define the intended records; this checkout does not provide an ingestion endpoint, and live Atlas contents/connectivity have not been verified.
 - **Data pipeline:** `Analytics/Data/Data_Cleaning.py` turns StatsBomb JSON into clean CSV files in the shared shot format. This runs offline, not as part of the web app.
 
-**Current flow:** the React app works on local CSV data. The Django API can calculate xG for a shot through `POST /api/xg/calculate/`, but the React app does not send shots to it yet.
+**Current flow:** the React app supports the browser-local demo/CSV workflow and an optional live-matches mode that reads from the authenticated Django `GET /api/matches/` API. The AI summary component also calls the authenticated backend. Django can calculate xG for a shot through `POST /api/xg/calculate/`; browser-local CSV import itself does not persist shots or submit an ingestion job.
 
 **Planned flow:** the React app sends uploaded shots to the Django API, the API calls the analytics package to calculate xG, and the result is stored in MongoDB and returned to the browser as JSON.
 
@@ -386,7 +386,8 @@ xG Insights is a client-server web application with a layered backend.
 - `GET /api/health/` checks that the API is running. Built.
 - `POST /api/xg/calculate/` validates a shot and returns its xG. Built.
 - `POST /api/ai/match-summary/` validates match statistics and returns live AI-assisted summary text or a deterministic fallback.
-- `GET /api/matches/` returns MongoDB matches and associated shots. Implemented through PR #78.
+- `GET /api/matches/` returns MongoDB matches and associated shots with a valid signed bearer token. Implemented through PR #78; protected by merged PR #87.
+- `POST /api/auth/login/` authenticates an existing active backend user and returns a signed bearer token (merged PR #87). Backend self-registration is not available; the public demo needs no token.
 - `GET /api/matches/<id>/` returns a match with its shots. Planned.
 - CSV upload endpoint that validates, calculates xG, and stores shots. Planned. For now, CSV files are validated and previewed in the browser only.
 
@@ -404,13 +405,13 @@ The project uses four categories of test. Each can be run from the command line.
 - Run: `py -m unittest discover -s Analytics -p "test_*.py"`
 - Examples: a shot at the penalty spot gives a distance of 11.0 m and an angle of about 36.8 degrees; a shot outside the box returns `None`, not 0; `x = 101` raises an error; the same shot as a goal or a save gets the same xG.
 
-**2. Integration tests.** Check the API together with the analytics code: input validation, status codes, xG, AI fallback behavior, and prompt-injection boundaries. December 2 integrated regression passed 64 API tests, and subsequent PR #75 testing passed 79 API tests; see the current validation above.
+**2. Integration tests.** Check the API together with the analytics code: input validation, status codes, xG, AI fallback behavior, and prompt-injection boundaries. December 2 integrated regression passed 64 API tests, subsequent PR #75 testing passed 79 API tests, and December 4 final local regression passed 89/89 API tests including authentication; see the dated evidence below.
 - Run: `cd football-xg-backend` then `python manage.py test api`
 - Examples: `POST /api/xg/calculate/` with `x = 101` returns HTTP 400; a valid in-box shot returns HTTP 200 with an `xg` between 0 and 1.
 
 **3. Build and lint checks (frontend).** Check that the frontend compiles and has no lint errors.
 - Run: `cd frontend` then `npm run lint` and `npm run build`
-- December 2 regression testing passed 41 frontend tests and 5 Playwright browser tests.
+- December 2 regression testing passed 41 frontend tests and 5 Playwright browser tests. December 4 local regression after PRs #83/#87/#88 passed 46 frontend tests and 8 Playwright browser tests.
 
 **4. System and acceptance tests (manual).** Check the whole workflow as a user would. The team runs these before each demo, using `PROTOTYPE_TESTING_CHECKLIST.md`.
 - Upload a CSV with a missing column: the error names the column and nothing is imported.
@@ -479,7 +480,7 @@ Gemini was successfully tested locally on December 2 and December 4, 2026.
 The updated provider configuration passed all 79 backend tests.
 OpenAI remains an alternative when explicitly selected with AI_PROVIDER=openai
 and configured with its own server-side credentials.
-Final integrated Gemini regression testing remains pending.
+Local integrated regression testing after PRs #75, #81, #83, #84, #87 and #88 passed. Genuine deployed Gemini/backend integration remains pending independent verification.
 
 ### Real vs. Demo Data (Issue #54)
 
@@ -509,7 +510,9 @@ and communication with the AI provider.
 Live AI and database functionality require a separately running,
 accessible backend with valid server-side configuration.
 
-Final deployed backend and database verification remain pending.
+Live match data and AI summaries require a real backend account and `Authorization: Bearer <token>` (PR #87); the public demo remains accessible without backend credentials. Following PR #84, configure the Pages frontend to use a separately hosted HTTPS backend through GitHub Actions repository variables, not with provider API keys in Vite variables.
+
+The main-branch CI workflow at commit `f21453eb` passed Setup, Dependencies, Test, Browser, Eval and Deploy on December 4, 2026 (Eastern time): https://github.com/Group-4-CSC/Real-time-xG-engine/actions/runs/47467588203 . This confirms a successful Pages deployment job, **not** an independent manual post-#84 verification of real-backend login, `/api/matches/`, MongoDB, or Gemini. Those deployed integrations remain pending.
 
 ### AI Inputs and Outputs
 
@@ -583,8 +586,7 @@ Independent QA on December 2, 2026 established:
 - All 40 frontend unit tests passed.
 - Mock evaluation passed all 90 outputs across 15 cases.
 
-The initial live evaluation passed 37 of 90 output checks. However,
-the original evaluator did not distinguish deterministic fallback
+**Historical December 2 evaluation with the older evaluator:** 37 of 90 output checks passed. This is old, superseded evaluator evidence, **not** a genuine-AI accuracy or provider success rate. The original evaluator did not distinguish deterministic fallback
 responses from genuine AI responses. These results cannot establish
 the factual accuracy rate of genuine Gemini responses.
 
@@ -626,9 +628,8 @@ December 2 testing on commit `ceda826` passed:
 - Production frontend build.
 - Lint with zero errors and five warnings.
 
-December 4 deployed frontend testing passed seven of eight
-test categories. Historical data integration received a partial
-pass because of incorrect dashboard aggregation across matches.
+December 4 **pre-#84** deployed frontend manual testing passed seven of eight
+categories. Historical data integration received a partial pass because of incorrect dashboard aggregation across matches. The dashboard fix in merged PR #81 and its follow-up behavior have **not** been independently retested on the post-#84 deployed build. PRs #83 (browser acceptance), #84 (Pages/API build config), #87 (backend authentication), and #88 (CSV selector fix) are merged; these merges are not manual production acceptance evidence.
 
 Individual historical match statistics were correct for the
 tested Juventus versus Real Madrid match.
@@ -658,7 +659,7 @@ did not alter the tested statistical claims.
 This demonstrates protection against the tested input, not universal
 resistance to prompt injection.
 
-Additional evidence is documented in `evals/golden/ISSUE_63_REVIEW.md`.
+Jason's recorded Issue #63 assessment in `evals/golden/ISSUE_63_REVIEW.md` recomputed all 15 golden fixtures and tested mocked injection: the malicious team name was excluded from provider input, attacker-directed extra prose was rejected with a deterministic fallback, and newline names/invalid xG were rejected with HTTP 400. The separate December 2 live Gemini test also retained the verified score despite a malicious display name. These are bounded tests, not proof of universal prompt-injection resistance.
 
 ### AI-Use Disclosure
 
@@ -682,11 +683,12 @@ should not replace the underlying verified match statistics.
 
 ### Known Limitations and Remaining Work
 
-- Gemini integration through PR #75 is merged; final regression testing remains pending.
+- Gemini integration through PR #75 is merged; 89 backend tests and the full local regression passed. Independent production Gemini verification remains pending.
 - Provider-error diagnostics and credential isolation passed testing on PR #75.
 - Intermittent Gemini provider failures remain an availability limitation.
 - Corrected live evaluation completed. Michael's independent factuality and tone review passed; Alejandro's independent review also passed.
-- Historical dashboard aggregation fix (PR #81) requires deployed regression testing.
+- PRs #81 (dashboard), #83 (browser acceptance), #84 (Pages/API config), #87 (real backend authentication), #88 (CSV import selector) and #85 (singular/plural evaluator compatibility) are merged. Post-#84 deployed behavior still needs independent manual verification.
+- Local December 4 integrated testing: 54/54 analytics tests (plus 95 subtests), 89/89 backend, 46/46 frontend, 8/8 browser = 197/197 application tests; mock evaluator 90/90 synthetic outputs; build passed and lint found zero errors/five existing React warnings.
 - Final MongoDB and deployed application verification.
 - Final screenshots and demonstration recording.
 
