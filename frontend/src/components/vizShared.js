@@ -93,10 +93,3 @@ export function xgScopeLabel(...groups) {
   return groups.some(g => g.unsupported > 0) ? 'supported shots only' : 'some shots pending'
 }
 export const formatSigned = v => (v === null ? 'xG pending' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}`)
-
-// Derived comparisons are unavailable when no shots have predictions; only pending shots are pending.
-export function comparisonText(value, ...groups) {
-  if (value !== null) return formatSigned(value)
-  if (groups.some(g => g.shots === 0 || (g.xg === null && g.pending === 0))) return '–'
-  return groups.some(g => g.xg === null && g.pending > 0) ? 'xG pending' : '–'
-}

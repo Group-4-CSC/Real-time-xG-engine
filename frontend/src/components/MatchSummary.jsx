@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import './viz.css'
-import { HALF_OPTIONS, comparisonText, coverageText, formatSigned, formatXg, hasXg, periodMatches, shotKey, statsFor, teamColors, xgScopeLabel, xgStatus, xgText } from './vizShared.js'
+import { HALF_OPTIONS, coverageText, formatSigned, formatXg, hasXg, periodMatches, shotKey, statsFor, teamColors, xgScopeLabel, xgStatus, xgText } from './vizShared.js'
 import Marker from './Marker.jsx'
 import AIMatchSummary from './AIMatchSummary.jsx'
 
@@ -131,13 +131,13 @@ export default function MatchSummary({ shots, homeTeam, onOpenShotMap, onBack })
     <div className="viz-kpis">
       <article className="viz-kpi"><h3>Expected goals (xG){scope && <small className="viz-scope"> · {scope}</small>}</h3><div className="viz-kpi-row"><div><span><i className="viz-swatch" style={{ background: colors[home] }} />{home}</span><strong>{xgText(h)}</strong>{coverageText(h) && <small className="viz-cover">{coverageText(h)}</small>}</div><div><span>{away && <i className="viz-swatch" style={{ background: colors[away] }} />}{away ?? 'Opponent'}</span><strong>{xgText(a)}</strong>{coverageText(a) && <small className="viz-cover">{coverageText(a)}</small>}</div></div></article>
       <article className="viz-kpi"><h3>Shots</h3><div className="viz-kpi-row"><div><span><i className="viz-swatch" style={{ background: colors[home] }} />{home}</span><strong>{h.shots}</strong></div><div><span>{away && <i className="viz-swatch" style={{ background: colors[away] }} />}{away ?? 'Opponent'}</span><strong>{a.shots}</strong></div></div></article>
-      <article className="viz-kpi"><h3>Goals minus xG{scope && <small className="viz-scope"> · {scope}</small>}</h3><div className="viz-kpi-row"><div><span><i className="viz-swatch" style={{ background: colors[home] }} />{home}</span><strong>{comparisonText(diff(h.goalsCalc, h.xg), h)}</strong></div><div><span>{away && <i className="viz-swatch" style={{ background: colors[away] }} />}{away ?? 'Opponent'}</span><strong>{comparisonText(diff(a.goalsCalc, a.xg), a)}</strong></div></div></article>
+      <article className="viz-kpi"><h3>Goals minus xG{scope && <small className="viz-scope"> · {scope}</small>}</h3><div className="viz-kpi-row"><div><span><i className="viz-swatch" style={{ background: colors[home] }} />{home}</span><strong>{formatSigned(diff(h.goalsCalc, h.xg))}</strong></div><div><span>{away && <i className="viz-swatch" style={{ background: colors[away] }} />}{away ?? 'Opponent'}</span><strong>{formatSigned(diff(a.goalsCalc, a.xg))}</strong></div></div></article>
     </div>
 
     <section className="card">
       <h2>xG differential (xGD){scope && <small className="viz-scope"> · {scope}</small>}</h2>
       <div className="viz-xgd">
-        <div className="value">{comparisonText(xgd, h, a)}</div>
+        <div className="value">{formatSigned(xgd)}</div>
         <p>{xgd === null ? 'xGD needs an xG value for at least one shot from each team.' : `${better} xGD is ${home}'s xG minus ${away ?? 'the opponent'}'s xG.`}</p>
         {xgd !== null && <svg viewBox="0 0 320 40" role="img" aria-label={`xGD ${formatSigned(xgd)}, favoring ${xgd >= 0 ? home : away}`}>
           <line x1="160" x2="160" y1="4" y2="36" stroke="#8a8984" strokeWidth="1.5" />
