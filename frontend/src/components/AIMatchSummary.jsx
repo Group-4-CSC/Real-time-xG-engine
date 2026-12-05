@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getAiMatchSummary } from '../api.js'
 import { loadAiSummary } from '../utils/aiSummary.js'
 
-export default function AIMatchSummary({ matchId, half, teams }) {
+export default function AIMatchSummary({ matchId, half, teams, token }) {
   const teamsKey = JSON.stringify(teams)
   const requestKey = JSON.stringify([matchId, half, teamsKey])
   const valid = Boolean(matchId && Array.isArray(teams) && teams.length === 2
@@ -20,7 +20,11 @@ export default function AIMatchSummary({ matchId, half, teams }) {
       teams: JSON.parse(teamsKey),
     }
 
-    loadAiSummary(payload, getAiMatchSummary, controller.signal)
+    loadAiSummary(
+      payload,
+      (stats, options) => getAiMatchSummary(stats, { ...options, token }),
+      controller.signal,
+    )
       .then(next => {
         if (!controller.signal.aborted) setResult({ ...next, key: requestKey, retryCount })
       })
@@ -38,7 +42,7 @@ export default function AIMatchSummary({ matchId, half, teams }) {
       })
 
     return () => controller.abort()
-  }, [matchId, half, teamsKey, requestKey, valid, retryCount])
+  }, [matchId, half, teamsKey, requestKey, valid, retryCount, token])
 
   const current = result?.key === requestKey && result?.retryCount === retryCount
   const loading = valid && !current
