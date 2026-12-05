@@ -180,6 +180,7 @@ class MatchesPayloadTests(MatchTestCase):
             [
                 shot(
                     id=7,
+                    body_part="right_foot",
                     xg=0.4,
                     xg_status="calculated",
                     statsbomb_xg=0.31,
@@ -193,7 +194,7 @@ class MatchesPayloadTests(MatchTestCase):
                     period=2,
                     minute=80,
                     outcome="saved",
-                    **OUTSIDE_BOX,
+                    **{**OUTSIDE_BOX, "body_part": "head"},
                 ),
             ],
         )
@@ -214,6 +215,7 @@ class MatchesPayloadTests(MatchTestCase):
                             "x": 90,
                             "y": 50,
                             "outcome": "goal",
+                            "body_part": "right_foot",
                             "xg": 0.4,
                             "xg_status": "calculated",
                             "statsbomb_xg": 0.31,
@@ -234,6 +236,7 @@ class MatchesPayloadTests(MatchTestCase):
                             "x": 40,
                             "y": 50,
                             "outcome": "saved",
+                            "body_part": "head",
                             "xg": None,
                             "xg_status": "unsupported",
                             "statsbomb_xg": None,
