@@ -32,12 +32,12 @@ export function signIn(email, password) {
   })
 }
 
-// Proposed registration contract; enable only after the backend is ready.
-export function registerAccount({ fullName, email, password }) {
+// Registration follows the same session contract as login (PR #91).
+export function registerAccount({ email, password }) {
   return request('/api/auth/register/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ full_name: fullName.trim(), email: email.trim(), password }),
+    body: JSON.stringify({ email: email.trim(), password }),
   })
 }
 
