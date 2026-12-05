@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import UploadCSV from './pages/UploadCSV.jsx'
 import MatchSummary from './components/MatchSummary.jsx'
@@ -15,6 +16,7 @@ export default function App() {
   const [email, setEmail] = useState(() => sessionStorage.getItem('xg_user_email') || '')
   const [password, setPassword] = useState('')
   const [loginError, setLoginError] = useState('')
+  const [registrationNotice, setRegistrationNotice] = useState('')
   const [loginLoading, setLoginLoading] = useState(false)
   const [authToken, setAuthToken] = useState(() => sessionStorage.getItem('xg_access_token') || '')
   const [workspaceMode, setWorkspaceMode] = useState(() => sessionStorage.getItem('xg_access_token') ? 'authenticated' : 'none')
@@ -61,6 +63,7 @@ export default function App() {
     if (!email.trim() || !password) return setLoginError('Enter an email and password.')
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return setLoginError('Enter a valid email address.')
     setLoginError('')
+    setRegistrationNotice('')
     setLoginLoading(true)
     try {
       const session = await signIn(email, password)
@@ -123,9 +126,21 @@ export default function App() {
     setPreview(sampleShots); setFileName('sample_shots.csv'); setUploadError(''); setUploadRowErrors([])
   }
 
+  if (page === 'register') return <Register
+    onBack={() => setPage('login')}
+    onSuccess={registeredEmail => {
+      setEmail(registeredEmail)
+      setPassword('')
+      setLoginError('')
+      setRegistrationNotice('Account created. Log in with your new credentials.')
+      setPage('login')
+    }}
+  />
+
   if (page === 'login') return <Login
     email={email} setEmail={setEmail} password={password} setPassword={setPassword}
     loginError={loginError} loginLoading={loginLoading} onLogin={login} onDemo={openDemo}
+    registrationNotice={registrationNotice} onRegister={() => { setPassword(''); setLoginError(''); setRegistrationNotice(''); setPage('register') }}
   />
 
   return <div className="app-shell">
