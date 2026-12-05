@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { coverageText, formatSigned, outcomeLabel, periodMatches, shotKey, statsFor, teamColors, xgCellText, xgScopeLabel, xgStatus } from './vizShared.js'
+import { comparisonText, coverageText, formatSigned, outcomeLabel, periodMatches, shotKey, statsFor, teamColors, xgCellText, xgScopeLabel, xgStatus } from './vizShared.js'
 
 test('US-2.2: supported team xG totals disclose unsupported shots', () => {
   const stats = statsFor([
@@ -73,4 +73,17 @@ test('US-6.1: shot map labels every outcome type', () => {
 test('US-6.1: shot map gives each shot a unique key within its match', () => {
   assert.equal(shotKey({ match_id: 18245, id: 7 }), '18245-7')
   assert.notEqual(shotKey({ match_id: 18245, id: 7 }), shotKey({ match_id: 18245, id: 8 }))
+})
+
+test('derived xG comparisons distinguish empty, unsupported and pending shots', () => {
+  const empty = statsFor([])
+  const unsupported = statsFor([{ xg: null, xg_status: 'unsupported' }])
+  const pending = statsFor([{ xg: null }])
+  const calculated = statsFor([{ xg: 0.4 }])
+  assert.equal(comparisonText(null, empty), '–')
+  assert.equal(comparisonText(null, unsupported), '–')
+  assert.equal(comparisonText(null, pending), 'xG pending')
+  assert.equal(comparisonText(null, calculated, empty), '–')
+  assert.equal(comparisonText(null, calculated, pending), 'xG pending')
+  assert.equal(comparisonText(0, calculated), '0.00')
 })
