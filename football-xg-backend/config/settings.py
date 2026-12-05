@@ -137,6 +137,9 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django_mongodb_backend.fields.ObjectIdAutoField"
 
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "api.authentication.SignedTokenAuthentication",
+    ],
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
@@ -150,6 +153,7 @@ REST_FRAMEWORK = {
     # workers, configure a shared cache so the limits apply across all of them.
     "DEFAULT_THROTTLE_RATES": {
         "anon": os.getenv("API_RATE_LIMIT", "120/min"),
+        "login": os.getenv("AUTH_LOGIN_RATE_LIMIT", "10/min"),
         # Every call to the AI endpoint can cost provider quota, so it has a
         # short burst limit and a daily cap in addition to the default.
         "ai_burst": os.getenv("AI_RATE_LIMIT_BURST", "6/min"),

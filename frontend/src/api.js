@@ -5,19 +5,41 @@ import { sampleShots } from './data/mockShots.js'
 const API_BASE = (import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')
 
 async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE}${path}`, options)
-  if (!response.ok) throw new Error(`API request failed (${response.status}): ${path}`)
+  const headers = { ...(options.headers || {}) }
+  if (options.token) headers.Authorization = `Bearer ${options.token}`
+  const requestOptions = { ...options }
+  delete requestOptions.token
+  requestOptions.headers = headers
+  const response = await fetch(`${API_BASE}${path}`, requestOptions)
+  if (!response.ok) {
+    let detail = ''
+    try {
+      const body = await response.json()
+      detail = body?.detail || Object.values(body || {}).flat().find(Boolean) || ''
+    } catch { /* Keep the status-based error if the response is not JSON. */ }
+    const error = new Error(detail || `API request failed (${response.status}): ${path}`)
+    error.status = response.status
+    throw error
+  }
   return response.json()
 }
 
-// Available backend foundation; not yet invoked by the demo UI.
-// Sprint 3: send only aggregate match statistics, not player names or API keys.
-export function getAiMatchSummary(stats, { signal } = {}) {
+export function signIn(email, password) {
+  return request('/api/auth/login/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
+}
+
+// Send only aggregate match statistics, not player names or API keys.
+export function getAiMatchSummary(stats, { signal, token } = {}) {
   return request('/api/ai/match-summary/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(stats),
     signal,
+    token,
   })
 }
 
@@ -30,17 +52,16 @@ export function calculateXg(shot) {
   })
 }
 
-// Planned endpoint: use once Joseph confirms its response structure.
+// Planned endpoint; there is no single-match route yet.
 export function getMatch(matchId) {
   return request(`/api/matches/${encodeURIComponent(matchId)}/`)
 }
 
 // CSV upload endpoint is intentionally not invented here; Joseph has not finalized it.
 
-// The backend does not expose /api/matches/ yet. Use grouped demo shots by
-// default, then pass { useMock: false } when the endpoint is available.
-export async function getMatches({ useMock = true } = {}) {
-  if (!useMock) return request('/api/matches/')
+// Use grouped demo shots by default; live mode requires a bearer token.
+export async function getMatches({ useMock = true, token } = {}) {
+  if (!useMock) return request('/api/matches/', { token })
 
   const matches = new Map()
   for (const shot of sampleShots) {

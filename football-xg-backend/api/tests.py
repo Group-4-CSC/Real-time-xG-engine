@@ -4,6 +4,7 @@ import json
 import os
 
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
@@ -244,6 +245,9 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         provider_env.start()
         self.addCleanup(provider_env.stop)
         self.client = APIClient()
+        self.client.force_authenticate(
+            user=SimpleNamespace(is_authenticated=True, pk="test-user")
+        )
 
         self.url = "/api/ai/match-summary/"
 
