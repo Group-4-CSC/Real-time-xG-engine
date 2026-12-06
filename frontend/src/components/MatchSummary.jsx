@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import './viz.css'
-import { HALF_OPTIONS, comparisonText, coverageText, formatSigned, formatXg, hasXg, periodMatches, shotKey, statsFor, teamColors, xgScopeLabel, xgStatus, xgText } from './vizShared.js'
+import { halfOptionsFor, comparisonText, coverageText, formatSigned, formatXg, hasXg, periodMatches, shotKey, statsFor, teamColors, xgScopeLabel, xgStatus, xgText } from './vizShared.js'
 import Marker from './Marker.jsx'
 import AIMatchSummary from './AIMatchSummary.jsx'
 
@@ -63,7 +63,10 @@ export default function MatchSummary({ shots, homeTeam, authToken, onOpenShotMap
   const home = teams.includes(homeTeam) ? homeTeam : teams[0]
   const away = teams.find(t => t !== home)
 
-  const filtered = useMemo(() => matchShots.filter(s => periodMatches(s.period, half)), [matchShots, half])
+  const halfOptions = useMemo(() => halfOptionsFor(matchShots), [matchShots])
+  // A half that this match does not have (e.g. extra time in a 90-minute final) falls back to the full match.
+  const activeHalf = halfOptions.some(o => o.value === half) ? half : 'all'
+  const filtered = useMemo(() => matchShots.filter(s => periodMatches(s.period, activeHalf)), [matchShots, activeHalf])
   const full = { home: statsFor(matchShots.filter(s => s.team === home)), away: statsFor(matchShots.filter(s => s.team === away)) }
   const h = statsFor(filtered.filter(s => s.team === home))
   const a = statsFor(filtered.filter(s => s.team === away))
@@ -96,12 +99,12 @@ export default function MatchSummary({ shots, homeTeam, authToken, onOpenShotMap
     </div>
     <div className="viz-filters" style={{ marginBottom: 0 }}>
       {matchIds.length > 1 && <label>Match<select value={currentMatch} onChange={e => setMatchId(e.target.value)}>{matchIds.map(m => <option key={m} value={m}>{m}</option>)}</select></label>}
-      <label>Half<select value={half} onChange={e => setHalf(e.target.value)}>{HALF_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
+      <label>Half<select value={activeHalf} onChange={e => setHalf(e.target.value)}>{halfOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
     </div></div>
 
     <AIMatchSummary
   matchId={currentMatch}
-  half={half}
+  half={activeHalf}
   token={authToken}
   teams={[
     {

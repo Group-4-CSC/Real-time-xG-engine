@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { comparisonText, coverageText, formatSigned, outcomeLabel, periodMatches, shotKey, statsFor, teamColors, xgCellText, xgScopeLabel, xgStatus } from './vizShared.js'
+import { AI_SUMMARY_HALVES, comparisonText, halfOptionsFor, coverageText, formatSigned, outcomeLabel, periodMatches, shotKey, statsFor, teamColors, xgCellText, xgScopeLabel, xgStatus } from './vizShared.js'
 
 test('US-2.2: supported team xG totals disclose unsupported shots', () => {
   const stats = statsFor([
@@ -86,4 +86,16 @@ test('derived xG comparisons distinguish empty, unsupported and pending shots', 
   assert.equal(comparisonText(null, calculated, empty), '–')
   assert.equal(comparisonText(null, calculated, pending), 'xG pending')
   assert.equal(comparisonText(0, calculated), '0.00')
+})
+
+test('halfOptionsFor offers extra time only when the match has period 3+ shots', () => {
+  const regular = [{ period: 1 }, { period: 2 }]
+  const extra = [{ period: 1 }, { period: 2 }, { period: 3 }]
+  assert.deepEqual(halfOptionsFor(regular).map(o => o.value), ['all', '1', '2'])
+  assert.deepEqual(halfOptionsFor(extra).map(o => o.value), ['all', '1', '2', 'et'])
+})
+
+test('AI summaries are requested only for halves the backend accepts', () => {
+  assert.deepEqual(AI_SUMMARY_HALVES, ['all', '1', '2'])
+  assert.equal(AI_SUMMARY_HALVES.includes('et'), false)
 })

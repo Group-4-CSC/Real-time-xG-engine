@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getAiMatchSummary } from '../api.js'
-import { loadAiSummary } from '../utils/aiSummary.js'
+import { fallbackText, loadAiSummary } from '../utils/aiSummary.js'
+import { AI_SUMMARY_HALVES } from './vizShared.js'
 
 export default function AIMatchSummary({ matchId, half, teams, token }) {
   const teamsKey = JSON.stringify(teams)
@@ -8,11 +9,12 @@ export default function AIMatchSummary({ matchId, half, teams, token }) {
   const valid = Boolean(matchId && Array.isArray(teams) && teams.length === 2
     && teams.every(team => Boolean(team.name)))
 
+  const aiSupported = AI_SUMMARY_HALVES.includes(half)
   const [result, setResult] = useState(null)
   const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
-    if (!valid) return
+    if (!valid || !aiSupported) return
     const controller = new AbortController()
     const payload = {
       match_id: matchId,
@@ -42,11 +44,19 @@ export default function AIMatchSummary({ matchId, half, teams, token }) {
       })
 
     return () => controller.abort()
-  }, [matchId, half, teamsKey, requestKey, valid, retryCount, token])
+  }, [matchId, half, teamsKey, requestKey, valid, aiSupported, retryCount, token])
 
+  const statsOnly = valid && !aiSupported
   const current = result?.key === requestKey && result?.retryCount === retryCount
-  const loading = valid && !current
-  const mode = current ? result.mode : null
+  const loading = valid && aiSupported && !current
+  const shown = statsOnly
+    ? {
+        text: fallbackText({ match_id: matchId, half, teams }),
+        mode: 'fallback',
+        message: 'AI summaries cover the full match and each half. Extra-time figures come from the verified match statistics.',
+      }
+    : result
+  const mode = statsOnly ? 'fallback' : current ? result.mode : null
 
   return (
     <section className="card" aria-label="AI Match Summary">
@@ -62,14 +72,14 @@ export default function AIMatchSummary({ matchId, half, teams, token }) {
         <p role="status" aria-live="polite">Generating the match summary...</p>
       ) : (
         <>
-          <p role="status" aria-live="polite">{result.text}</p>
-          {result.message && <p className="viz-note" role="alert">{result.message}</p>}
+          <p role="status" aria-live="polite">{shown.text}</p>
+          {shown.message && <p className="viz-note" role="alert">{shown.message}</p>}
         </>
       )}
       {mode === 'ai' && <p className="viz-note">
         AI-generated analysis of the selected match statistics. Check the figures above for accuracy.
       </p>}
-      {valid && <button className="secondary" type="button" disabled={loading}
+      {valid && aiSupported && <button className="secondary" type="button" disabled={loading}
         onClick={() => setRetryCount(count => count + 1)}>
         {loading ? 'Generating...' : 'Retry summary'}
       </button>}
