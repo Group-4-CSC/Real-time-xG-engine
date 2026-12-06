@@ -19,7 +19,7 @@ export const outcomeLabel = o => OUTCOME_LABELS[o] ?? o
 export const prettify = text => String(text ?? '').replace(/_/g, ' ')
 
 export const HALF_OPTIONS = [
-  { value: 'all', label: 'Full match' },
+  { value: 'all', label: 'Full time' },
   { value: '1', label: '1st half' },
   { value: '2', label: '2nd half' },
   { value: 'et', label: 'Extra time' },

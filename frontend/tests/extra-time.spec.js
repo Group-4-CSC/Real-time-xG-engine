@@ -18,7 +18,7 @@ test('Extra time is not offered for a match that ended in 90 minutes', async ({ 
   await openMatchSummary(page)
   await page.getByRole('combobox', { name: 'Match', exact: true }).selectOption('18244')
   const half = page.getByRole('combobox', { name: 'Half' })
-  await expect(half.locator('option')).toHaveText(['Full match', '1st half', '2nd half'])
+  await expect(half.locator('option')).toHaveText(['Full time', '1st half', '2nd half'])
 })
 
 test('Extra time shows verified statistics without calling the AI endpoint', async ({ page }) => {
@@ -30,7 +30,7 @@ test('Extra time shows verified statistics without calling the AI endpoint', asy
   await openMatchSummary(page)
   await page.getByRole('combobox', { name: 'Match', exact: true }).selectOption('18237')
   const half = page.getByRole('combobox', { name: 'Half' })
-  await expect(half.locator('option')).toHaveText(['Full match', '1st half', '2nd half', 'Extra time'])
+  await expect(half.locator('option')).toHaveText(['Full time', '1st half', '2nd half', 'Extra time'])
 
   await half.selectOption('et')
   const card = page.getByRole('region', { name: 'AI Match Summary' })
