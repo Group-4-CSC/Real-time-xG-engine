@@ -1,16 +1,26 @@
 
 from Analytics.xg_model import compute_xg
 from rest_framework import serializers
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.decorators import (
+    api_view,
+    permission_classes,
+    throttle_classes,
+)
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.throttling import AnonRateThrottle
+
+from .throttles import AIBurstThrottle, AIDailyThrottle, LoginThrottle
+from .auth import LoginSerializer, RegistrationSerializer, login_payload
 
 from .ai_summary import (
+    AIProviderError,
     SummaryInputSerializer,
     generate_summary,
     generate_fallback_summary,
 )
+from .matches import MatchDatabaseError, fetch_matches
 
 
 class ShotXGInputSerializer(serializers.Serializer):
@@ -31,6 +41,42 @@ class ShotXGInputSerializer(serializers.Serializer):
 @permission_classes([AllowAny])
 def health(request):
     return Response({"status": "ok"})
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([LoginThrottle])
+def login(request):
+    serializer = LoginSerializer(
+        data=request.data, context={"request": request}
+    )
+    serializer.is_valid(raise_exception=True)
+    return Response(login_payload(serializer.validated_data))
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([LoginThrottle])
+def register(request):
+    serializer = RegistrationSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    user = serializer.save()
+    return Response(
+        login_payload({"user": user}),
+        status=status.HTTP_201_CREATED,
+    )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def matches(request):
+    try:
+        return Response(fetch_matches())
+    except MatchDatabaseError:
+        return Response(
+            {"detail": "Match data is temporarily unavailable."},
+            status=status.HTTP_503_SERVICE_UNAVAILABLE,
+        )
 
 
 @api_view(["POST"])
@@ -59,7 +105,8 @@ def calculate_xg(request):
 
 
 @api_view(["POST"])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
+@throttle_classes([AnonRateThrottle, AIBurstThrottle, AIDailyThrottle])
 def ai_match_summary(request):
     serializer = SummaryInputSerializer(data=request.data)
 
@@ -72,8 +119,8 @@ def ai_match_summary(request):
     try:
         summary = generate_summary(serializer.validated_data)
 
-    except RuntimeError:
-        return Response({
+    except RuntimeError as exc:
+        response = Response({
             "summary": generate_fallback_summary(
                 serializer.validated_data
             ),
@@ -81,6 +128,9 @@ def ai_match_summary(request):
             "is_fallback": True,
             "source": "fallback",
         })
+        if isinstance(exc, AIProviderError):
+            response["X-AI-Request-ID"] = exc.request_id
+        return response
 
     return Response({
         "summary": summary,

@@ -1,0 +1,1998 @@
+{
+  "source": "checked-in Champions League finals CSV",
+  "engine": "Analytics.xg_model.compute_xg",
+  "input_sha256": {
+    "shots": "d96b5b877e7ed5ace53686e705ecf4eeaa32587abe5a83dd59f535dafe363e5c",
+    "matches": "3cc69e08594e9d5d3457a0c0bf679ba337024427be61372df3f52369042e0cc7"
+  },
+  "total": {
+    "shots": 429,
+    "goals": 47,
+    "calculated": 247,
+    "unsupported": 182,
+    "pending": 0,
+    "xg": 30.24973682992874
+  },
+  "matches": [
+    {
+      "match_id": "18244",
+      "date": "2017-06-03",
+      "home": {
+        "team": "Juventus",
+        "shots": 9,
+        "goals": 1,
+        "calculated": 4,
+        "unsupported": 5,
+        "pending": 0,
+        "xg": 0.23171633181968818,
+        "official_goals": 1,
+        "players": {
+          "Alex Sandro Lobo Silva": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.06498590777833373
+          },
+          "Gonzalo Gerardo Higuaín": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.05215273255787399
+          },
+          "Mario Mandžukić": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.062475063151128905
+          },
+          "Miralem Pjanić": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.052102628332351554
+          },
+          "Paulo Bruno Exequiel Dybala": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Real Madrid",
+        "shots": 18,
+        "goals": 4,
+        "calculated": 10,
+        "unsupported": 8,
+        "pending": 0,
+        "xg": 1.2115165022387417,
+        "official_goals": 4,
+        "players": {
+          "Carlos Henrique Casimiro": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Cristiano Ronaldo dos Santos Aveiro": {
+            "shots": 6,
+            "goals": 2,
+            "calculated": 5,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.6955483950688915
+          },
+          "Francisco Román Alarcón Suárez": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Gareth Frank Bale": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Karim Benzema": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.06788184745272804
+          },
+          "Luka Modrić": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Marcelo Vieira da Silva Júnior": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.03378766002109894
+          },
+          "Marco Asensio Willemsen": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.33359355063221147
+          },
+          "Toni Kroos": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.043011494387451915
+          },
+          "Álvaro Borja Morata Martín": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.03769355467635992
+          }
+        }
+      },
+      "home_xgd": -0.9798001704190535,
+      "away_xgd": 0.9798001704190535
+    },
+    {
+      "match_id": "3750201",
+      "date": "2009-05-27",
+      "home": {
+        "team": "Barcelona",
+        "shots": 11,
+        "goals": 2,
+        "calculated": 7,
+        "unsupported": 4,
+        "pending": 0,
+        "xg": 0.7201708341301406,
+        "official_goals": 2,
+        "players": {
+          "Andrés Iniesta Luján": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.04644180176008293
+          },
+          "Carles Puyol i Saforcada": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.26654860917275236
+          },
+          "Lionel Andrés Messi Cuccittini": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.1938616999321667
+          },
+          "Samuel Eto''o Fils": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.07516904895678168
+          },
+          "Thierry Henry": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.13814967430835692
+          },
+          "Xavier Hernández Creus": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Manchester United",
+        "shots": 12,
+        "goals": 0,
+        "calculated": 7,
+        "unsupported": 5,
+        "pending": 0,
+        "xg": 1.0559459198524095,
+        "official_goals": 0,
+        "players": {
+          "Cristiano Ronaldo dos Santos Aveiro": {
+            "shots": 6,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": 0.3663172125891476
+          },
+          "Dimitar Ivanov Berbatov": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.24290613153149315
+          },
+          "Ji-Sung Park": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.2646662782246754
+          },
+          "Ryan Giggs": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.18205629750709326
+          },
+          "Wayne Mark Rooney": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "home_xgd": -0.3357750857222689,
+      "away_xgd": 0.3357750857222689
+    },
+    {
+      "match_id": "18241",
+      "date": "2014-05-24",
+      "home": {
+        "team": "Real Madrid",
+        "shots": 20,
+        "goals": 4,
+        "calculated": 13,
+        "unsupported": 7,
+        "pending": 0,
+        "xg": 1.4478764941833768,
+        "official_goals": 4,
+        "players": {
+          "Cristiano Ronaldo dos Santos Aveiro": {
+            "shots": 9,
+            "goals": 1,
+            "calculated": 5,
+            "unsupported": 4,
+            "pending": 0,
+            "xg": 0.6884147969885134
+          },
+          "Francisco Román Alarcón Suárez": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Gareth Frank Bale": {
+            "shots": 4,
+            "goals": 1,
+            "calculated": 3,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.46250574335782263
+          },
+          "Luka Modrić": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Marcelo Vieira da Silva Júnior": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.052642386318975026
+          },
+          "Raphaël Varane": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.08244082115107843
+          },
+          "Sergio Ramos García": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.07526818579040716
+          },
+          "Ángel Fabián Di María Hernández": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.08660456057658014
+          }
+        }
+      },
+      "away": {
+        "team": "Atlético Madrid",
+        "shots": 12,
+        "goals": 1,
+        "calculated": 7,
+        "unsupported": 5,
+        "pending": 0,
+        "xg": 1.0480134287388108,
+        "official_goals": 1,
+        "players": {
+          "Adrián López Álvarez": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.2283179291936855
+          },
+          "Diego Roberto Godín Leal": {
+            "shots": 3,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.29376991193396107
+          },
+          "Jorge Resurrección Merodio": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.09768641275185996
+          },
+          "José Ernesto Sosa": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "João Miranda de Souza Filho": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.36687529711641914
+          },
+          "Raúl García Escudero": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Tiago Cardoso Mendes": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.06136387774288508
+          }
+        }
+      },
+      "home_xgd": 0.39986306544456607,
+      "away_xgd": -0.39986306544456607
+    },
+    {
+      "match_id": "18237",
+      "date": "2012-05-19",
+      "home": {
+        "team": "Bayern Munich",
+        "shots": 40,
+        "goals": 1,
+        "calculated": 24,
+        "unsupported": 16,
+        "pending": 0,
+        "xg": 2.3078007803713834,
+        "official_goals": 1,
+        "players": {
+          "Anatoliy Tymoshchuk": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Arjen Robben": {
+            "shots": 15,
+            "goals": 0,
+            "calculated": 10,
+            "unsupported": 5,
+            "pending": 0,
+            "xg": 0.7903011958662105
+          },
+          "Bastian Schweinsteiger": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.18400619602216053
+          },
+          "Daniel Van Buyten": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.12822302868497848
+          },
+          "Franck Bilal Ribéry": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.05870649418218596
+          },
+          "Jérôme Boateng": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Mario Gómez García": {
+            "shots": 5,
+            "goals": 0,
+            "calculated": 5,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.6351512502552816
+          },
+          "Thomas Müller": {
+            "shots": 5,
+            "goals": 1,
+            "calculated": 5,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.5114126153605664
+          },
+          "Toni Kroos": {
+            "shots": 6,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 6,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Chelsea",
+        "shots": 9,
+        "goals": 1,
+        "calculated": 4,
+        "unsupported": 5,
+        "pending": 0,
+        "xg": 0.16014877216862158,
+        "official_goals": 1,
+        "players": {
+          "Didier Yves Drogba Tébily": {
+            "shots": 5,
+            "goals": 1,
+            "calculated": 3,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.139029635271755
+          },
+          "Frank Lampard": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Juan Manuel Mata García": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Salomon Armand Magloire Kalou": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.021119136896866595
+          }
+        }
+      },
+      "home_xgd": 2.147652008202762,
+      "away_xgd": -2.147652008202762
+    },
+    {
+      "match_id": "3750200",
+      "date": "2007-05-23",
+      "home": {
+        "team": "AC Milan",
+        "shots": 6,
+        "goals": 2,
+        "calculated": 2,
+        "unsupported": 4,
+        "pending": 0,
+        "xg": 0.2120197578104494,
+        "official_goals": 2,
+        "players": {
+          "Andrea Pirlo": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Clarence Seedorf": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Filippo Inzaghi": {
+            "shots": 2,
+            "goals": 2,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.2120197578104494
+          },
+          "Ricardo Izecson dos Santos Leite": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Liverpool",
+        "shots": 14,
+        "goals": 1,
+        "calculated": 7,
+        "unsupported": 7,
+        "pending": 0,
+        "xg": 0.6753042715088186,
+        "official_goals": 1,
+        "players": {
+          "Daniel Munthe Agger": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.1447258732123639
+          },
+          "Dirk Kuijt": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.3738865994568807
+          },
+          "Jermaine Pennant": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.04901542888271536
+          },
+          "John Arne Semundseth Riise": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": null
+          },
+          "Peter Crouch": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Steven Gerrard": {
+            "shots": 4,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.10767636995685857
+          },
+          "Xabier Alonso Olano": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "home_xgd": -0.46328451369836915,
+      "away_xgd": 0.46328451369836915
+    },
+    {
+      "match_id": "22912",
+      "date": "2019-06-01",
+      "home": {
+        "team": "Tottenham Hotspur",
+        "shots": 16,
+        "goals": 0,
+        "calculated": 10,
+        "unsupported": 6,
+        "pending": 0,
+        "xg": 0.8757093887452262,
+        "official_goals": 0,
+        "players": {
+          "Bamidele Alli": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.3389947117159146
+          },
+          "Christian Dannemann Eriksen": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.015701467050928206
+          },
+          "Danny Rose": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.0289661235908257
+          },
+          "Harry Kane": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.03295954669113753
+          },
+          "Heung-Min Son": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.034291800041615264
+          },
+          "Jan Vertonghen": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.046677424620703394
+          },
+          "Lucas Rodrigues Moura da Silva": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.3781183150341015
+          },
+          "Moussa Sissoko": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Liverpool",
+        "shots": 14,
+        "goals": 2,
+        "calculated": 6,
+        "unsupported": 8,
+        "pending": 0,
+        "xg": 0.4808653754119096,
+        "official_goals": 2,
+        "players": {
+          "Andrew Robertson": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Divock Okoth Origi": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.07232708133835995
+          },
+          "Fábio Henrique Tavares": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "James Philip Milner": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.06038596042899141
+          },
+          "Jordan Brian Henderson": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Mohamed Salah": {
+            "shots": 6,
+            "goals": 1,
+            "calculated": 3,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": 0.2435139027706298
+          },
+          "Trent Alexander-Arnold": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Virgil van Dijk": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.10463843087392842
+          }
+        }
+      },
+      "home_xgd": 0.3948440133333166,
+      "away_xgd": -0.3948440133333166
+    },
+    {
+      "match_id": "18240",
+      "date": "2013-05-25",
+      "home": {
+        "team": "Borussia Dortmund",
+        "shots": 13,
+        "goals": 1,
+        "calculated": 7,
+        "unsupported": 6,
+        "pending": 0,
+        "xg": 0.5953323300345593,
+        "official_goals": 1,
+        "players": {
+          "Jakub Błaszczykowski": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.15971901205980066
+          },
+          "Julian Schieber": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.05490863104605302
+          },
+          "Kevin Großkreutz": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Marco Reus": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Mats Hummels": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Robert Lewandowski": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.18669856463020776
+          },
+          "Sven Bender": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.052050976311117554
+          },
+          "İlkay Gündoğan": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.1419551459873803
+          },
+          "Łukasz Piszczek": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Bayern Munich",
+        "shots": 17,
+        "goals": 2,
+        "calculated": 13,
+        "unsupported": 4,
+        "pending": 0,
+        "xg": 2.4061995119703172,
+        "official_goals": 2,
+        "players": {
+          "Arjen Robben": {
+            "shots": 3,
+            "goals": 1,
+            "calculated": 3,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.4760525810211421
+          },
+          "Bastian Schweinsteiger": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.05009498233057582
+          },
+          "David Olatukunbo Alaba": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Franck Bilal Ribéry": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Javier Martínez Aginaga": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.37088874983818737
+          },
+          "Mario Mandžukić": {
+            "shots": 5,
+            "goals": 1,
+            "calculated": 5,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 1.1458037925033726
+          },
+          "Thomas Müller": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.3633594062770393
+          }
+        }
+      },
+      "home_xgd": -1.810867181935758,
+      "away_xgd": 1.810867181935758
+    },
+    {
+      "match_id": "3752619",
+      "date": "2004-05-26",
+      "home": {
+        "team": "AS Monaco",
+        "shots": 9,
+        "goals": 0,
+        "calculated": 7,
+        "unsupported": 2,
+        "pending": 0,
+        "xg": 0.7890667518909799,
+        "official_goals": 0,
+        "players": {
+          "Dado Prso": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.05754853595293564
+          },
+          "Edouard Cissé": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.02609310567437789
+          },
+          "Fernando Morientes Sánchez": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Julien Rodriguez": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.2398600166217669
+          },
+          "Patrice Evra": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.0724670496796351
+          },
+          "Sébastien Squillaci": {
+            "shots": 4,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.39309804396226433
+          }
+        }
+      },
+      "away": {
+        "team": "FC Porto",
+        "shots": 4,
+        "goals": 3,
+        "calculated": 4,
+        "unsupported": 0,
+        "pending": 0,
+        "xg": 0.3509193999346933,
+        "official_goals": 3,
+        "players": {
+          "Anderson Luís de Souza": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.12904711129352525
+          },
+          "Carlos Alberto Gomes de Jesus": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.13409898978643991
+          },
+          "Dmitriy Alenichev": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.0877732988547281
+          }
+        }
+      },
+      "home_xgd": 0.43814735195628657,
+      "away_xgd": -0.43814735195628657
+    },
+    {
+      "match_id": "18243",
+      "date": "2016-05-28",
+      "home": {
+        "team": "Real Madrid",
+        "shots": 26,
+        "goals": 1,
+        "calculated": 13,
+        "unsupported": 13,
+        "pending": 0,
+        "xg": 2.505346335528337,
+        "official_goals": 1,
+        "players": {
+          "Carlos Henrique Casimiro": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Cristiano Ronaldo dos Santos Aveiro": {
+            "shots": 6,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": 0.41518513690304754
+          },
+          "Danilo Luiz da Silva": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.029141453078288693
+          },
+          "Gareth Frank Bale": {
+            "shots": 9,
+            "goals": 0,
+            "calculated": 5,
+            "unsupported": 4,
+            "pending": 0,
+            "xg": 0.6630976489860804
+          },
+          "Karim Benzema": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.5523152894565928
+          },
+          "Lucas Vázquez Iglesias": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.1341293219383033
+          },
+          "Luka Modrić": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Marcelo Vieira da Silva Júnior": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Sergio Ramos García": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.7114774851660244
+          },
+          "Toni Kroos": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Atlético Madrid",
+        "shots": 18,
+        "goals": 1,
+        "calculated": 11,
+        "unsupported": 7,
+        "pending": 0,
+        "xg": 1.8898713012784165,
+        "official_goals": 1,
+        "players": {
+          "Antoine Griezmann": {
+            "shots": 6,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": 0.5527660535637235
+          },
+          "Diego Roberto Godín Leal": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.16831532451099745
+          },
+          "Fernando José Torres Sanz": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.10572912975775645
+          },
+          "Gabriel Fernández Arenas": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Jorge Resurrección Merodio": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.07689401429791465
+          },
+          "Juan Francisco Torres Belén": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Saúl Ñíguez Esclapez": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.0914610469663791
+          },
+          "Stefan Savić": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.40591338969045637
+          },
+          "Yannick Ferreira Carrasco": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.48879234249118886
+          }
+        }
+      },
+      "home_xgd": 0.6154750342499204,
+      "away_xgd": -0.6154750342499204
+    },
+    {
+      "match_id": "18242",
+      "date": "2015-06-06",
+      "home": {
+        "team": "Juventus",
+        "shots": 15,
+        "goals": 1,
+        "calculated": 7,
+        "unsupported": 8,
+        "pending": 0,
+        "xg": 0.8692738588122383,
+        "official_goals": 1,
+        "players": {
+          "Arturo Erasmo Vidal Pardo": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Carlos Alberto Tevez": {
+            "shots": 4,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.1854066710903667
+          },
+          "Claudio Marchisio": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": null
+          },
+          "Patrice Evra": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.07038904377414285
+          },
+          "Paul Pogba": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.1082667604027535
+          },
+          "Álvaro Borja Morata Martín": {
+            "shots": 3,
+            "goals": 1,
+            "calculated": 3,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.5052113835449752
+          }
+        }
+      },
+      "away": {
+        "team": "Barcelona",
+        "shots": 17,
+        "goals": 3,
+        "calculated": 16,
+        "unsupported": 1,
+        "pending": 0,
+        "xg": 1.6372548899572854,
+        "official_goals": 3,
+        "players": {
+          "Daniel Alves da Silva": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.08543426643835941
+          },
+          "Gerard Piqué Bernabéu": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.11606313006199678
+          },
+          "Ivan Rakitić": {
+            "shots": 1,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.2616683039766321
+          },
+          "Jordi Alba Ramos": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.08185695297700948
+          },
+          "Lionel Andrés Messi Cuccittini": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.08916398727958408
+          },
+          "Luis Alberto Suárez Díaz": {
+            "shots": 7,
+            "goals": 1,
+            "calculated": 7,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.8254330065303991
+          },
+          "Neymar da Silva Santos Junior": {
+            "shots": 3,
+            "goals": 1,
+            "calculated": 3,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.17763524269330438
+          }
+        }
+      },
+      "home_xgd": -0.7679810311450471,
+      "away_xgd": 0.7679810311450471
+    },
+    {
+      "match_id": "18245",
+      "date": "2018-05-26",
+      "home": {
+        "team": "Real Madrid",
+        "shots": 14,
+        "goals": 3,
+        "calculated": 11,
+        "unsupported": 3,
+        "pending": 0,
+        "xg": 1.0517219748877893,
+        "official_goals": 3,
+        "players": {
+          "Cristiano Ronaldo dos Santos Aveiro": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.34424709582910323
+          },
+          "Francisco Román Alarcón Suárez": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.282130433115861
+          },
+          "Gareth Frank Bale": {
+            "shots": 2,
+            "goals": 2,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.08600811786467705
+          },
+          "José Ignacio Fernández Iglesias": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.05353097049641007
+          },
+          "Karim Benzema": {
+            "shots": 4,
+            "goals": 1,
+            "calculated": 3,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.23534195713334216
+          },
+          "Luka Modrić": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.050463400448395715
+          },
+          "Marcelo Vieira da Silva Júnior": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Liverpool",
+        "shots": 14,
+        "goals": 1,
+        "calculated": 11,
+        "unsupported": 3,
+        "pending": 0,
+        "xg": 1.6569860066303845,
+        "official_goals": 1,
+        "players": {
+          "Adam David Lallana": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.07388407558172982
+          },
+          "Dejan Lovren": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.10075202463296169
+          },
+          "Georginio Wijnaldum": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "James Philip Milner": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.03990433806117177
+          },
+          "Mohamed Salah": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.08475449244942349
+          },
+          "Roberto Firmino Barbosa de Oliveira": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.1880514331146494
+          },
+          "Sadio Mané": {
+            "shots": 3,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.7655692188101928
+          },
+          "Trent Alexander-Arnold": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.03889808312817639
+          },
+          "Virgil van Dijk": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.3651723408520792
+          }
+        }
+      },
+      "home_xgd": -0.6052640317425952,
+      "away_xgd": 0.6052640317425952
+    },
+    {
+      "match_id": "18235",
+      "date": "2010-05-22",
+      "home": {
+        "team": "Bayern Munich",
+        "shots": 22,
+        "goals": 0,
+        "calculated": 9,
+        "unsupported": 13,
+        "pending": 0,
+        "xg": 0.7621833466913669,
+        "official_goals": 0,
+        "players": {
+          "Arjen Robben": {
+            "shots": 8,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 5,
+            "pending": 0,
+            "xg": 0.12392432563609797
+          },
+          "Daniel Van Buyten": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.10764195839064579
+          },
+          "Hamit Altıntop": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.047341048706866416
+          },
+          "Ivica Olić": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.277129501174341
+          },
+          "Mark van Bommel": {
+            "shots": 4,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 4,
+            "pending": 0,
+            "xg": null
+          },
+          "Thomas Müller": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.20614651278341567
+          }
+        }
+      },
+      "away": {
+        "team": "Inter Milan",
+        "shots": 12,
+        "goals": 2,
+        "calculated": 7,
+        "unsupported": 5,
+        "pending": 0,
+        "xg": 0.6050778977935707,
+        "official_goals": 2,
+        "players": {
+          "Diego Alberto Milito": {
+            "shots": 2,
+            "goals": 2,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.1718862063654219
+          },
+          "Esteban Matías Cambiasso Delau": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.1220456291011141
+          },
+          "Goran Pandev": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.06621345929754081
+          },
+          "Lucimar da Silva Ferreira": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.07038904377414285
+          },
+          "Maicon Douglas Sisenando": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Wesley Sneijder": {
+            "shots": 6,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 4,
+            "pending": 0,
+            "xg": 0.174543559255351
+          }
+        }
+      },
+      "home_xgd": 0.1571054488977962,
+      "away_xgd": -0.1571054488977962
+    },
+    {
+      "match_id": "18236",
+      "date": "2011-05-28",
+      "home": {
+        "team": "Barcelona",
+        "shots": 22,
+        "goals": 3,
+        "calculated": 10,
+        "unsupported": 12,
+        "pending": 0,
+        "xg": 1.4477245045494929,
+        "official_goals": 3,
+        "players": {
+          "Andrés Iniesta Luján": {
+            "shots": 5,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 5,
+            "pending": 0,
+            "xg": null
+          },
+          "Daniel Alves da Silva": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.06136387774288508
+          },
+          "David Villa Sánchez": {
+            "shots": 5,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": 0.09156299161893391
+          },
+          "Ibrahim Afellay": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.027680711167545984
+          },
+          "Lionel Andrés Messi Cuccittini": {
+            "shots": 5,
+            "goals": 1,
+            "calculated": 4,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.9733393911725043
+          },
+          "Pedro Eliezer Rodríguez Ledesma": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.2937775328476234
+          },
+          "Xavier Hernández Creus": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": null
+          }
+        }
+      },
+      "away": {
+        "team": "Manchester United",
+        "shots": 4,
+        "goals": 1,
+        "calculated": 1,
+        "unsupported": 3,
+        "pending": 0,
+        "xg": 0.08701989143374726,
+        "official_goals": 1,
+        "players": {
+          "Javier Hernández Balcázar": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Luís Carlos Almeida da Cunha": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Wayne Mark Rooney": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.08701989143374726
+          }
+        }
+      },
+      "home_xgd": 1.3607046131157456,
+      "away_xgd": -1.3607046131157456
+    },
+    {
+      "match_id": "2302764",
+      "date": "2005-05-25",
+      "home": {
+        "team": "AC Milan",
+        "shots": 24,
+        "goals": 3,
+        "calculated": 14,
+        "unsupported": 10,
+        "pending": 0,
+        "xg": 2.4740278855268936,
+        "official_goals": 3,
+        "players": {
+          "Alessandro Nesta": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Andrea Pirlo": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Andriy Shevchenko": {
+            "shots": 6,
+            "goals": 0,
+            "calculated": 4,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.9606753062405815
+          },
+          "Clarence Seedorf": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Hernán Jorge Crespo": {
+            "shots": 3,
+            "goals": 2,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.3835707406258904
+          },
+          "Ivan Gennaro Gattuso": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Jaap Stam": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 2,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.3181553387408605
+          },
+          "Marcos Evangelista de Moraes": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.021999017744171328
+          },
+          "Paolo Maldini": {
+            "shots": 3,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.17275381109371066
+          },
+          "Ricardo Izecson dos Santos Leite": {
+            "shots": 4,
+            "goals": 0,
+            "calculated": 3,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.6168736710816792
+          }
+        }
+      },
+      "away": {
+        "team": "Liverpool",
+        "shots": 17,
+        "goals": 3,
+        "calculated": 5,
+        "unsupported": 12,
+        "pending": 0,
+        "xg": 0.6946430860290925,
+        "official_goals": 3,
+        "players": {
+          "Dietmar Hamann": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Djibril Cissé": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "John Arne Semundseth Riise": {
+            "shots": 3,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 3,
+            "pending": 0,
+            "xg": null
+          },
+          "Luis Javier García Sanz": {
+            "shots": 2,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.05504724320868189
+          },
+          "Milan Baroš": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 0,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": null
+          },
+          "Sami Hyypiä": {
+            "shots": 1,
+            "goals": 0,
+            "calculated": 1,
+            "unsupported": 0,
+            "pending": 0,
+            "xg": 0.05542404022657025
+          },
+          "Steven Gerrard": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 1,
+            "unsupported": 1,
+            "pending": 0,
+            "xg": 0.07235775128334662
+          },
+          "Vladimir Smicer": {
+            "shots": 2,
+            "goals": 1,
+            "calculated": 0,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": null
+          },
+          "Xabier Alonso Olano": {
+            "shots": 4,
+            "goals": 1,
+            "calculated": 2,
+            "unsupported": 2,
+            "pending": 0,
+            "xg": 0.5118140513104938
+          }
+        }
+      },
+      "home_xgd": 1.7793847994978012,
+      "away_xgd": -1.7793847994978012
+    }
+  ]
+}
