@@ -145,6 +145,7 @@ def _project_shot(shot, match_id):
         "x": shot.get("x"),
         "y": shot.get("y"),
         "outcome": shot.get("outcome"),
+        "body_part": shot.get("body_part"),
         "xg": xg,
         "xg_status": xg_status,
         "statsbomb_xg": _probability(shot.get("statsbomb_xg")),
