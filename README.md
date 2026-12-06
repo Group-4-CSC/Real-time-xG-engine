@@ -1,5 +1,30 @@
 # xG Insights — development and CI/CD
 
+## Application Demonstration
+
+**Live application:** [xG Insights](https://group-4-csc.github.io/Real-time-xG-engine/)
+
+### 90-Second Demo
+
+![Application Demonstration](docs/demo/demo.gif)
+
+### Application Screenshots
+
+#### Coach Dashboard
+![Coach Dashboard](docs/demo/dashboard.jpeg)
+
+#### AI Match Summary
+![AI Match Summary](docs/demo/ai-match-summary.jpeg)
+
+#### Shot Map and Filtering
+![Shot Map](docs/demo/shot-map.jpeg)
+
+#### CSV Upload
+![CSV Upload](docs/demo/csv-upload.jpeg)
+
+---
+
+
 React/Vite demo, Django REST API, and Python shot analytics. The existing
 heuristic remains the application's xG model; the logistic-regression experiment
 is offline and is not deployed. The original proposal, personas, and design
@@ -694,3 +719,39 @@ should not replace the underlying verified match statistics.
 
 Live provider availability depends on valid credentials, connectivity,
 provider quota, and application rate limits.
+
+
+### December 5, 2026 — Live Application Verification
+
+Manual testing of the deployed application confirmed
+authenticated access to live historical match data.
+
+| Verification | Result |
+|---|---|
+| Historical matches | 14 |
+| Total shots | 429 |
+| Total goals | 47 |
+| Shots with calculated xG | 247 |
+| Unsupported shots | 182 |
+| Total supported xG | 30.2497 |
+| Duplicate shot IDs | 0 |
+| Unauthenticated API request | HTTP 401 — PASS |
+| Backend regression tests (PR #97) | 95/95 passed |
+| Frontend regression tests (PR #97) | 47/47 passed |
+
+Additional verified functionality:
+
+- Live API match data displayed in the deployed application.
+- AI-generated full-match summaries displayed correctly.
+- Partial xG coverage disclosed in match summaries.
+- Extra-time statistics displayed through deterministic
+  summaries rather than AI generation.
+- Shot Type filtering available with live match data
+  following the body_part API fix in PR #97.
+
+The application demonstration and screenshots are included
+in the Application Demonstration section above.
+
+These results supplement the December 4 evaluation.
+They do not establish that all production acceptance
+tests or live AI evaluation requirements have passed.

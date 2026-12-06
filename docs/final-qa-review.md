@@ -461,3 +461,123 @@ JWT/bearer behavior, MongoDB contents and xG coverage, historical/dashboard
 aggregation, real Gemini versus fallback labels, and screenshots/demo video.
 The PR can be reviewed as truthful documentation before these steps,
 but **full deployed-system release sign-off is not claimed**.
+
+
+## December 5, 2026 — Deployed Application Verification
+
+Tester: Michael Sookpaul
+
+### Automated Regression Testing — PR #97
+
+- Django backend: 95/95 passed.
+- Frontend unit tests: 47/47 passed.
+- Total: 142/142 passed.
+
+The missing body_part field in the live matches API
+response was corrected. Regression coverage verifies
+that body-part information is returned correctly.
+
+### Live API Verification
+
+| Metric | Result |
+|---|---|
+| Historical matches | 14 |
+| Total shots | 429 |
+| Goals | 47 |
+| Calculated xG records | 247 |
+| Unsupported shots | 182 |
+| Total supported xG | 30.2497 |
+| Duplicate shot IDs | 0 |
+| Authenticated API access | PASS |
+| Unauthenticated API access | HTTP 401 — PASS |
+
+### Manual Application Verification
+
+| Feature | Result |
+|---|---|
+| Live match data | PASS |
+| Full-match AI summary | PASS |
+| Partial xG disclosure | PASS |
+| Additional historical AI summary | PASS |
+| Extra-time statistics | PASS |
+| Extra-time AI generation | Not supported |
+| Live Shot Type filter availability | PASS |
+
+### Documentation and Demonstration Evidence
+
+- Coach Dashboard screenshot.
+- AI Match Summary screenshot.
+- Shot Map screenshot.
+- CSV Upload screenshot.
+- 90.01-second demonstration GIF (5.6 MB).
+
+All media assets are located in docs/demo/ and
+referenced in the root README.
+
+### Remaining Limitations
+
+- Overall live AI evaluation remains below release criteria.
+- Extra-time summaries use deterministic statistics.
+- Complete production acceptance testing is not yet established.
+- Media privacy review is required before public publication.
+
+## December 5, 2026 — Additional Manual Acceptance Tests
+
+Tester: Michael Sookpaul
+
+### AI Match Summary
+
+Match 18237: Bayern Munich vs. Chelsea.
+
+| Test | Result |
+|---|---|
+| First-half AI generation | PASS |
+| First-half statistical accuracy | 8/8 correct |
+| Second-half AI generation | PASS |
+| Second-half statistical accuracy | 8/8 correct |
+| Retry Summary | PASS - consistent statistics |
+| Partial xG disclosure | PASS |
+| AI-generated labeling | PASS |
+
+First-half and second-half numerical results were
+independently checked against the historical scored CSV.
+
+### CSV Upload
+
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| Valid historical CSV | 429 shots | 429 imported | PASS |
+| Invalid CSV | Rejection | Missing columns reported | PASS |
+
+CSV imports are local to the demo workspace.
+Database persistence is not claimed.
+
+### Shot Type Filter Regression
+
+Match 18237, all teams and periods.
+
+| Filter | Expected | Actual | Result |
+|---|---|---|---|
+| Left Foot | 24 | 24 | PASS |
+| Right Foot | 20 | 20 | PASS |
+| Head | 5 | 5 | PASS |
+| All | 49 | 49 | PASS |
+
+These results confirm the deployed body_part API fix
+from PR #97 for the tested match.
+
+### Scope Clarification
+
+- US-4.1 / Issue #7: Compare two matches - out of scope.
+- US-4.2 / Issue #8: PDF export - out of scope.
+
+Both issues were officially closed as not planned
+on December 5, 2026.
+
+### Conclusion
+
+All additional manual checks performed in this session
+passed. No new defects were identified during these checks.
+The broader live AI evaluation remains below release
+criteria, and these results do not establish complete
+production acceptance.
