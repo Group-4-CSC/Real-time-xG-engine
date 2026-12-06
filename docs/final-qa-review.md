@@ -461,3 +461,62 @@ JWT/bearer behavior, MongoDB contents and xG coverage, historical/dashboard
 aggregation, real Gemini versus fallback labels, and screenshots/demo video.
 The PR can be reviewed as truthful documentation before these steps,
 but **full deployed-system release sign-off is not claimed**.
+
+
+## December 5, 2026 — Deployed Application Verification
+
+Tester: Michael Sookpaul
+
+### Automated Regression Testing — PR #97
+
+- Django backend: 95/95 passed.
+- Frontend unit tests: 47/47 passed.
+- Total: 142/142 passed.
+
+The missing body_part field in the live matches API
+response was corrected. Regression coverage verifies
+that body-part information is returned correctly.
+
+### Live API Verification
+
+| Metric | Result |
+|---|---|
+| Historical matches | 14 |
+| Total shots | 429 |
+| Goals | 47 |
+| Calculated xG records | 247 |
+| Unsupported shots | 182 |
+| Total supported xG | 30.2497 |
+| Duplicate shot IDs | 0 |
+| Authenticated API access | PASS |
+| Unauthenticated API access | HTTP 401 — PASS |
+
+### Manual Application Verification
+
+| Feature | Result |
+|---|---|
+| Live match data | PASS |
+| Full-match AI summary | PASS |
+| Partial xG disclosure | PASS |
+| Additional historical AI summary | PASS |
+| Extra-time statistics | PASS |
+| Extra-time AI generation | Not supported |
+| Live Shot Type filter availability | PASS |
+
+### Documentation and Demonstration Evidence
+
+- Coach Dashboard screenshot.
+- AI Match Summary screenshot.
+- Shot Map screenshot.
+- CSV Upload screenshot.
+- 90.01-second demonstration GIF (5.6 MB).
+
+All media assets are located in docs/demo/ and
+referenced in the root README.
+
+### Remaining Limitations
+
+- Overall live AI evaluation remains below release criteria.
+- Extra-time summaries use deterministic statistics.
+- Complete production acceptance testing is not yet established.
+- Media privacy review is required before public publication.
