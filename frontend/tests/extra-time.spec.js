@@ -34,7 +34,8 @@ test('Extra time shows verified statistics without calling the AI endpoint', asy
 
   await half.selectOption('et')
   const card = page.getByRole('region', { name: 'AI Match Summary' })
-  await expect(card).toContainText('Fallback — match stats only')
+  await expect(card.getByText('Match stats only', { exact: true })).toBeVisible()
+  await expect(card).not.toContainText('Fallback')
   await expect(card).toContainText('Extra-time figures come from the verified match statistics')
   await expect(card).not.toContainText('0 shots')
   await expect(card.getByRole('button', { name: 'Retry summary' })).toHaveCount(0)
