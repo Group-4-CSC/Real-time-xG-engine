@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react'
 import './viz.css'
 import {
-  HALF_OPTIONS,
+  halfOptionsFor,
   OUTCOMES,
   coverageText,
   outcomeLabel,
@@ -72,6 +72,10 @@ export default function ShotMap({ shots, homeTeam, onBack }) {
     [shots, currentMatch]
   )
 
+  const halfOptions = useMemo(() => halfOptionsFor(matchShots), [matchShots])
+  // Extra time is offered only for matches that had it; otherwise show the full match.
+  const activeHalf = halfOptions.some(o => o.value === half) ? half : 'all'
+
   const colors = useMemo(
     () => teamColors(matchShots, homeTeam),
     [matchShots, homeTeam]
@@ -102,12 +106,12 @@ export default function ShotMap({ shots, homeTeam, onBack }) {
       .filter(s =>
         (team === 'all' || s.team === team) &&
         (player === 'all' || s.player === player) &&
-        periodMatches(s.period, half) &&
+        periodMatches(s.period, activeHalf) &&
         (outcome === 'all' || s.outcome === outcome) &&
         (shotType === 'all' || s.body_part === shotType)
       )
       .sort((a, b) => a.minute - b.minute),
-    [matchShots, team, player, half, outcome, shotType]
+    [matchShots, team, player, activeHalf, outcome, shotType]
   )
 
   const plotted = visible.filter(s => s.x >= 50)
@@ -117,7 +121,7 @@ export default function ShotMap({ shots, homeTeam, onBack }) {
   const filtersOn =
     team !== 'all' ||
     player !== 'all' ||
-    half !== 'all' ||
+    activeHalf !== 'all' ||
     outcome !== 'all' ||
     shotType !== 'all'
 
@@ -195,8 +199,8 @@ export default function ShotMap({ shots, homeTeam, onBack }) {
 
       <label>
         Half
-        <select value={half} onChange={e => setHalf(e.target.value)}>
-          {HALF_OPTIONS.map(o => (
+        <select value={activeHalf} onChange={e => setHalf(e.target.value)}>
+          {halfOptions.map(o => (
             <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
