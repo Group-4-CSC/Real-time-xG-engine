@@ -3,6 +3,7 @@ from pathlib import Path
 
 import os
 import pandas as pd
+import sys
 from dotenv import load_dotenv
 from pymongo.errors import BulkWriteError
 
@@ -10,8 +11,9 @@ load_dotenv(dotenv_path='.env')
 
 MONGO_USERNAME = os.getenv("MONGO_USERNAME")
 MONGO_PASSWORD = os.getenv("MONGO_PASSWORD")
+MONGO_HOST = os.getenv("MONGO_HOST")
 
-uri = f"mongodb+srv://{MONGO_USERNAME}:{MONGO_PASSWORD}@cluster0.lcou5nn.mongodb.net/?retryWrites=true&w=majority"
+uri = os.getenv("MONGO_URI").format(MONGO_USERNAME=MONGO_USERNAME, MONGO_PASSWORD=MONGO_PASSWORD, MONGO_HOST=MONGO_HOST)
 
 client = MongoClient(uri)
 
@@ -40,6 +42,9 @@ try:
 
 except Exception as e:
     print(f"Connection failed: {e}")
+
+    #If connection fails exit with status message and status code 1.
+    sys.exit("Exiting program due to MongoDB connection failure.")
 
 # Create database and collections if they don't exist
 DATABASE_NAME = "xg_database"
