@@ -25,6 +25,14 @@ export const HALF_OPTIONS = [
   { value: 'et', label: 'Extra time' },
 ]
 
+// Only offer "Extra time" for a match that actually has shots in period 3 or later.
+export const halfOptionsFor = shots =>
+  shots.some(s => Number(s.period) >= 3) ? HALF_OPTIONS : HALF_OPTIONS.filter(o => o.value !== 'et')
+
+// Halves the backend AI summary endpoint accepts. Extra time is shown from the
+// verified statistics only, because the prompt and evaluation cover full match and halves.
+export const AI_SUMMARY_HALVES = ['all', '1', '2']
+
 export const periodMatches = (period, half) =>
   half === 'all' || (half === 'et' ? period >= 3 : String(period) === half)
 

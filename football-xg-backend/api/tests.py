@@ -629,9 +629,41 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
         os.environ,
         {"GEMINI_API_KEY": "mock-test-key"},
     )
+    @patch("api.ai_summary.sleep")
+    @patch("api.ai_summary.urlopen")
+    def test_transient_provider_failure_is_retried_once(
+        self, mock_urlopen, mock_sleep
+    ):
+        mock_urlopen.side_effect = [
+            HTTPError(
+                "https://generativelanguage.googleapis.com",
+                503,
+                "Service unavailable",
+                None,
+                None,
+            ),
+            self.provider_response(self.provider_assessment),
+        ]
+
+        response = self.client.post(
+            self.url,
+            self.payload,
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.json()["is_fallback"])
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once_with(0.5)
+
+    @patch.dict(
+        os.environ,
+        {"GEMINI_API_KEY": "mock-test-key"},
+    )
+    @patch("api.ai_summary.sleep")
     @patch("api.ai_summary.urlopen")
     def test_http_error_returns_fallback(
-        self, mock_urlopen
+        self, mock_urlopen, mock_sleep
     ):
         mock_urlopen.side_effect = HTTPError(
             "https://api.openai.com",
@@ -649,7 +681,8 @@ class AIMatchSummaryEndpointTests(SimpleTestCase):
             )
 
         self.assert_fallback(response)
-        mock_urlopen.assert_called_once()
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once_with(0.5)
         message = " ".join(logged.output)
         self.assertIn("category=http_status", message)
         self.assertIn("status=503", message)
