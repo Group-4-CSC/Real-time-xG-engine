@@ -15,6 +15,12 @@ export function shotsFromMatches(payload) {
       throw new Error(`Match ${matchIndex + 1} is missing a match ID.`)
     }
 
+    const teams = Array.isArray(match.teams) ? match.teams.filter(Boolean) : []
+    const year = /^\d{4}/.exec(String(match.match_date ?? ''))?.[0]
+    const matchLabel = teams.length === 2
+      ? `${teams[0]} vs ${teams[1]}${year ? ` (${year})` : ''}`
+      : undefined
+
     return match.shots.map((shot, shotIndex) => {
       if (!shot || !shot.team || !shot.player || !shot.outcome) {
         throw new Error(`Match ${matchId}, shot ${shotIndex + 1} is missing team, player, or outcome.`)
@@ -39,6 +45,8 @@ export function shotsFromMatches(payload) {
         period: Number(shot.period),
         xg,
         xg_status: shot.xg_status ?? (xg == null ? 'pending' : 'calculated'),
+        ...(matchLabel ? { match_label: matchLabel } : {}),
+        ...(year ? { match_year: Number(year) } : {}),
       }
     })
   })

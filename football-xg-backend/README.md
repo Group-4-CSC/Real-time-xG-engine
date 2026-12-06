@@ -94,7 +94,7 @@ Public page/demo access remains available, while `/api/matches/` and
 
 - `GET /api/health/` returns `{"status": "ok"}`. This checks that the API process is responding; it does not check MongoDB connectivity.
 - `GET /api/matches/` returns the matches from MongoDB as
-  `[{match_id, teams, shots: [{id, player, team, period, minute, x, y, outcome, xg, xg_status, statsbomb_xg, match_id}]}]`.
+  `[{match_id, match_date, teams, shots: [{id, player, team, period, minute, x, y, outcome, xg, xg_status, statsbomb_xg, match_id}]}]`.
   `teams` is ordered home team then away team. Identifiers are strings for frontend compatibility, and shots that do not
   reference a returned match are omitted.
 

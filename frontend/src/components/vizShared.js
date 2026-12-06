@@ -108,3 +108,34 @@ export function comparisonText(value, ...groups) {
   if (groups.some(g => g.shots === 0 || (g.xg === null && g.pending === 0))) return '–'
   return groups.some(g => g.xg === null && g.pending > 0) ? 'xG pending' : '–'
 }
+
+// Readable names for the Match selector: "Juventus vs Real Madrid (2017)".
+// Uses the label from the matches API when present, otherwise the two teams in
+// the match's shots. Duplicate names get the match ID so every option is unique.
+// When every match has a year, the newest final is listed first.
+export function matchOptions(shots) {
+  const byMatch = new Map()
+  for (const shot of shots) {
+    const id = shot.match_id
+    if (!byMatch.has(id)) byMatch.set(id, { label: shot.match_label, year: shot.match_year, teams: [] })
+    const entry = byMatch.get(id)
+    if (!entry.label && shot.match_label) entry.label = shot.match_label
+    if (entry.year == null && shot.match_year != null) entry.year = shot.match_year
+    if (shot.team && !entry.teams.includes(shot.team)) entry.teams.push(shot.team)
+  }
+  let options = [...byMatch].map(([value, { label, year, teams }]) => ({
+    value,
+    year,
+    // Without API names, sort the teams so repeat pairings (e.g. two AC Milan vs
+    // Liverpool finals) get the same name and are told apart by match ID below.
+    label: label || (teams.length === 2 ? [...teams].sort((a, b) => a.localeCompare(b)).join(' vs ') : String(value)),
+  }))
+  if (options.length > 1 && options.every(o => Number.isFinite(o.year))) {
+    options = [...options].sort((a, b) => b.year - a.year)
+  }
+  const counts = options.reduce((acc, o) => acc.set(o.label, (acc.get(o.label) || 0) + 1), new Map())
+  return options.map(({ value, label }) => ({
+    value,
+    label: counts.get(label) > 1 && label !== String(value) ? `${label} · ${value}` : label,
+  }))
+}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import './viz.css'
-import { halfOptionsFor, comparisonText, coverageText, formatSigned, formatXg, hasXg, periodMatches, shotKey, statsFor, teamColors, xgScopeLabel, xgStatus, xgText } from './vizShared.js'
+import { halfOptionsFor, matchOptions, comparisonText, coverageText, formatSigned, formatXg, hasXg, periodMatches, shotKey, statsFor, teamColors, xgScopeLabel, xgStatus, xgText } from './vizShared.js'
 import Marker from './Marker.jsx'
 import AIMatchSummary from './AIMatchSummary.jsx'
 
@@ -53,7 +53,8 @@ function Timeline({ shots, teams, colors }) {
 }
 
 export default function MatchSummary({ shots, homeTeam, authToken, onOpenShotMap, onBack }) {
-  const matchIds = useMemo(() => [...new Set(shots.map(s => s.match_id))], [shots])
+  const matchChoices = useMemo(() => matchOptions(shots), [shots])
+  const matchIds = useMemo(() => matchChoices.map(o => o.value), [matchChoices])
   const [matchId, setMatchId] = useState(matchIds[0] ?? '')
   const [half, setHalf] = useState('all')
   const currentMatch = matchIds.includes(matchId) ? matchId : matchIds[0]
@@ -98,7 +99,7 @@ export default function MatchSummary({ shots, homeTeam, authToken, onOpenShotMap
       <span className="eyebrow">MATCH ANALYSIS</span><h1>Match Summary</h1><p>Match ID: {currentMatch}</p>
     </div>
     <div className="viz-filters" style={{ marginBottom: 0 }}>
-      {matchIds.length > 1 && <label>Match<select value={currentMatch} onChange={e => setMatchId(e.target.value)}>{matchIds.map(m => <option key={m} value={m}>{m}</option>)}</select></label>}
+      {matchIds.length > 1 && <label>Match<select value={currentMatch} onChange={e => setMatchId(e.target.value)}>{matchChoices.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>}
       <label>Half<select value={activeHalf} onChange={e => setHalf(e.target.value)}>{halfOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
     </div></div>
 

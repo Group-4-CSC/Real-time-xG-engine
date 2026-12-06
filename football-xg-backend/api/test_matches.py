@@ -173,6 +173,7 @@ class MatchesPayloadTests(MatchTestCase):
                 MATCH,
                 {
                     "MatchID": "M2",
+                    "MatchDate": "2017-06-03",
                     "HomeTeamName": "East",
                     "AwayTeamName": "West",
                 },
@@ -204,6 +205,7 @@ class MatchesPayloadTests(MatchTestCase):
             [
                 {
                     "match_id": "101",
+                    "match_date": None,
                     "teams": ["North", "South"],
                     "shots": [
                         {
@@ -225,6 +227,7 @@ class MatchesPayloadTests(MatchTestCase):
                 },
                 {
                     "match_id": "M2",
+                    "match_date": "2017-06-03",
                     "teams": ["East", "West"],
                     "shots": [
                         {
@@ -360,3 +363,16 @@ class MatchesFailureTests(MatchTestCase):
         self.assertNotIn("private connection", response_body)
         self.assertNotIn("provider", response_body)
         mock_fetch.assert_called_once_with()
+
+
+class MatchDateTests(SimpleTestCase):
+    def test_match_date_is_normalized_or_left_empty(self):
+        from datetime import datetime
+
+        from api.matches import _match_date
+
+        self.assertEqual(_match_date("2016-05-28"), "2016-05-28")
+        self.assertEqual(_match_date("2016-05-28T00:00:00Z"), "2016-05-28")
+        self.assertEqual(_match_date(datetime(2005, 5, 25, 19, 45)), "2005-05-25")
+        self.assertIsNone(_match_date(None))
+        self.assertIsNone(_match_date("May 2005"))

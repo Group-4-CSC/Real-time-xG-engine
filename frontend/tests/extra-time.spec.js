@@ -16,7 +16,9 @@ async function openMatchSummary(page) {
 test('Extra time is not offered for a match that ended in 90 minutes', async ({ page }) => {
   await page.route('**/api/ai/match-summary/', route => route.fulfill({ status: 503, json: {} }))
   await openMatchSummary(page)
-  await page.getByRole('combobox', { name: 'Match', exact: true }).selectOption('18244')
+  const matchSelector = page.getByRole('combobox', { name: 'Match', exact: true })
+  await expect(matchSelector.locator('option[value="18244"]')).toHaveText(/Juventus.*Real Madrid|Real Madrid.*Juventus/)
+  await matchSelector.selectOption('18244')
   const half = page.getByRole('combobox', { name: 'Half' })
   await expect(half.locator('option')).toHaveText(['Full time', '1st half', '2nd half'])
 })

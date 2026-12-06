@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import './viz.css'
 import {
   halfOptionsFor,
+  matchOptions,
   OUTCOMES,
   coverageText,
   outcomeLabel,
@@ -52,10 +53,8 @@ function Pitch() {
 }
 
 export default function ShotMap({ shots, homeTeam, onBack }) {
-  const matchIds = useMemo(
-    () => [...new Set(shots.map(s => s.match_id))],
-    [shots]
-  )
+  const matchChoices = useMemo(() => matchOptions(shots), [shots])
+  const matchIds = useMemo(() => matchChoices.map(o => o.value), [matchChoices])
 
   const [matchId, setMatchId] = useState(matchIds[0] ?? '')
   const [team, setTeam] = useState('all')
@@ -170,8 +169,8 @@ export default function ShotMap({ shots, homeTeam, onBack }) {
               reset()
             }}
           >
-            {matchIds.map(m => (
-              <option key={m} value={m}>{m}</option>
+            {matchChoices.map(o => (
+              <option key={o.value} value={o.value}>{o.label}</option>
             ))}
           </select>
         </label>
