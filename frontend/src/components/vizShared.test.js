@@ -99,3 +99,8 @@ test('AI summaries are requested only for halves the backend accepts', () => {
   assert.deepEqual(AI_SUMMARY_HALVES, ['all', '1', '2'])
   assert.equal(AI_SUMMARY_HALVES.includes('et'), false)
 })
+
+test('the "all" half option is labeled Full time because it includes extra time', () => {
+  assert.equal(halfOptionsFor([{ period: 1 }]).find(o => o.value === 'all').label, 'Full time')
+  assert.equal(periodMatches(3, 'all'), true)
+})
