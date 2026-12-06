@@ -53,3 +53,14 @@ test('match API: handles multiple matches and empty datasets', () => {
   assert.deepEqual(result.map(s => s.match_id), ['M1', 'M2'])
   assert.deepEqual(shotsFromMatches([]), [])
 })
+
+test('match API: labels each match with its teams and year for the match selector', () => {
+  const [shot] = sampleShots
+  const [dated] = shotsFromMatches([{ match_id: '18244', match_date: '2017-06-03', teams: ['Juventus', 'Real Madrid'], shots: [shot] }])
+  assert.equal(dated.match_label, 'Juventus vs Real Madrid (2017)')
+  assert.equal(dated.match_year, 2017)
+  const [undated] = shotsFromMatches([{ match_id: 'M1', teams: ['North', 'South'], shots: [shot] }])
+  assert.equal(undated.match_label, 'North vs South')
+  const [unlabeled] = shotsFromMatches([{ match_id: 'M1', shots: [shot] }])
+  assert.equal(unlabeled.match_label, undefined)
+})

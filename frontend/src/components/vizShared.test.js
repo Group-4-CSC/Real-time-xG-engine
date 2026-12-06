@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { AI_SUMMARY_HALVES, comparisonText, halfOptionsFor, coverageText, formatSigned, outcomeLabel, periodMatches, shotKey, statsFor, teamColors, xgCellText, xgScopeLabel, xgStatus } from './vizShared.js'
+import { AI_SUMMARY_HALVES, comparisonText, halfOptionsFor, matchOptions, coverageText, formatSigned, outcomeLabel, periodMatches, shotKey, statsFor, teamColors, xgCellText, xgScopeLabel, xgStatus } from './vizShared.js'
 
 test('US-2.2: supported team xG totals disclose unsupported shots', () => {
   const stats = statsFor([
@@ -103,4 +103,29 @@ test('AI summaries are requested only for halves the backend accepts', () => {
 test('the "all" half option is labeled Full time because it includes extra time', () => {
   assert.equal(halfOptionsFor([{ period: 1 }]).find(o => o.value === 'all').label, 'Full time')
   assert.equal(periodMatches(3, 'all'), true)
+})
+
+test('matchOptions shows readable match names and keeps every option unique', () => {
+  const shots = [
+    { match_id: '18244', team: 'Juventus', match_label: 'Juventus vs Real Madrid (2017)' },
+    { match_id: '18244', team: 'Real Madrid', match_label: 'Juventus vs Real Madrid (2017)' },
+    { match_id: 'A', team: 'Real Madrid' }, { match_id: 'A', team: 'Atlético Madrid' },
+    { match_id: 'B', team: 'Atlético Madrid' }, { match_id: 'B', team: 'Real Madrid' },
+    { match_id: 'C', team: 'Solo FC' },
+  ]
+  assert.deepEqual(matchOptions(shots), [
+    { value: '18244', label: 'Juventus vs Real Madrid (2017)' },
+    { value: 'A', label: 'Atlético Madrid vs Real Madrid · A' },
+    { value: 'B', label: 'Atlético Madrid vs Real Madrid · B' },
+    { value: 'C', label: 'C' },
+  ])
+})
+
+test('matchOptions lists the newest final first when every match has a year', () => {
+  const shots = [
+    { match_id: '2302764', team: 'AC Milan', match_label: 'AC Milan vs Liverpool (2005)', match_year: 2005 },
+    { match_id: '22912', team: 'Liverpool', match_label: 'Tottenham Hotspur vs Liverpool (2019)', match_year: 2019 },
+    { match_id: '18244', team: 'Juventus', match_label: 'Juventus vs Real Madrid (2017)', match_year: 2017 },
+  ]
+  assert.deepEqual(matchOptions(shots).map(o => o.value), ['22912', '18244', '2302764'])
 })

@@ -11,6 +11,7 @@ from config import mongo
 MATCH_PROJECTION = {
     "_id": 0,
     "MatchID": 1,
+    "MatchDate": 1,
     "HomeTeamName": 1,
     "AwayTeamName": 1,
 }
@@ -153,6 +154,18 @@ def _project_shot(shot, match_id):
     }
 
 
+def _match_date(value):
+    """Return the match date as YYYY-MM-DD, or None when it is missing or unreadable."""
+    if value is None:
+        return None
+    if hasattr(value, "date") and callable(value.date):
+        return value.date().isoformat()
+    if hasattr(value, "isoformat"):
+        return value.isoformat()[:10]
+    text = str(value).strip()[:10]
+    return text if len(text) == 10 and text[4] == "-" and text[7] == "-" else None
+
+
 def fetch_matches():
     try:
         _, database = get_match_database()
@@ -168,6 +181,7 @@ def fetch_matches():
                 continue
             matches_by_id[match_id] = {
                 "match_id": match_id,
+                "match_date": _match_date(match.get("MatchDate")),
                 "teams": [
                     match.get("HomeTeamName"),
                     match.get("AwayTeamName"),
