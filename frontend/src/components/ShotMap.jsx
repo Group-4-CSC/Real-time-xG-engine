@@ -1,5 +1,6 @@
 
 import { useMemo, useState } from 'react'
+import matchMetadata from '../../../Analytics/Data/Clean_Statsbomb_Data/matchCollection.csv?raw'
 import './viz.css'
 import {
   halfOptionsFor,
@@ -16,6 +17,12 @@ import {
   xgText,
 } from './vizShared.js'
 import Marker from './Marker.jsx'
+
+// The historical metadata starts each CSV row with MatchID and ISO MatchDate.
+const finalYearsByMatchId = new Map(
+  Array.from(matchMetadata.matchAll(/^(\d+),(\d{4})-\d{2}-\d{2},/gm),
+    ([, matchId, year]) => [matchId, Number(year)])
+)
 
 // Half pitch, attacking goal at the top.
 // x (50-100) maps to the 52.5 m length and y (0-100) to the 68 m width.
@@ -53,7 +60,9 @@ function Pitch() {
 
 export default function ShotMap({ shots, homeTeam, onBack }) {
   const matchIds = useMemo(
-    () => [...new Set(shots.map(s => s.match_id))],
+    () => [...new Set(shots.map(s => s.match_id))].sort(
+      (a, b) => (finalYearsByMatchId.get(b) ?? 0) - (finalYearsByMatchId.get(a) ?? 0)
+    ),
     [shots]
   )
 
@@ -170,8 +179,8 @@ export default function ShotMap({ shots, homeTeam, onBack }) {
               reset()
             }}
           >
-            {matchIds.map(m => (
-              <option key={m} value={m}>{m}</option>
+            {matchIds.map((id, index) => (
+              <option key={id} value={id}>{finalYearsByMatchId.get(id) ?? `Match ${index + 1}`}</option>
             ))}
           </select>
         </label>

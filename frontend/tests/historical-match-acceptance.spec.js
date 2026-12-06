@@ -6,13 +6,17 @@ const fixtures = new URL('../../Analytics/experiments/', import.meta.url)
 const scoredShots = fileURLToPath(new URL('historical_shots_scored.csv', fixtures))
 const { matches } = JSON.parse(readFileSync(new URL('historical_match_acceptance.json', fixtures), 'utf8'))
 
-test('all 14 finals show the expected score, team xG, xGD and player totals', async ({ page }) => {
-  await page.route('**/api/ai/match-summary/', route => route.fulfill({ status: 503, json: {} }))
+async function importHistoricalShots(page) {
   await page.goto('http://localhost:5173/')
   await page.getByRole('button', { name: /Explore the demo workspace/ }).click()
   await page.getByRole('button', { name: /Upload CSV/ }).click()
   await page.locator('input[type=file]').setInputFiles(scoredShots)
   await page.getByRole('button', { name: /Import into workspace/ }).click()
+}
+
+test('all 14 finals show the expected score, team xG, xGD and player totals', async ({ page }) => {
+  await page.route('**/api/ai/match-summary/', route => route.fulfill({ status: 503, json: {} }))
+  await importHistoricalShots(page)
   await page.getByRole('button', { name: 'Match Summary' }).click()
   const matchSelector = page.getByRole('combobox', { name: 'Match', exact: true })
   await expect(matchSelector.locator('option')).toHaveCount(14)
@@ -58,4 +62,23 @@ test('all 14 finals show the expected score, team xG, xGD and player totals', as
       expect(actual.sort()).toEqual(players.sort())
     })
   }
+})
+
+test('Shot Map lists final years newest first and filters the selected match', async ({ page }) => {
+  await importHistoricalShots(page)
+  await page.getByRole('button', { name: 'Shot Map', exact: true }).click()
+
+  const matchSelector = page.getByRole('combobox', { name: 'Match', exact: true })
+  const yearLabels = matches.map(({ date }) => date.slice(0, 4)).sort().reverse()
+  await expect(matchSelector.locator('option')).toHaveText(yearLabels)
+
+  await matchSelector.selectOption({ label: '2014' })
+  await expect(matchSelector).toHaveValue('18241')
+  const half = page.getByRole('combobox', { name: 'Half', exact: true })
+  await half.selectOption({ label: 'Extra time' })
+  await expect(page.getByRole('heading', { name: 'Shots in view (11)' })).toBeVisible()
+
+  await matchSelector.selectOption({ label: '2019' })
+  await expect(matchSelector).toHaveValue('22912')
+  await expect(half.getByRole('option', { name: 'Extra time' })).toHaveCount(0)
 })
