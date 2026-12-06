@@ -52,18 +52,18 @@ export default function AIMatchSummary({ matchId, half, teams, token }) {
   const shown = statsOnly
     ? {
         text: fallbackText({ match_id: matchId, half, teams }),
-        mode: 'fallback',
+        mode: 'stats',
         message: 'AI summaries cover the full match and each half. Extra-time figures come from the verified match statistics.',
       }
     : result
-  const mode = statsOnly ? 'fallback' : current ? result.mode : null
+  const mode = statsOnly ? 'stats' : current ? result.mode : null
 
   return (
     <section className="card" aria-label="AI Match Summary">
       <div className="ai-summary-heading">
         <h2>AI Match Summary</h2>
         <span className={`ai-summary-label ${mode === 'fallback' ? 'ai-summary-fallback' : ''}`}>
-          {loading ? 'Loading' : mode === 'ai' ? 'AI-generated' : mode === 'fallback' ? 'Fallback — match stats only' : 'Unavailable'}
+          {loading ? 'Loading' : mode === 'ai' ? 'AI-generated' : mode === 'fallback' ? 'Fallback — match stats only' : mode === 'stats' ? 'Match stats only' : 'Unavailable'}
         </span>
       </div>
       {!valid ? (
